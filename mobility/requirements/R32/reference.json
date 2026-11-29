@@ -1,0 +1,21 @@
+{
+  "requirement": "R32",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R32.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G31",
+  "solution_checkpoint": "G32",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R32-T01",
+    "R32-T02",
+    "R32-T03",
+    "R32-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

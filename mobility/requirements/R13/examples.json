@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "acceptance",
+      "given": "The offered driver responds before expiry",
+      "when": "Accept twice",
+      "assertions": [
+        "First acceptance assigns the trip; identical repeats return the assigned result without extra side effects."
+      ]
+    },
+    {
+      "name": "wrong-driver",
+      "given": "A driver is not the offer recipient",
+      "when": "Accept or reject the offer",
+      "assertions": [
+        "Return 403 and preserve the original offer/reservation."
+      ]
+    }
+  ]
+}

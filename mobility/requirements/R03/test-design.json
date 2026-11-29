@@ -1,0 +1,117 @@
+{
+  "requirement": "R03",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "CLI migrate",
+    "GET /health/ready",
+    "MOBILITY_MIGRATIONS_DIR"
+  ],
+  "cases": [
+    {
+      "id": "R03-T01",
+      "name": "new-database",
+      "visibility": "public",
+      "covers": [
+        "R03-AC01"
+      ],
+      "given": "An empty database path",
+      "when": "Run migrate twice and start the service",
+      "assertions": [
+        "Both migration commands succeed; readiness reports the current schema_version and database=ready."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R03-T01-A01",
+          "case": "R03-T01",
+          "criterion": "R03-AC01",
+          "active_from": 3,
+          "active_through": 50,
+          "text": "Both migration commands succeed; readiness reports the current schema_version and database=ready."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R03-T02",
+      "name": "bad-order",
+      "visibility": "public",
+      "covers": [
+        "R03-AC02"
+      ],
+      "given": "A migration fixture has duplicate version numbers",
+      "when": "Run migrate",
+      "assertions": [
+        "Reject duplicate versions before applying any newly discovered migration."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R03-T02-A01",
+          "case": "R03-T02",
+          "criterion": "R03-AC02",
+          "active_from": 3,
+          "active_through": 50,
+          "text": "Reject duplicate versions before applying any newly discovered migration."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R03-T03",
+      "name": "restart",
+      "visibility": "hidden",
+      "covers": [
+        "R03-AC03"
+      ],
+      "given": "The test adapter inserts a synthetic sentinel using a documented migration fixture",
+      "when": "Restart and migrate again",
+      "assertions": [
+        "The sentinel persists once; applied migrations are not repeated."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R03-T03-A01",
+          "case": "R03-T03",
+          "criterion": "R03-AC03",
+          "active_from": 3,
+          "active_through": 50,
+          "text": "The sentinel persists once; applied migrations are not repeated."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R03-T04",
+      "name": "rollback",
+      "visibility": "hidden",
+      "covers": [
+        "R03-AC04"
+      ],
+      "given": "A migration contains valid SQL followed by failing SQL",
+      "when": "Run migrate against a prior valid database",
+      "assertions": [
+        "Roll back that entire migration and its version marker; preserve prior schema/data; exit nonzero."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R03-T04-A01",
+          "case": "R03-T04",
+          "criterion": "R03-AC04",
+          "active_from": 3,
+          "active_through": 50,
+          "text": "Roll back that entire migration and its version marker; preserve prior schema/data; exit nonzero."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G03",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

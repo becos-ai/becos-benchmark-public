@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "location-update",
+      "given": "An authenticated driver",
+      "when": "Submit valid coordinates at the current instant and read them",
+      "assertions": [
+        "Persist latitude, longitude and UTC timestamp; return fresh=true."
+      ]
+    },
+    {
+      "name": "bad-coordinates",
+      "given": "Latitude exceeds 90, longitude exceeds 180, or timestamp is naive/future",
+      "when": "Submit a location update",
+      "assertions": [
+        "Return 422 and preserve any prior valid location."
+      ]
+    }
+  ]
+}

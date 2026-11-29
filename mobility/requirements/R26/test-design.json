@@ -1,0 +1,117 @@
+{
+  "requirement": "R26",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /scheduled-rides",
+    "GET /scheduled-rides/{id}",
+    "POST /scheduled-rides/{id}/cancel"
+  ],
+  "cases": [
+    {
+      "id": "R26-T01",
+      "name": "schedule",
+      "visibility": "public",
+      "covers": [
+        "R26-AC01"
+      ],
+      "given": "A rider requests a valid route two hours ahead",
+      "when": "Create and read a scheduled booking",
+      "assertions": [
+        "Persist scheduled status, rider, route and UTC pickup instant; do not immediately reserve a driver."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R26-T01-A01",
+          "case": "R26-T01",
+          "criterion": "R26-AC01",
+          "active_from": 26,
+          "active_through": 50,
+          "text": "Persist scheduled status, rider, route and UTC pickup instant; do not immediately reserve a driver."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R26-T02",
+      "name": "invalid-schedule",
+      "visibility": "public",
+      "covers": [
+        "R26-AC02"
+      ],
+      "given": "Timestamp is naive, in the past or route invalid",
+      "when": "Create scheduled booking",
+      "assertions": [
+        "Return 422 without consuming funds or reserving a driver."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R26-T02-A01",
+          "case": "R26-T02",
+          "criterion": "R26-AC02",
+          "active_from": 26,
+          "active_through": 50,
+          "text": "Return 422 without consuming funds or reserving a driver."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R26-T03",
+      "name": "schedule-boundaries",
+      "visibility": "hidden",
+      "covers": [
+        "R26-AC03"
+      ],
+      "given": "Requests are exactly 15 minutes or seven days ahead",
+      "when": "Create them and compare equivalent timezone-offset spellings",
+      "assertions": [
+        "Accept both inclusive boundaries and normalize equivalent instants consistently; reject strictly outside the window."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R26-T03-A01",
+          "case": "R26-T03",
+          "criterion": "R26-AC03",
+          "active_from": 26,
+          "active_through": 50,
+          "text": "Accept both inclusive boundaries and normalize equivalent instants consistently; reject strictly outside the window."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R26-T04",
+      "name": "scheduled-cancel",
+      "visibility": "hidden",
+      "covers": [
+        "R26-AC04"
+      ],
+      "given": "A rider cancels an undispatched scheduled ride then restarts",
+      "when": "Repeat cancellation and inspect state",
+      "assertions": [
+        "Retain cancelled status with no dispatch/payment side effects; repeated cancellation is harmless and another rider is forbidden."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R26-T04-A01",
+          "case": "R26-T04",
+          "criterion": "R26-AC04",
+          "active_from": 26,
+          "active_through": 50,
+          "text": "Retain cancelled status with no dispatch/payment side effects; repeated cancellation is harmless and another rider is forbidden."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G26",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

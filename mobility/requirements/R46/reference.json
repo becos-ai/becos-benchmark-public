@@ -1,0 +1,21 @@
+{
+  "requirement": "R46",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R46.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G45",
+  "solution_checkpoint": "G46",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R46-T01",
+    "R46-T02",
+    "R46-T03",
+    "R46-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

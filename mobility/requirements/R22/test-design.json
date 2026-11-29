@@ -1,0 +1,117 @@
+{
+  "requirement": "R22",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "CLI events deliver --limit N",
+    "GET /admin/events",
+    "CLI fixtures events-inspect --state FILE"
+  ],
+  "cases": [
+    {
+      "id": "R22-T01",
+      "name": "event-intent",
+      "visibility": "public",
+      "covers": [
+        "R22-AC01"
+      ],
+      "given": "A trip completes or a payment captures",
+      "when": "Commit the domain operation and invoke delivery",
+      "assertions": [
+        "Create one stable event intent per committed transition; mark successful delivery without changing business state."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R22-T01-A01",
+          "case": "R22-T01",
+          "criterion": "R22-AC01",
+          "active_from": 22,
+          "active_through": 50,
+          "text": "Create one stable event intent per committed transition; mark successful delivery without changing business state."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R22-T02",
+      "name": "failed-domain-operation",
+      "visibility": "public",
+      "covers": [
+        "R22-AC02"
+      ],
+      "given": "A forbidden transition or transaction rollback occurs",
+      "when": "Inspect delivery through the public test adapter",
+      "assertions": [
+        "No event is delivered for an uncommitted transition; invalid delivery limits are rejected."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R22-T02-A01",
+          "case": "R22-T02",
+          "criterion": "R22-AC02",
+          "active_from": 22,
+          "active_through": 50,
+          "text": "No event is delivered for an uncommitted transition; invalid delivery limits are rejected."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R22-T03",
+      "name": "delivery-retry",
+      "visibility": "hidden",
+      "covers": [
+        "R22-AC03"
+      ],
+      "given": "The adapter fails then succeeds for the same event",
+      "when": "Invoke delivery repeatedly",
+      "assertions": [
+        "Retain the intent and event ID until success; retry uses the same bytes/identity rather than a new business event."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R22-T03-A01",
+          "case": "R22-T03",
+          "criterion": "R22-AC03",
+          "active_from": 22,
+          "active_through": 50,
+          "text": "Retain the intent and event ID until success; retry uses the same bytes/identity rather than a new business event."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R22-T04",
+      "name": "crash-after-send",
+      "visibility": "hidden",
+      "covers": [
+        "R22-AC04"
+      ],
+      "given": "The adapter receives an event but local acknowledgment is interrupted",
+      "when": "Restart and deliver again",
+      "assertions": [
+        "At-least-once redelivery is permitted with the same ID; no domain operation is repeated and pending events are not lost."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R22-T04-A01",
+          "case": "R22-T04",
+          "criterion": "R22-AC04",
+          "active_from": 22,
+          "active_through": 50,
+          "text": "At-least-once redelivery is permitted with the same ID; no domain operation is repeated and pending events are not lost."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G22",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

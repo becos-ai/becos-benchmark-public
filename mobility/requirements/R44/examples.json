@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "fair-selection",
+      "given": "Two eligible drivers differ in idle time and distance",
+      "when": "Enable fair mode and dispatch",
+      "assertions": [
+        "Choose the longest-idle driver; ties use unrounded distance then opaque ID."
+      ]
+    },
+    {
+      "name": "invalid-policy",
+      "given": "Dispatch mode unknown or settings malformed",
+      "when": "Load policy",
+      "assertions": [
+        "Reject configuration atomically; nearest mode remains the default for configurations without a mode."
+      ]
+    }
+  ]
+}

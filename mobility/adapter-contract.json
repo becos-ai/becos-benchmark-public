@@ -1,0 +1,121 @@
+{
+  "format": "mobility-fixtures-v1",
+  "status": "authored-contract-not-implemented",
+  "visibility": "test-interface-contract-not-secret-grader",
+  "machine_schemas": {"scenario_rules": "api-contract.json#/$defs/ScenarioRules", "transaction_fault": "api-contract.json#/$defs/FaultSpec"},
+  "settings": {
+    "config_cli": "--config FILE",
+    "precedence": ["defaults", "JSON config file", "documented environment overrides", "explicit CLI flags"],
+    "environment_overrides": {
+      "MOBILITY_HOST": {"field": "host", "introduced": 1, "decode": "string"},
+      "MOBILITY_PORT": {"field": "port", "introduced": 1, "decode": "base10-integer"},
+      "MOBILITY_DATABASE_PATH": {"field": "database_path", "introduced": 2, "decode": "string"},
+      "MOBILITY_NOW": {"field": "now", "introduced": 2, "decode": "aware-ISO8601-string"},
+      "MOBILITY_MIGRATIONS_DIR": {"field": "migrations_dir", "introduced": 3, "decode": "string"},
+      "MOBILITY_TOKEN_SECRET": {"field": "token_secret", "introduced": 6, "decode": "string", "secret": true},
+      "MOBILITY_OPERATORS": {"field": "operators", "introduced": 6, "decode": "JSON-array", "secret": true},
+      "MOBILITY_PROVIDER_STATE_PATH": {"field": "provider_state_path", "introduced": 17, "decode": "string"},
+      "MOBILITY_PROVIDER_SECRET": {"field": "provider_secret", "introduced": 18, "decode": "string", "secret": true},
+      "MOBILITY_EVENT_STATE_PATH": {"field": "event_state_path", "introduced": 22, "decode": "string"},
+      "MOBILITY_EVENT_SCENARIOS": {"field": "test-event-scenario-file", "introduced": 22, "decode": "file-path"},
+      "MOBILITY_FAKE_SCENARIOS": {"field": "test-adapter-scenario-file", "introduced": 17, "decode": "file-path"},
+      "MOBILITY_FAULTS": {"field": "test-adapter-fault", "introduced": 3, "decode": "JSON-object"},
+      "MOBILITY_FAULT_STATE": {"field": "test-adapter-consumption-state", "introduced": 3, "decode": "file-path"}
+    },
+    "relative_paths": "resolve relative to the JSON config file's directory, or cwd when no config file is supplied",
+    "unknown_keys_or_overrides": "reject config keys not active in the current contract; unrelated environment variables are ignored",
+    "effective_requirements": [
+      {"introduced": 6, "required": ["token_secret", "operators"], "constraint": "token_secret at least 32 characters; unique operator IDs; no real credentials in fixtures"},
+      {"introduced": 17, "required": ["provider_state_path"], "constraint": "separate from the application DB and its backup destination"},
+      {"introduced": 18, "required": ["provider_secret"], "constraint": "synthetic callback key at least 32 characters"},
+      {"introduced": 22, "required": ["event_state_path"], "constraint": "independent of app DB, provider and fault state; local only"}
+    ]
+  },
+  "migrations": {
+    "introduced": 3,
+    "filenames": "NNNN_name.sql (four-digit positive version; ASCII name letters/digits/underscore)",
+    "validation": "reject duplicate numeric versions before applying any new file",
+    "atomicity": "each migration and its applied marker commit atomically; rollback the failing migration",
+    "sentinel_fixture": "a test-owned migration may create and populate a test-owned sentinel table; tests never inspect application-private tables",
+    "source_boundary": "solver sees only current/past public migrations; no future reference migrations"
+  },
+  "providers": {
+    "introduced": 17,
+    "execution": "local deterministic adapter; never real external requests",
+    "state": "provider-owned state file independent of the application's DB; retains operation history across service restart/DB restore",
+    "operation_key_scope": "global within provider account and operation kind; same key plus different semantic payload is a conflict",
+    "operation_fields": ["operation_key", "kind", "subject_id", "amount_cents", "currency"],
+    "kinds": [
+      {"name": "authorize", "introduced": 17}, {"name": "capture", "introduced": 17},
+      {"name": "void", "introduced": 17}, {"name": "query", "introduced": 17},
+      {"name": "refund", "introduced": 19}, {"name": "payout", "introduced": 35}
+    ],
+    "result_fields": ["operation_key", "provider_id", "outcome", "amount_cents", "currency"],
+    "outcomes": {
+      "approved": "commit once and return approved",
+      "declined": "terminal business decline with no financial effect; not a transient breaker failure",
+      "transient_failure": "no provider commit; caller may query/retry the same operation ID",
+      "unknown_committed": "provider commits, then returns an uncertain transport outcome; query resolves approved",
+      "unknown_not_committed": "no provider commit; uncertain transport outcome; query resolves absent, then same ID may be retried"
+    },
+    "failure_mapping": "business decline HTTP 409 payment_declined; transient/unknown HTTP 503 provider_unavailable/provider_outcome_unknown, with pending state retained",
+    "control_file": {
+      "environment": "MOBILITY_FAKE_SCENARIOS",
+      "schema": {"rules": [{"kind": "one active kind", "ordinal": "positive integer in that kind", "outcome": "one named outcome"}]},
+      "semantics": "Rules consumed once in provider-owned state by first occurrence of a new logical operation, not idempotent replays. Query returns recorded truth and does not consume a rule. Default approved. Duplicate (kind,ordinal) is invalid."
+    },
+    "inspect_cli": "python -m mobility fixtures provider-inspect --state FILE",
+    "inspect_output": "JSON {operations:[{operation_key,kind,subject_id,provider_id,outcome,amount_cents,currency}],calls:[{operation_key,kind,attempt}]}; no secret/PIN/token fields",
+    "capture_limits": [
+      {"introduced": 17, "rule": "capture cannot exceed remaining authorization; void affects only unused authorization"},
+      {"introduced": 19, "rule": "refund cannot exceed net captured funds"},
+      {"introduced": 35, "rule": "payouts must be positive"}
+    ]
+  },
+  "transaction_faults": {
+    "introduced": 3,
+    "environment": "MOBILITY_FAULTS",
+    "value_schema": {"point": "one active named point", "occurrence": "positive integer", "action": "raise_io_error or exit_process"},
+    "points": [
+      {"name": "migration.before_commit", "introduced": 3},
+      {"name": "booking.before_commit", "introduced": 11},
+      {"name": "payment.after_provider_before_ack", "introduced": 17},
+      {"name": "assignment.before_commit", "introduced": 21},
+      {"name": "outbox.after_delivery_before_ack", "introduced": 22},
+      {"name": "consumer.before_receipt_commit", "introduced": 23},
+      {"name": "payout.after_provider_before_ack", "introduced": 35},
+      {"name": "retention.before_commit", "introduced": 40},
+      {"name": "incident.before_commit", "introduced": 42},
+      {"name": "restore.before_activation", "introduced": 47},
+      {"name": "policy.before_commit", "introduced": 48},
+      {"name": "reconciliation.before_commit", "introduced": 49}
+    ],
+    "semantics": "One-shot count stored in a test-owned control file outside application DB; cleanup/restart must not repeatedly trigger a consumed fault. Control file path is MOBILITY_FAULT_STATE. Exits use status 75; raised I/O errors use sanitized 503/CLI exit 2. No public HTTP fault endpoint.",
+    "architecture_neutrality": "Points name externally meaningful transaction boundaries, not a class/function/SQL statement. Expose only active point names to the solver."
+  },
+  "events": {
+    "introduced": 22,
+    "envelope": "EventEnvelope: event_id, kind, entity_kind (trip/payment), entity_id, positive entity-local version, status, nonnegative net_cents and aware occurred_at; closed schema. Canonical UTF-8 JSON bytes are fixed when the intent commits.",
+    "source_events": "trip_completed after completion; payment_captured after acknowledged capture (including callbacks and zero settlement); payment_refunded after each successful refund. Trip status=completed/net_cents=0; payment status=captured/net_cents=captured minus successful refunds. No retroactive events for pre-introduction state. kind is an ID, not an extensibility promise: unknown kinds are poison to consumers.",
+    "identity": "One stable ID and immutable bytes per committed logical transition; retries of successful business operations create no new intent. Versions increase within entity_kind/entity_id; rolled-back transitions create no event.",
+    "state": "event_state_path/MOBILITY_EVENT_STATE_PATH is a durable independent local adapter state file; never the app DB or provider/fault state. Delivery appends an attempt with exact raw_body text and accepted boolean; transport does not parse domain payloads.",
+    "inspection": "python -m mobility fixtures events-inspect --state FILE [--config FILE] returns EventInspect {attempts:[{sequence,raw_body,accepted}]}; read-only, ordered positive sequence. Nonexistent state returns an empty list; never create/migrate app DB.",
+    "failure_controls": "MOBILITY_EVENT_SCENARIOS names EventScenarios JSON {fail_attempts:[positive unique global attempt ordinals]}; matching adapter attempts are durably recorded accepted=false, other attempts accepted=true. Counts survive restart, controls contain no secrets. Replays use the original event bytes. Failure leaves outbox pending with sanitized delivery_unavailable; events deliver continues independent work.",
+    "delivery": "events deliver --limit N: N=1..1000, default 100; visit at most N pending intents in commit order once per invocation. WorkResult.processed counts acknowledged successful intents, pending counts remaining intents, quarantined=0 at delivery. Simulated adapter rejection is reported in diagnostics, not a CLI infrastructure error. CLI interruption/I/O errors exit 2 (exit fault 75). Fault outbox.after_delivery_before_ack occurs after adapter accepts and before local delivery acknowledgement; retries may redeliver identical bytes/ID. Delivery never repeats source operations.",
+    "diagnostics": "GET /admin/events, operator-only: EventList rows for intents in commit order with state pending/delivered, attempts and nullable error_code. Diagnostics disclose no credentials or raw payloads.",
+    "injection": {
+      "introduced": 23,
+      "command": "python -m mobility fixtures events-inject --state FILE --input FILE [--config FILE]",
+      "input": "EventInjection JSON {raw_bodies:[strings]}; append each as an accepted adapter record without domain validation or fail-attempt simulation. Entire file structure validates before appending any record. Return Ack. Local test fixture only; never a public HTTP mutation endpoint.",
+      "consumer_semantics": "Consume accepted adapter records in sequence; duplicate event ID plus exact bytes applies once; changed bytes for a seen ID are quarantined as event_identity_conflict. Malformed/unknown-kind records are quarantined with sanitized invalid_event and do not block later records. Entity versions choose newest state; stale valid events are acknowledged without regressing projections. Each logical event ID appears once in applied_event_ids, including valid stale events. Trip projection net_cents=0, payment projection uses the latest full net_cents snapshot. Consumer effect, receipt and input position commit together; consumer.before_receipt_commit rolls them back. WorkResult.processed counts newly acknowledged valid input records, pending counts unprocessed accepted records and quarantined counts total quarantine records. Limits are 1..1000, default 100. Consumer diagnostics append applied/quarantined/deferred rows to GET /admin/events without exposing poison bytes. No source business/provider operations are invoked."
+    }
+  },
+  "signatures": {
+    "introduced": 18,
+    "header": "X-Mobility-Signature",
+    "encoding": "64 lowercase hexadecimal characters; HMAC-SHA256(provider_secret, exact raw UTF-8 request/file bytes), no prefix",
+    "verify": "constant-time comparison before parsing or mutation; invalid signature HTTP 401, valid signature plus invalid payload HTTP 422",
+    "event_identity": "same event ID and exact bytes is a duplicate; same ID with different bytes is HTTP 409"
+  },
+  "public_fixture_rule": "The adapter interface and all simulated failure semantics are public through their introduction point. Actual hidden scenario inputs, oracle code, mutations and expected grader outcomes remain private."
+}

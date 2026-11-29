@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "registration",
+      "given": "A driver with valid credentials and a basic four-seat vehicle",
+      "when": "Register and select that vehicle",
+      "assertions": [
+        "Driver lookup returns its active vehicle and no credentials; both records persist after restart."
+      ]
+    },
+    {
+      "name": "invalid-vehicle",
+      "given": "Capacity is zero, negative or noninteger, or category is unknown",
+      "when": "Register a vehicle",
+      "assertions": [
+        "Return 422; reject a duplicate normalized plate with 409 without changing the original vehicle."
+      ]
+    }
+  ]
+}

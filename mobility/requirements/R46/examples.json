@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "rate-limit",
+      "given": "A principal reaches its configured route limit",
+      "when": "Submit another request within the fixed window",
+      "assertions": [
+        "Return 429 with remaining wait rounded up to whole seconds; create no trip/payment side effect."
+      ]
+    },
+    {
+      "name": "limit-config",
+      "given": "Count/window are nonpositive or route policy invalid",
+      "when": "Load configuration",
+      "assertions": [
+        "Reject it before activation; health and correctly verified callbacks remain exempt even under exhausted user limits."
+      ]
+    }
+  ]
+}

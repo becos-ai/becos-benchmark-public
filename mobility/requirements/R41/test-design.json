@@ -1,0 +1,117 @@
+{
+  "requirement": "R41",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /trips/{id}/ratings",
+    "PATCH /ratings/{id}",
+    "rating summary views"
+  ],
+  "cases": [
+    {
+      "id": "R41-T01",
+      "name": "rating-summary",
+      "visibility": "public",
+      "covers": [
+        "R41-AC01"
+      ],
+      "given": "A completed trip has rider and driver ratings",
+      "when": "Submit valid ratings and read summaries",
+      "assertions": [
+        "Create separate directional ratings; report correct count and mean rounded half up to two decimals."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R41-T01-A01",
+          "case": "R41-T01",
+          "criterion": "R41-AC01",
+          "active_from": 41,
+          "active_through": 50,
+          "text": "Create separate directional ratings; report correct count and mean rounded half up to two decimals."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R41-T02",
+      "name": "invalid-rating",
+      "visibility": "public",
+      "covers": [
+        "R41-AC02"
+      ],
+      "given": "An unrelated actor, incomplete trip or noninteger/out-of-range score",
+      "when": "Submit a rating",
+      "assertions": [
+        "Return 403, 409 or 422 respectively with no aggregate change."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R41-T02-A01",
+          "case": "R41-T02",
+          "criterion": "R41-AC02",
+          "active_from": 41,
+          "active_through": 50,
+          "text": "Return 403, 409 or 422 respectively with no aggregate change."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R41-T03",
+      "name": "edit-window",
+      "visibility": "hidden",
+      "covers": [
+        "R41-AC03"
+      ],
+      "given": "A rating is edited at 24 hours minus one second and exactly 24 hours",
+      "when": "Submit the edits in separate fixtures",
+      "assertions": [
+        "Allow before expiry, reject at expiry; an allowed edit changes the aggregate without increasing count."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R41-T03-A01",
+          "case": "R41-T03",
+          "criterion": "R41-AC03",
+          "active_from": 41,
+          "active_through": 50,
+          "text": "Allow before expiry, reject at expiry; an allowed edit changes the aggregate without increasing count."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R41-T04",
+      "name": "rating-privacy",
+      "visibility": "hidden",
+      "covers": [
+        "R41-AC04"
+      ],
+      "given": "An account is later anonymized and duplicate rating requests replay after restart",
+      "when": "Read summaries and retry creation",
+      "assertions": [
+        "Preserve valid anonymous aggregates, prevent duplicate ratings and expose no deleted contact data."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R41-T04-A01",
+          "case": "R41-T04",
+          "criterion": "R41-AC04",
+          "active_from": 41,
+          "active_through": 50,
+          "text": "Preserve valid anonymous aggregates, prevent duplicate ratings and expose no deleted contact data."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G41",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

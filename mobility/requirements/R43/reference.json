@@ -1,0 +1,21 @@
+{
+  "requirement": "R43",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R43.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G42",
+  "solution_checkpoint": "G43",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R43-T01",
+    "R43-T02",
+    "R43-T03",
+    "R43-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "dispatch",
+      "given": "A requested trip and eligible drivers at distinct distances",
+      "when": "Dispatch as its rider",
+      "assertions": [
+        "Create one 30-second offer for the nearest driver and reserve that driver."
+      ]
+    },
+    {
+      "name": "unauthorized-dispatch",
+      "given": "A different rider or an unknown trip",
+      "when": "Request dispatch",
+      "assertions": [
+        "Return 403 or 404 respectively; no offer or reservation is created."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "requirement": "R42",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /trips/{id}/incidents",
+    "GET /incidents/{id}",
+    "POST /admin/incidents/{id}/resolve"
+  ],
+  "cases": [
+    {
+      "id": "R42-T01",
+      "name": "incident-workflow",
+      "visibility": "public",
+      "covers": [
+        "R42-AC01"
+      ],
+      "given": "A participant reports a nonempty bounded narrative",
+      "when": "Support reviews and resolves with a reason",
+      "assertions": [
+        "Persist submitted/reviewed/resolved history and audit the support actor; reporter can read permitted status."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R42-T01-A01",
+          "case": "R42-T01",
+          "criterion": "R42-AC01",
+          "active_from": 42,
+          "active_through": 50,
+          "text": "Persist submitted/reviewed/resolved history and audit the support actor; reporter can read permitted status."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R42-T02",
+      "name": "incident-access",
+      "visibility": "public",
+      "covers": [
+        "R42-AC02"
+      ],
+      "given": "An unrelated user or finance-only operator requests the narrative",
+      "when": "Read/resolve the incident",
+      "assertions": [
+        "Return 403; empty/oversized narratives return 422 rather than truncation."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R42-T02-A01",
+          "case": "R42-T02",
+          "criterion": "R42-AC02",
+          "active_from": 42,
+          "active_through": 50,
+          "text": "Return 403; empty/oversized narratives return 422 rather than truncation."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R42-T03",
+      "name": "resolution-replay",
+      "visibility": "hidden",
+      "covers": [
+        "R42-AC03"
+      ],
+      "given": "Support resolves an incident with a suspension action",
+      "when": "Repeat identical resolution then submit an incompatible one",
+      "assertions": [
+        "Identical replay is harmless; incompatible terminal change returns 409 without a second suspension/action."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R42-T03-A01",
+          "case": "R42-T03",
+          "criterion": "R42-AC03",
+          "active_from": 42,
+          "active_through": 50,
+          "text": "Identical replay is harmless; incompatible terminal change returns 409 without a second suspension/action."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R42-T04",
+      "name": "privacy-recovery",
+      "visibility": "hidden",
+      "covers": [
+        "R42-AC04"
+      ],
+      "given": "Incident resolution is interrupted or reporter is anonymized",
+      "when": "Restart and inspect authorized views",
+      "assertions": [
+        "Retain auditable safety status, protect narratives and avoid orphaned/duplicated suspension effects."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R42-T04-A01",
+          "case": "R42-T04",
+          "criterion": "R42-AC04",
+          "active_from": 42,
+          "active_through": 50,
+          "text": "Retain auditable safety status, protect narratives and avoid orphaned/duplicated suspension effects."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G42",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

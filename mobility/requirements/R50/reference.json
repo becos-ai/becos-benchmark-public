@@ -1,0 +1,21 @@
+{
+  "requirement": "R50",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R50.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G49",
+  "solution_checkpoint": "G50",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R50-T01",
+    "R50-T02",
+    "R50-T03",
+    "R50-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

@@ -1,0 +1,19 @@
+[project]
+name = "becos-swebench-harness"
+version = "0.1.0"
+description = "Harness for measuring becos memory's effect on coding-agent efficiency on SWE-rebench / SWE-bench Live tasks"
+requires-python = ">=3.11"
+dependencies = ["pyarrow>=15"]
+
+[project.scripts]
+bench = "bench.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bench"]
+
+[dependency-groups]
+dev = ["pytest>=8"]

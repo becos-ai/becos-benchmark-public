@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "reconcile-missing",
+      "given": "A signed fixture statement includes a known operation missing its local acknowledgment",
+      "when": "Dry-run then apply reconciliation",
+      "assertions": [
+        "Dry-run changes nothing; apply records the unambiguous provider outcome once and produces an audited reconciliation report."
+      ]
+    },
+    {
+      "name": "ambiguous-statement",
+      "given": "A provider statement conflicts on currency/amount or contains malformed operation IDs",
+      "when": "Reconcile",
+      "assertions": [
+        "Flag conflicting rows for review without inventing charges/refunds or silently balancing accounts; invalid input is rejected."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "format": "mobility-api-v1",
+  "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "http": [
+    {
+      "id": "health-live",
+      "method": "GET",
+      "path": "/health/live",
+      "request": null,
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Live"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {}
+    },
+    {
+      "id": "health-ready",
+      "method": "GET",
+      "path": "/health/ready",
+      "request": null,
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Ready"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {}
+    }
+  ],
+  "cli": [
+    {
+      "id": "serve",
+      "command": "serve",
+      "arguments": {
+        "$ref": "#/$defs/Settings"
+      },
+      "stdout": {
+        "$ref": "#/$defs/Ack"
+      },
+      "success_exit": 0,
+      "failure_exit": 2,
+      "stderr": {
+        "$ref": "#/$defs/Error"
+      },
+      "auth": "local-process"
+    }
+  ],
+  "fixture_schemas": [],
+  "cli_rules": {
+    "common_options": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "stdout": "one JSON object and newline on success; serve emits initial Ack then remains running",
+    "stderr": "sanitized JSON Error on failure; diagnostics must not contain credentials",
+    "argument_names": "snake_case schema keys become --kebab-case options; booleans are flags; list/object values use JSON",
+    "serve_lifecycle": "serve owns its port until SIGTERM; CLI common --config selects configuration, never credentials on command line"
+  },
+  "$defs": {
+    "Ack": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "Live": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "Ready": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "Settings": {
+      "type": "object",
+      "properties": {
+        "host": {
+          "type": "string",
+          "default": "127.0.0.1"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 8000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "wire_rules": {
+    "unknown_fields": "reject with 422",
+    "unknown_query_fields": "reject with 422",
+    "malformed_json": 400,
+    "domain_validation": 422,
+    "not_authenticated": 401,
+    "not_authorized": 403,
+    "missing": 404,
+    "conflict": 409,
+    "temporary_unavailability": 503,
+    "all_errors": "Error schema",
+    "get_body": "none",
+    "empty_post_body": "{}",
+    "collection_shape": "{items:[...]}",
+    "route_precedence": "literal paths take precedence over opaque-ID paths (e.g. /drivers/nearby)",
+    "auth_before_existence": "authenticate/authorize before disclosing another owner's entity",
+    "normalization": "strip surrounding name whitespace; normalize email and plate with strip+casefold; never normalize PIN or operation key"
+  }
+}

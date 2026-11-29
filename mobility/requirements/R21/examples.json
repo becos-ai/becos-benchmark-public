@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "accept-race",
+      "given": "Multiple acceptance attempts target the same eligible trip",
+      "when": "Execute requests concurrently with controlled barriers",
+      "assertions": [
+        "Exactly one assignment wins; losing incompatible attempts receive 409; repeated winner requests are harmless."
+      ]
+    },
+    {
+      "name": "driver-race",
+      "given": "Two trips compete for one driver",
+      "when": "Dispatch and accept concurrently",
+      "assertions": [
+        "At most one active trip owns the driver; the losing trip is left in a coherent unassigned/requested state."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "becos-swebench-driver",
+  "private": true,
+  "type": "module",
+  "description": "Runs one headless OpenCode V2 session for the becos SWE benchmark: owns the server, the watchdog, the step budget and the metrics.",
+  "scripts": {
+    "session": "bun src/run-session.ts",
+    "test": "bun test test/"
+  },
+  "dependencies": {
+    "@opencode/client": "2.0.32"
+  }
+}

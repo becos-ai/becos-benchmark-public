@@ -1,0 +1,21 @@
+{
+  "requirement": "R26",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R26.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G25",
+  "solution_checkpoint": "G26",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R26-T01",
+    "R26-T02",
+    "R26-T03",
+    "R26-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

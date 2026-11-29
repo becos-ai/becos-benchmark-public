@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "filtered-report",
+      "given": "Trips and settlements span several times/statuses",
+      "when": "Request an authorized report with filters",
+      "assertions": [
+        "Return matching rows and totals only, with stable timestamp/ID order and appropriate privacy fields."
+      ]
+    },
+    {
+      "name": "invalid-report",
+      "given": "Range is reversed, page size invalid or cursor malformed/used with different filters",
+      "when": "Request a page",
+      "assertions": [
+        "Return 422; reject wrong-scope access with 403 instead of leaking counts."
+      ]
+    }
+  ]
+}

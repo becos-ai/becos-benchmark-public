@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "booking",
+      "given": "A rider owns an unexpired unused quote",
+      "when": "Create a trip and inspect it after restart",
+      "assertions": [
+        "Return a requested trip with pinned route/fare and that rider; no driver is assigned yet."
+      ]
+    },
+    {
+      "name": "wrong-quote",
+      "given": "The quote is unknown, expired or owned by someone else",
+      "when": "Attempt booking",
+      "assertions": [
+        "Return 404 for absent, 409 for expired, 403 for another owner; create no trip."
+      ]
+    }
+  ]
+}

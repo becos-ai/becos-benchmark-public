@@ -1,0 +1,117 @@
+{
+  "requirement": "R31",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "pricing configuration",
+    "POST /quotes",
+    "quote price components"
+  ],
+  "cases": [
+    {
+      "id": "R31-T01",
+      "name": "surge-quote",
+      "visibility": "public",
+      "covers": [
+        "R31-AC01"
+      ],
+      "given": "Demand/supply ratio is 1.5 with fixed fixtures",
+      "when": "Create a new quote",
+      "assertions": [
+        "Apply multiplier 1.5 to the default pre-surge fare, half-up cents, and expose the pinned multiplier/components."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R31-T01-A01",
+          "case": "R31-T01",
+          "criterion": "R31-AC01",
+          "active_from": 31,
+          "active_through": 50,
+          "text": "Apply multiplier 1.5 to the default pre-surge fare, half-up cents, and expose the pinned multiplier/components."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R31-T02",
+      "name": "bad-policy",
+      "visibility": "public",
+      "covers": [
+        "R31-AC02"
+      ],
+      "given": "Multiplier settings are negative or tier boundaries invalid",
+      "when": "Load pricing configuration",
+      "assertions": [
+        "Reject the policy before activation; never create a quote using partially updated tiers."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R31-T02-A01",
+          "case": "R31-T02",
+          "criterion": "R31-AC02",
+          "active_from": 31,
+          "active_through": 50,
+          "text": "Reject the policy before activation; never create a quote using partially updated tiers."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R31-T03",
+      "name": "demand-boundaries",
+      "visibility": "hidden",
+      "covers": [
+        "R31-AC03"
+      ],
+      "given": "Demand timestamps lie exactly five minutes ago and ratios equal 1 or 2",
+      "when": "Quote at a fixed instant",
+      "assertions": [
+        "Include the lower time boundary; use 1x at ratio 1 and 1.5x at ratio 2; enforce maximum 2x."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R31-T03-A01",
+          "case": "R31-T03",
+          "criterion": "R31-AC03",
+          "active_from": 31,
+          "active_through": 50,
+          "text": "Include the lower time boundary; use 1x at ratio 1 and 1.5x at ratio 2; enforce maximum 2x."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R31-T04",
+      "name": "price-history",
+      "visibility": "hidden",
+      "covers": [
+        "R31-AC04"
+      ],
+      "given": "A quoted/booked trip predates a demand spike",
+      "when": "Read or complete it after the spike",
+      "assertions": [
+        "Keep its original price/multiplier; only new quotes use new demand conditions."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R31-T04-A01",
+          "case": "R31-T04",
+          "criterion": "R31-AC04",
+          "active_from": 31,
+          "active_through": 50,
+          "text": "Keep its original price/multiplier; only new quotes use new demand conditions."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G31",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

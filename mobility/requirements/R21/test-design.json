@@ -1,0 +1,116 @@
+{
+  "requirement": "R21",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /offers/{id}/accept",
+    "POST /trips/{id}/dispatch"
+  ],
+  "cases": [
+    {
+      "id": "R21-T01",
+      "name": "accept-race",
+      "visibility": "public",
+      "covers": [
+        "R21-AC01"
+      ],
+      "given": "Multiple acceptance attempts target the same eligible trip",
+      "when": "Execute requests concurrently with controlled barriers",
+      "assertions": [
+        "Exactly one assignment wins; losing incompatible attempts receive 409; repeated winner requests are harmless."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R21-T01-A01",
+          "case": "R21-T01",
+          "criterion": "R21-AC01",
+          "active_from": 21,
+          "active_through": 50,
+          "text": "Exactly one assignment wins; losing incompatible attempts receive 409; repeated winner requests are harmless."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R21-T02",
+      "name": "driver-race",
+      "visibility": "public",
+      "covers": [
+        "R21-AC02"
+      ],
+      "given": "Two trips compete for one driver",
+      "when": "Dispatch and accept concurrently",
+      "assertions": [
+        "At most one active trip owns the driver; the losing trip is left in a coherent unassigned/requested state."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R21-T02-A01",
+          "case": "R21-T02",
+          "criterion": "R21-AC02",
+          "active_from": 21,
+          "active_through": 50,
+          "text": "At most one active trip owns the driver; the losing trip is left in a coherent unassigned/requested state."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R21-T03",
+      "name": "accept-expiry-race",
+      "visibility": "hidden",
+      "covers": [
+        "R21-AC03"
+      ],
+      "given": "An offer reaches its deadline while acceptance competes with expiry handling",
+      "when": "Execute both operations under a fixed boundary clock",
+      "assertions": [
+        "Apply the documented expiry boundary consistently; never leave a trip assigned to an expired/released reservation."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R21-T03-A01",
+          "case": "R21-T03",
+          "criterion": "R21-AC03",
+          "active_from": 21,
+          "active_through": 50,
+          "text": "Apply the documented expiry boundary consistently; never leave a trip assigned to an expired/released reservation."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R21-T04",
+      "name": "transaction-failure",
+      "visibility": "hidden",
+      "covers": [
+        "R21-AC04"
+      ],
+      "given": "Inject failure after tentative assignment but before commit",
+      "when": "Retry after restart",
+      "assertions": [
+        "No half-assigned trip, orphan reservation or duplicate assignment remains."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R21-T04-A01",
+          "case": "R21-T04",
+          "criterion": "R21-AC04",
+          "active_from": 21,
+          "active_through": 50,
+          "text": "No half-assigned trip, orphan reservation or duplicate assignment remains."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G21",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

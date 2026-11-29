@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "complete-trip",
+      "given": "An assigned trip",
+      "when": "Start and complete it using the assigned driver's token",
+      "assertions": [
+        "Persist in_progress then completed, start/completion instants and pinned fare; release the driver."
+      ]
+    },
+    {
+      "name": "invalid-transition",
+      "given": "A requested or already cancelled trip",
+      "when": "Start or complete it",
+      "assertions": [
+        "Return 409; a different driver receives 403 even if the transition would otherwise be valid."
+      ]
+    }
+  ]
+}

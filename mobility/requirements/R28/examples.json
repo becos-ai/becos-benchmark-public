@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "category-match",
+      "given": "Vehicles differ in category, accessibility and seats",
+      "when": "Request an accessible three-passenger ride",
+      "assertions": [
+        "Only an accessible vehicle with at least three seats can be offered; accepted quote retains requested category/count."
+      ]
+    },
+    {
+      "name": "invalid-category",
+      "given": "Category unknown or passenger_count nonpositive/noninteger",
+      "when": "Search or quote/book",
+      "assertions": [
+        "Return 422; never silently substitute basic or truncate passenger count."
+      ]
+    }
+  ]
+}

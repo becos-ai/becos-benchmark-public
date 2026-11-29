@@ -1,0 +1,117 @@
+{
+  "requirement": "R36",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "operator authentication configuration",
+    "operator command routes",
+    "audit views"
+  ],
+  "cases": [
+    {
+      "id": "R36-T01",
+      "name": "scoped-command",
+      "visibility": "public",
+      "covers": [
+        "R36-AC01"
+      ],
+      "given": "A finance operator and a legitimate payout/refund command",
+      "when": "Execute the command",
+      "assertions": [
+        "Allow the action only within finance scope and append actor/action/reason to audit history."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R36-T01-A01",
+          "case": "R36-T01",
+          "criterion": "R36-AC01",
+          "active_from": 36,
+          "active_through": 50,
+          "text": "Allow the action only within finance scope and append actor/action/reason to audit history."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R36-T02",
+      "name": "scope-denial",
+      "visibility": "public",
+      "covers": [
+        "R36-AC02"
+      ],
+      "given": "Support or a rider attempts payout; finance attempts dispatch override",
+      "when": "Invoke commands outside scope",
+      "assertions": [
+        "Return 403 with no business-state mutation; reject unknown scope names during configuration."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R36-T02-A01",
+          "case": "R36-T02",
+          "criterion": "R36-AC02",
+          "active_from": 36,
+          "active_through": 50,
+          "text": "Return 403 with no business-state mutation; reject unknown scope names during configuration."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R36-T03",
+      "name": "bounded-override",
+      "visibility": "hidden",
+      "covers": [
+        "R36-AC03"
+      ],
+      "given": "An operations operator overrides a requested trip's assignment with a reason",
+      "when": "Perform and replay the command",
+      "assertions": [
+        "Revalidate eligibility/state, preserve one assignment and audit the override; terminal trips cannot be reopened."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R36-T03-A01",
+          "case": "R36-T03",
+          "criterion": "R36-AC03",
+          "active_from": 36,
+          "active_through": 50,
+          "text": "Revalidate eligibility/state, preserve one assignment and audit the override; terminal trips cannot be reopened."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R36-T04",
+      "name": "admin-safety",
+      "visibility": "hidden",
+      "covers": [
+        "R36-AC04"
+      ],
+      "given": "An operator attempts raw state/table mutation through the API",
+      "when": "Submit unsupported administrative input",
+      "assertions": [
+        "Reject it; do not expose a generic SQL/state-setting endpoint or bypass financial idempotency."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R36-T04-A01",
+          "case": "R36-T04",
+          "criterion": "R36-AC04",
+          "active_from": 36,
+          "active_through": 50,
+          "text": "Reject it; do not expose a generic SQL/state-setting endpoint or bypass financial idempotency."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G36",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

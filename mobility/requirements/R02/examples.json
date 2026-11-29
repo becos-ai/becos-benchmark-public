@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "precedence",
+      "given": "File sets host/port, clock and database path; environment overrides port and database path",
+      "when": "Launch with both sources",
+      "assertions": [
+        "Environment overrides matching file fields; unspecified file settings remain effective. Check port and clock immediately; verify effective database-path precedence using a migration sentinel when durable storage becomes available."
+      ]
+    },
+    {
+      "name": "invalid-config",
+      "given": "A malformed JSON file or invalid port",
+      "when": "Start with that configuration",
+      "assertions": [
+        "Exit nonzero before listening; identify the invalid field without exposing credentials."
+      ]
+    }
+  ]
+}

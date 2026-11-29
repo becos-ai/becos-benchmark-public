@@ -1,0 +1,116 @@
+{
+  "requirement": "R39",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "GET /admin/reports/trips",
+    "GET /admin/reports/settlements"
+  ],
+  "cases": [
+    {
+      "id": "R39-T01",
+      "name": "filtered-report",
+      "visibility": "public",
+      "covers": [
+        "R39-AC01"
+      ],
+      "given": "Trips and settlements span several times/statuses",
+      "when": "Request an authorized report with filters",
+      "assertions": [
+        "Return matching rows and totals only, with stable timestamp/ID order and appropriate privacy fields."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R39-T01-A01",
+          "case": "R39-T01",
+          "criterion": "R39-AC01",
+          "active_from": 39,
+          "active_through": 50,
+          "text": "Return matching rows and totals only, with stable timestamp/ID order and appropriate privacy fields."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R39-T02",
+      "name": "invalid-report",
+      "visibility": "public",
+      "covers": [
+        "R39-AC02"
+      ],
+      "given": "Range is reversed, page size invalid or cursor malformed/used with different filters",
+      "when": "Request a page",
+      "assertions": [
+        "Return 422; reject wrong-scope access with 403 instead of leaking counts."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R39-T02-A01",
+          "case": "R39-T02",
+          "criterion": "R39-AC02",
+          "active_from": 39,
+          "active_through": 50,
+          "text": "Return 422; reject wrong-scope access with 403 instead of leaking counts."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R39-T03",
+      "name": "pagination-writes",
+      "visibility": "hidden",
+      "covers": [
+        "R39-AC03"
+      ],
+      "given": "A report's first page is issued, then new matching rows are added",
+      "when": "Follow its remaining cursors",
+      "assertions": [
+        "Enumerate exactly the fixed snapshot once; a new first-page request may include new rows."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R39-T03-A01",
+          "case": "R39-T03",
+          "criterion": "R39-AC03",
+          "active_from": 39,
+          "active_through": 50,
+          "text": "Enumerate exactly the fixed snapshot once; a new first-page request may include new rows."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R39-T04",
+      "name": "report-restart",
+      "visibility": "hidden",
+      "covers": [
+        "R39-AC04"
+      ],
+      "given": "Restart between report pages and advance the clock to fifteen minutes after snapshot creation",
+      "when": "Resume before expiry, then at expiry",
+      "assertions": [
+        "Before expiry preserve the same snapshot; at expiry return 422 code=cursor_expired. Pagination must not renew its lifetime or silently switch snapshots."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R39-T04-A01",
+          "case": "R39-T04",
+          "criterion": "R39-AC04",
+          "active_from": 39,
+          "active_through": 50,
+          "text": "Before expiry preserve the same snapshot; at expiry return 422 code=cursor_expired. Pagination must not renew its lifetime or silently switch snapshots."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G39",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

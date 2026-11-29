@@ -1,0 +1,117 @@
+{
+  "requirement": "R04",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /riders",
+    "GET /riders/{id}",
+    "PATCH /riders/{id}"
+  ],
+  "cases": [
+    {
+      "id": "R04-T01",
+      "name": "register-update",
+      "visibility": "public",
+      "covers": [
+        "R04-AC01"
+      ],
+      "given": "A valid name, email and synthetic PIN",
+      "when": "Register and change the name",
+      "assertions": [
+        "Create one opaque rider ID; lookup returns the updated public profile without credential material."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R04-T01-A01",
+          "case": "R04-T01",
+          "criterion": "R04-AC01",
+          "active_from": 4,
+          "active_through": 50,
+          "text": "Create one opaque rider ID; lookup returns the updated public profile without credential material."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R04-T02",
+      "name": "invalid-input",
+      "visibility": "public",
+      "covers": [
+        "R04-AC02"
+      ],
+      "given": "An empty name, malformed email or PIN shorter than six characters",
+      "when": "Attempt registration",
+      "assertions": [
+        "Return 422 with no account created; duplicate normalized email returns 409."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R04-T02-A01",
+          "case": "R04-T02",
+          "criterion": "R04-AC02",
+          "active_from": 4,
+          "active_through": 50,
+          "text": "Return 422 with no account created; duplicate normalized email returns 409."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R04-T03",
+      "name": "missing-profile",
+      "visibility": "hidden",
+      "covers": [
+        "R04-AC03"
+      ],
+      "given": "An unknown opaque rider ID",
+      "when": "Read or update the profile",
+      "assertions": [
+        "Return 404; do not create a placeholder account."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R04-T03-A01",
+          "case": "R04-T03",
+          "criterion": "R04-AC03",
+          "active_from": 4,
+          "active_through": 50,
+          "text": "Return 404; do not create a placeholder account."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R04-T04",
+      "name": "durability",
+      "visibility": "hidden",
+      "covers": [
+        "R04-AC04"
+      ],
+      "given": "A registered rider",
+      "when": "Restart then update the rider to another rider's email",
+      "assertions": [
+        "The original account survives; conflicting update returns 409 and leaves both profiles unchanged."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R04-T04-A01",
+          "case": "R04-T04",
+          "criterion": "R04-AC04",
+          "active_from": 4,
+          "active_through": 50,
+          "text": "The original account survives; conflicting update returns 409 and leaves both profiles unchanged."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G04",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

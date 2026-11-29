@@ -1,0 +1,117 @@
+{
+  "requirement": "R50",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "versioned zone policy",
+    "quote/booking zone fields",
+    "existing eligibility and scheduled workflows"
+  ],
+  "cases": [
+    {
+      "id": "R50-T01",
+      "name": "zone-trip",
+      "visibility": "public",
+      "covers": [
+        "R50-AC01"
+      ],
+      "given": "Pickup lies in an active zone that allows the requested category and destination",
+      "when": "Quote/book/dispatch immediately and on schedule",
+      "assertions": [
+        "Persist pickup-zone policy with the accepted financial quote and apply the same eligibility restrictions in both flows."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R50-T01-A01",
+          "case": "R50-T01",
+          "criterion": "R50-AC01",
+          "active_from": 50,
+          "active_through": 50,
+          "text": "Persist pickup-zone policy with the accepted financial quote and apply the same eligibility restrictions in both flows."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R50-T02",
+      "name": "zone-denial",
+      "visibility": "public",
+      "covers": [
+        "R50-AC02"
+      ],
+      "given": "Pickup is outside active zones, category disallowed or cross-zone dropoff forbidden",
+      "when": "Quote or amend",
+      "assertions": [
+        "Return 422 with a specific domain code; failed amendment preserves the previous valid booking/assignment."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R50-T02-A01",
+          "case": "R50-T02",
+          "criterion": "R50-AC02",
+          "active_from": 50,
+          "active_through": 50,
+          "text": "Return 422 with a specific domain code; failed amendment preserves the previous valid booking/assignment."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R50-T03",
+      "name": "zone-boundary",
+      "visibility": "hidden",
+      "covers": [
+        "R50-AC03"
+      ],
+      "given": "Pickup lies on two inclusive rectangular boundaries",
+      "when": "Resolve its zone by lower numeric priority then zone-ID order",
+      "assertions": [
+        "Choose deterministically; reject overlapping interiors with equal priorities. Shared edges may tie and use zone ID; differing priorities may disambiguate overlapping interiors."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R50-T03-A01",
+          "case": "R50-T03",
+          "criterion": "R50-AC03",
+          "active_from": 50,
+          "active_through": 50,
+          "text": "Choose deterministically; reject overlapping interiors with equal priorities. Shared edges may tie and use zone ID; differing priorities may disambiguate overlapping interiors."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R50-T04",
+      "name": "zone-policy-change",
+      "visibility": "hidden",
+      "covers": [
+        "R50-AC04"
+      ],
+      "given": "A zone is deactivated after an ordinary or scheduled booking was accepted, before it starts",
+      "when": "Activate policy then dispatch/start old work and request new work",
+      "assertions": [
+        "Reject unsafe new work; terminate blocked unstarted bookings as service_unavailable with zero rider charge and idempotent release/refund. Preserve accepted fare records; permit already in-progress trips to finish without repricing."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R50-T04-A01",
+          "case": "R50-T04",
+          "criterion": "R50-AC04",
+          "active_from": 50,
+          "active_through": 50,
+          "text": "Reject unsafe new work; terminate blocked unstarted bookings as service_unavailable with zero rider charge and idempotent release/refund. Preserve accepted fare records; permit already in-progress trips to finish without repricing."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G50",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

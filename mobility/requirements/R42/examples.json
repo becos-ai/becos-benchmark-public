@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "incident-workflow",
+      "given": "A participant reports a nonempty bounded narrative",
+      "when": "Support reviews and resolves with a reason",
+      "assertions": [
+        "Persist submitted/reviewed/resolved history and audit the support actor; reporter can read permitted status."
+      ]
+    },
+    {
+      "name": "incident-access",
+      "given": "An unrelated user or finance-only operator requests the narrative",
+      "when": "Read/resolve the incident",
+      "assertions": [
+        "Return 403; empty/oversized narratives return 422 rather than truncation."
+      ]
+    }
+  ]
+}

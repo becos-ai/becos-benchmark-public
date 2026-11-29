@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "startup",
+      "given": "A clean process and unused port",
+      "when": "Start the service and request both health endpoints",
+      "assertions": [
+        "Both return HTTP 200 JSON with status=ok; liveness does not mutate state."
+      ]
+    },
+    {
+      "name": "unknown-route",
+      "given": "A running service",
+      "when": "Request a nonexistent route",
+      "assertions": [
+        "Return HTTP 404 and the shared JSON error envelope; never HTML or traceback."
+      ]
+    }
+  ]
+}

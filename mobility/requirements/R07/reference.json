@@ -1,0 +1,21 @@
+{
+  "requirement": "R07",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R07.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G06",
+  "solution_checkpoint": "G07",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R07-T01",
+    "R07-T02",
+    "R07-T03",
+    "R07-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

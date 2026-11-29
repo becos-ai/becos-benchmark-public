@@ -1,0 +1,116 @@
+{
+  "requirement": "R46",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "rate-limit policy configuration",
+    "HTTP 429 responses"
+  ],
+  "cases": [
+    {
+      "id": "R46-T01",
+      "name": "rate-limit",
+      "visibility": "public",
+      "covers": [
+        "R46-AC01"
+      ],
+      "given": "A principal reaches its configured route limit",
+      "when": "Submit another request within the fixed window",
+      "assertions": [
+        "Return 429 with remaining wait rounded up to whole seconds; create no trip/payment side effect."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R46-T01-A01",
+          "case": "R46-T01",
+          "criterion": "R46-AC01",
+          "active_from": 46,
+          "active_through": 50,
+          "text": "Return 429 with remaining wait rounded up to whole seconds; create no trip/payment side effect."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R46-T02",
+      "name": "limit-config",
+      "visibility": "public",
+      "covers": [
+        "R46-AC02"
+      ],
+      "given": "Count/window are nonpositive or route policy invalid",
+      "when": "Load configuration",
+      "assertions": [
+        "Reject it before activation; health and correctly verified callbacks remain exempt even under exhausted user limits."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R46-T02-A01",
+          "case": "R46-T02",
+          "criterion": "R46-AC02",
+          "active_from": 46,
+          "active_through": 50,
+          "text": "Reject it before activation; health and correctly verified callbacks remain exempt even under exhausted user limits."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R46-T03",
+      "name": "window-scope",
+      "visibility": "hidden",
+      "covers": [
+        "R46-AC03"
+      ],
+      "given": "Two principals or two independently configured routes share a clock",
+      "when": "Reach one limit then cross its next fixed-window boundary",
+      "assertions": [
+        "Do not consume another principal/route's budget; reset allowance at the exact boundary."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R46-T03-A01",
+          "case": "R46-T03",
+          "criterion": "R46-AC03",
+          "active_from": 46,
+          "active_through": 50,
+          "text": "Do not consume another principal/route's budget; reset allowance at the exact boundary."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R46-T04",
+      "name": "restart-limit",
+      "visibility": "hidden",
+      "covers": [
+        "R46-AC04"
+      ],
+      "given": "A limit is exhausted, the process restarts and simultaneous requests arrive",
+      "when": "Retry in the same window",
+      "assertions": [
+        "Persist the consumed budget and enforce atomic counting; restart/concurrency cannot create unlimited allowance."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R46-T04-A01",
+          "case": "R46-T04",
+          "criterion": "R46-AC04",
+          "active_from": 46,
+          "active_through": 50,
+          "text": "Persist the consumed budget and enforce atomic counting; restart/concurrency cannot create unlimited allowance."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G46",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

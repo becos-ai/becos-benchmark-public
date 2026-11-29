@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "due-dispatch",
+      "given": "A scheduled ride is five minutes from pickup and an eligible driver exists",
+      "when": "Run scheduled dispatch",
+      "assertions": [
+        "Create/link one ordinary trip and its offer, preserving schedule identity and ownership."
+      ]
+    },
+    {
+      "name": "not-due",
+      "given": "A scheduled ride is more than five minutes from pickup or already cancelled",
+      "when": "Run dispatch",
+      "assertions": [
+        "Create no trip or reservation and leave its status coherent."
+      ]
+    }
+  ]
+}

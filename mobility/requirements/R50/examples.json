@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "zone-trip",
+      "given": "Pickup lies in an active zone that allows the requested category and destination",
+      "when": "Quote/book/dispatch immediately and on schedule",
+      "assertions": [
+        "Persist pickup-zone policy with the accepted financial quote and apply the same eligibility restrictions in both flows."
+      ]
+    },
+    {
+      "name": "zone-denial",
+      "given": "Pickup is outside active zones, category disallowed or cross-zone dropoff forbidden",
+      "when": "Quote or amend",
+      "assertions": [
+        "Return 422 with a specific domain code; failed amendment preserves the previous valid booking/assignment."
+      ]
+    }
+  ]
+}

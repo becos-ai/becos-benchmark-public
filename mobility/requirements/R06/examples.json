@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "owner-login",
+      "given": "A registered rider with matching PIN and a configured bootstrap operator",
+      "when": "Obtain each token and inspect its principal; read/update the rider as owner",
+      "assertions": [
+        "Return one-hour tokens and the correct principal roles; owner actions succeed and responses never reveal credential material. Bootstrap operator authentication exists before privileged financial commands are introduced."
+      ]
+    },
+    {
+      "name": "invalid-login",
+      "given": "Unknown account or wrong PIN",
+      "when": "Request a token",
+      "assertions": [
+        "Return the same 401 error shape for both; malformed credentials return 422 without issuing a token."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "guaranteed-price",
+      "given": "A scheduled ride accepted a quote before a later surge",
+      "when": "Dispatch and complete after the surge",
+      "assertions": [
+        "Charge the accepted scheduled price; record its original components in the resulting receipt."
+      ]
+    },
+    {
+      "name": "expired-acceptance",
+      "given": "A rider attempts to create a schedule using an already expired quote",
+      "when": "Submit the schedule",
+      "assertions": [
+        "Reject with 409; accepting while valid locks the fare beyond the quote's later expiry."
+      ]
+    }
+  ]
+}

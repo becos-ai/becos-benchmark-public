@@ -1,0 +1,21 @@
+{
+  "requirement": "R04",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R04.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G03",
+  "solution_checkpoint": "G04",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R04-T01",
+    "R04-T02",
+    "R04-T03",
+    "R04-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

@@ -1,0 +1,117 @@
+{
+  "requirement": "R43",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "driver availability and eligibility",
+    "driver shift summary",
+    "recovery"
+  ],
+  "cases": [
+    {
+      "id": "R43-T01",
+      "name": "shift-accounting",
+      "visibility": "public",
+      "covers": [
+        "R43-AC01"
+      ],
+      "given": "A driver works several online intervals separated by short breaks",
+      "when": "Read shift summary and search eligibility",
+      "assertions": [
+        "Accumulate online time across breaks shorter than thirty minutes; exclude new offers once the cap is reached."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R43-T01-A01",
+          "case": "R43-T01",
+          "criterion": "R43-AC01",
+          "active_from": 43,
+          "active_through": 50,
+          "text": "Accumulate online time across breaks shorter than thirty minutes; exclude new offers once the cap is reached."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R43-T02",
+      "name": "bad-time",
+      "visibility": "public",
+      "covers": [
+        "R43-AC02"
+      ],
+      "given": "An availability update would move recorded time backward",
+      "when": "Apply it under a regressed injected clock",
+      "assertions": [
+        "Reject the inconsistent transition with 409; do not generate negative work time or extra allowance."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R43-T02-A01",
+          "case": "R43-T02",
+          "criterion": "R43-AC02",
+          "active_from": 43,
+          "active_through": 50,
+          "text": "Reject the inconsistent transition with 409; do not generate negative work time or extra allowance."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R43-T03",
+      "name": "rest-boundary",
+      "visibility": "hidden",
+      "covers": [
+        "R43-AC03"
+      ],
+      "given": "A capped driver is offline for 29m59s or 30m exactly",
+      "when": "Request online/dispatch eligibility",
+      "assertions": [
+        "Do not reset before thirty minutes; reset at thirty consecutive minutes, including across restart."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R43-T03-A01",
+          "case": "R43-T03",
+          "criterion": "R43-AC03",
+          "active_from": 43,
+          "active_through": 50,
+          "text": "Do not reset before thirty minutes; reset at thirty consecutive minutes, including across restart."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R43-T04",
+      "name": "active-shift-limit",
+      "visibility": "hidden",
+      "covers": [
+        "R43-AC04"
+      ],
+      "given": "A driver reaches eight hours during an active trip",
+      "when": "Finish it then redispatch",
+      "assertions": [
+        "Permit safe completion but exclude the driver from new work until qualified rest; persist shift accounting through recovery."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R43-T04-A01",
+          "case": "R43-T04",
+          "criterion": "R43-AC04",
+          "active_from": 43,
+          "active_through": 50,
+          "text": "Permit safe completion but exclude the driver from new work until qualified rest; persist shift accounting through recovery."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G43",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

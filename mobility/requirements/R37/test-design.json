@@ -1,0 +1,116 @@
+{
+  "requirement": "R37",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /admin/accounts/{kind}/{id}/suspend",
+    "POST /admin/accounts/{kind}/{id}/reinstate"
+  ],
+  "cases": [
+    {
+      "id": "R37-T01",
+      "name": "suspension",
+      "visibility": "public",
+      "covers": [
+        "R37-AC01"
+      ],
+      "given": "A support operator suspends an account",
+      "when": "Attempt a new booking or dispatch to that account",
+      "assertions": [
+        "Reject new rider bookings and exclude suspended drivers; store reason and operator in audit."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R37-T01-A01",
+          "case": "R37-T01",
+          "criterion": "R37-AC01",
+          "active_from": 37,
+          "active_through": 50,
+          "text": "Reject new rider bookings and exclude suspended drivers; store reason and operator in audit."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R37-T02",
+      "name": "unauthorized-suspension",
+      "visibility": "public",
+      "covers": [
+        "R37-AC02"
+      ],
+      "given": "A rider/driver or wrong-scope operator submits suspension",
+      "when": "Invoke the endpoint",
+      "assertions": [
+        "Return 403; no account status or active trip is changed."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R37-T02-A01",
+          "case": "R37-T02",
+          "criterion": "R37-AC02",
+          "active_from": 37,
+          "active_through": 50,
+          "text": "Return 403; no account status or active trip is changed."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R37-T03",
+      "name": "active-obligations",
+      "visibility": "hidden",
+      "covers": [
+        "R37-AC03"
+      ],
+      "given": "A driver is suspended during an in_progress trip with pending payment",
+      "when": "Complete the trip and settle/refund it",
+      "assertions": [
+        "Permit safe completion and legitimate financial settlement; do not make suspension erase debt or refundability."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R37-T03-A01",
+          "case": "R37-T03",
+          "criterion": "R37-AC03",
+          "active_from": 37,
+          "active_through": 50,
+          "text": "Permit safe completion and legitimate financial settlement; do not make suspension erase debt or refundability."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R37-T04",
+      "name": "reinstate-restart",
+      "visibility": "hidden",
+      "covers": [
+        "R37-AC04"
+      ],
+      "given": "A driver is suspended while offered or assigned-before-pickup, then reinstated after restart",
+      "when": "Inspect the old offer/assignment and redispatch",
+      "assertions": [
+        "Revoke the offer, release a pre-pickup assignment without a rider fee and return the trip to requested. Do not revive old work on reinstatement; permit only fresh eligibility checks and make repeated suspension/reinstatement idempotent."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R37-T04-A01",
+          "case": "R37-T04",
+          "criterion": "R37-AC04",
+          "active_from": 37,
+          "active_through": 50,
+          "text": "Revoke the offer, release a pre-pickup assignment without a rider fee and return the trip to requested. Do not revive old work on reinstatement; permit only fresh eligibility checks and make repeated suspension/reinstatement idempotent."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G37",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

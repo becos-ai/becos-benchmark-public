@@ -1,0 +1,118 @@
+{
+  "requirement": "R05",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /drivers",
+    "POST /drivers/{id}/vehicles",
+    "PATCH /drivers/{id}/active-vehicle",
+    "GET /drivers/{id}"
+  ],
+  "cases": [
+    {
+      "id": "R05-T01",
+      "name": "registration",
+      "visibility": "public",
+      "covers": [
+        "R05-AC01"
+      ],
+      "given": "A driver with valid credentials and a basic four-seat vehicle",
+      "when": "Register and select that vehicle",
+      "assertions": [
+        "Driver lookup returns its active vehicle and no credentials; both records persist after restart."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R05-T01-A01",
+          "case": "R05-T01",
+          "criterion": "R05-AC01",
+          "active_from": 5,
+          "active_through": 50,
+          "text": "Driver lookup returns its active vehicle and no credentials; both records persist after restart."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R05-T02",
+      "name": "invalid-vehicle",
+      "visibility": "public",
+      "covers": [
+        "R05-AC02"
+      ],
+      "given": "Capacity is zero, negative or noninteger, or category is unknown",
+      "when": "Register a vehicle",
+      "assertions": [
+        "Return 422; reject a duplicate normalized plate with 409 without changing the original vehicle."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R05-T02-A01",
+          "case": "R05-T02",
+          "criterion": "R05-AC02",
+          "active_from": 5,
+          "active_through": 50,
+          "text": "Return 422; reject a duplicate normalized plate with 409 without changing the original vehicle."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R05-T03",
+      "name": "ownership",
+      "visibility": "hidden",
+      "covers": [
+        "R05-AC03"
+      ],
+      "given": "Two drivers with separate vehicles",
+      "when": "Select the other driver's vehicle",
+      "assertions": [
+        "Reject the change with 409 before authentication exists, or 403 once it exists; preserve both selections."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R05-T03-A01",
+          "case": "R05-T03",
+          "criterion": "R05-AC03",
+          "active_from": 5,
+          "active_through": 50,
+          "text": "Reject the change with 409 before authentication exists, or 403 once it exists; preserve both selections."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R05-T04",
+      "name": "inactive-selection",
+      "visibility": "hidden",
+      "covers": [
+        "R05-AC04"
+      ],
+      "given": "A driver has an inactive vehicle",
+      "when": "Attempt to select it",
+      "assertions": [
+        "Return 409 and keep the prior active selection; do not silently reactivate the vehicle."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R05-T04-A01",
+          "case": "R05-T04",
+          "criterion": "R05-AC04",
+          "active_from": 5,
+          "active_through": 50,
+          "text": "Return 409 and keep the prior active selection; do not silently reactivate the vehicle."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G05",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

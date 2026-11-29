@@ -1,0 +1,117 @@
+{
+  "requirement": "R17",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /trips/{id}/payments/authorize",
+    "POST /payments/{id}/capture",
+    "GET /payments/{id}"
+  ],
+  "cases": [
+    {
+      "id": "R17-T01",
+      "name": "payment-lifecycle",
+      "visibility": "public",
+      "covers": [
+        "R17-AC01"
+      ],
+      "given": "A rider owns a trip and the fake provider approves",
+      "when": "Authorize, complete the trip, then capture",
+      "assertions": [
+        "Record provider/payment IDs and capture the accepted fare once in USD cents."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R17-T01-A01",
+          "case": "R17-T01",
+          "criterion": "R17-AC01",
+          "active_from": 17,
+          "active_through": 50,
+          "text": "Record provider/payment IDs and capture the accepted fare once in USD cents."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R17-T02",
+      "name": "early-capture",
+      "visibility": "public",
+      "covers": [
+        "R17-AC02"
+      ],
+      "given": "A trip is requested, assigned or in_progress",
+      "when": "Try capturing or accessing another rider's payment",
+      "assertions": [
+        "Reject premature capture with 409 and unrelated access with 403; do not charge."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R17-T02-A01",
+          "case": "R17-T02",
+          "criterion": "R17-AC02",
+          "active_from": 17,
+          "active_through": 50,
+          "text": "Reject premature capture with 409 and unrelated access with 403; do not charge."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R17-T03",
+      "name": "cancel-fee",
+      "visibility": "hidden",
+      "covers": [
+        "R17-AC03"
+      ],
+      "given": "A trip was cancelled with a 100-cent fee or no fee",
+      "when": "Authorize/capture its settlement",
+      "assertions": [
+        "Capture only the cancellation fee; a zero-fee cancellation produces no nonzero charge."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R17-T03-A01",
+          "case": "R17-T03",
+          "criterion": "R17-AC03",
+          "active_from": 17,
+          "active_through": 50,
+          "text": "Capture only the cancellation fee; a zero-fee cancellation produces no nonzero charge."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R17-T04",
+      "name": "provider-failure",
+      "visibility": "hidden",
+      "covers": [
+        "R17-AC04"
+      ],
+      "given": "The fake provider declines or repeats a request",
+      "when": "Authorize/capture again with the same operation key",
+      "assertions": [
+        "A decline records no successful charge; retries reuse the provider operation identity and cannot double capture."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R17-T04-A01",
+          "case": "R17-T04",
+          "criterion": "R17-AC04",
+          "active_from": 17,
+          "active_through": 50,
+          "text": "A decline records no successful charge; retries reuse the provider operation identity and cannot double capture."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G17",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "availability",
+      "given": "An authenticated driver has an eligible active vehicle",
+      "when": "Switch online then offline",
+      "assertions": [
+        "Both transitions succeed and lookup reports the last requested availability."
+      ]
+    },
+    {
+      "name": "no-vehicle",
+      "given": "A driver has no eligible active vehicle",
+      "when": "Request online status",
+      "assertions": [
+        "Return 409 and remain offline; unknown availability values return 422."
+      ]
+    }
+  ]
+}

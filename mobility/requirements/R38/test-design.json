@@ -1,0 +1,116 @@
+{
+  "requirement": "R38",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "account/audit/payment response views",
+    "error and diagnostic envelopes"
+  ],
+  "cases": [
+    {
+      "id": "R38-T01",
+      "name": "role-redaction",
+      "visibility": "public",
+      "covers": [
+        "R38-AC01"
+      ],
+      "given": "Owner, support and finance inspect the same permitted account/payment context",
+      "when": "Read their authorized views",
+      "assertions": [
+        "Return role-appropriate fields; support contacts are masked and finance sees no unrelated personal details."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R38-T01-A01",
+          "case": "R38-T01",
+          "criterion": "R38-AC01",
+          "active_from": 38,
+          "active_through": 50,
+          "text": "Return role-appropriate fields; support contacts are masked and finance sees no unrelated personal details."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R38-T02",
+      "name": "credential-leak",
+      "visibility": "public",
+      "covers": [
+        "R38-AC02"
+      ],
+      "given": "A request contains a synthetic PIN/token or fake provider secret and triggers an error",
+      "when": "Inspect response and documented diagnostic output",
+      "assertions": [
+        "Never include credential values, hashes, raw authorization headers or secret-bearing provider payloads."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R38-T02-A01",
+          "case": "R38-T02",
+          "criterion": "R38-AC02",
+          "active_from": 38,
+          "active_through": 50,
+          "text": "Never include credential values, hashes, raw authorization headers or secret-bearing provider payloads."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R38-T03",
+      "name": "cross-entity",
+      "visibility": "hidden",
+      "covers": [
+        "R38-AC03"
+      ],
+      "given": "A user guesses another account/trip/payment ID",
+      "when": "Read nested and collection endpoints",
+      "assertions": [
+        "Enforce ownership before serialization; redaction alone is not authorization and collections cannot leak other users' rows."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R38-T03-A01",
+          "case": "R38-T03",
+          "criterion": "R38-AC03",
+          "active_from": 38,
+          "active_through": 50,
+          "text": "Enforce ownership before serialization; redaction alone is not authorization and collections cannot leak other users' rows."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R38-T04",
+      "name": "audit-retention",
+      "visibility": "hidden",
+      "covers": [
+        "R38-AC04"
+      ],
+      "given": "Existing audit entries contain sensitive synthetic contact fields",
+      "when": "Read them through each role after restart",
+      "assertions": [
+        "Apply redaction consistently to historical and new records without deleting legitimate financial/audit facts."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R38-T04-A01",
+          "case": "R38-T04",
+          "criterion": "R38-AC04",
+          "active_from": 38,
+          "active_through": 50,
+          "text": "Apply redaction consistently to historical and new records without deleting legitimate financial/audit facts."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G38",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

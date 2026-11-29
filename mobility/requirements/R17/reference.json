@@ -1,0 +1,21 @@
+{
+  "requirement": "R17",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R17.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G16",
+  "solution_checkpoint": "G17",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R17-T01",
+    "R17-T02",
+    "R17-T03",
+    "R17-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

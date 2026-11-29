@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "earnings",
+      "given": "A completed trip settled 1000 cents and a cancellation settled 100",
+      "when": "Compute earnings and pay a batch",
+      "assertions": [
+        "Driver earns 800 and 80 cents respectively; batch total is 880 with one item per eligible earning."
+      ]
+    },
+    {
+      "name": "payout-access",
+      "given": "A driver tries to pay itself or inspect another driver's earnings",
+      "when": "Invoke protected operations",
+      "assertions": [
+        "Return 403; amounts from unsettled/failed payments are not payable."
+      ]
+    }
+  ]
+}

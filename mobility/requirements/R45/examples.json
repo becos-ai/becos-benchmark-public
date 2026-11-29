@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "circuit-open",
+      "given": "Three consecutive transient provider failures occur",
+      "when": "Attempt a fourth independent operation",
+      "assertions": [
+        "Open the circuit; fail fast with 503 without making another provider call and retain safe pending state."
+      ]
+    },
+    {
+      "name": "decline-not-outage",
+      "given": "Provider returns a legitimate card decline or malformed policy is supplied",
+      "when": "Process declines/configuration",
+      "assertions": [
+        "Business declines do not count as transient outages; invalid breaker thresholds/timeouts are rejected."
+      ]
+    }
+  ]
+}

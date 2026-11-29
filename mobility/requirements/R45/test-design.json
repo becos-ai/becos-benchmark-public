@@ -1,0 +1,116 @@
+{
+  "requirement": "R45",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "fake-provider adapter policy",
+    "operator provider health diagnostics"
+  ],
+  "cases": [
+    {
+      "id": "R45-T01",
+      "name": "circuit-open",
+      "visibility": "public",
+      "covers": [
+        "R45-AC01"
+      ],
+      "given": "Three consecutive transient provider failures occur",
+      "when": "Attempt a fourth independent operation",
+      "assertions": [
+        "Open the circuit; fail fast with 503 without making another provider call and retain safe pending state."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R45-T01-A01",
+          "case": "R45-T01",
+          "criterion": "R45-AC01",
+          "active_from": 45,
+          "active_through": 50,
+          "text": "Open the circuit; fail fast with 503 without making another provider call and retain safe pending state."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R45-T02",
+      "name": "decline-not-outage",
+      "visibility": "public",
+      "covers": [
+        "R45-AC02"
+      ],
+      "given": "Provider returns a legitimate card decline or malformed policy is supplied",
+      "when": "Process declines/configuration",
+      "assertions": [
+        "Business declines do not count as transient outages; invalid breaker thresholds/timeouts are rejected."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R45-T02-A01",
+          "case": "R45-T02",
+          "criterion": "R45-AC02",
+          "active_from": 45,
+          "active_through": 50,
+          "text": "Business declines do not count as transient outages; invalid breaker thresholds/timeouts are rejected."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R45-T03",
+      "name": "half-open",
+      "visibility": "hidden",
+      "covers": [
+        "R45-AC03"
+      ],
+      "given": "Clock reaches open_until exactly and concurrent operations arrive",
+      "when": "Allow a probe",
+      "assertions": [
+        "Permit at most one probe; success closes/reset counters, transient failure reopens for sixty seconds."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R45-T03-A01",
+          "case": "R45-T03",
+          "criterion": "R45-AC03",
+          "active_from": 45,
+          "active_through": 50,
+          "text": "Permit at most one probe; success closes/reset counters, transient failure reopens for sixty seconds."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R45-T04",
+      "name": "unknown-outcome",
+      "visibility": "hidden",
+      "covers": [
+        "R45-AC04"
+      ],
+      "given": "A capture timed out after possible provider acceptance and service restarts",
+      "when": "Recover after the breaker permits calls",
+      "assertions": [
+        "Reuse/reconcile the original operation ID; never issue an independent second capture or refund merely because the circuit changed."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R45-T04-A01",
+          "case": "R45-T04",
+          "criterion": "R45-AC04",
+          "active_from": 45,
+          "active_through": 50,
+          "text": "Reuse/reconcile the original operation ID; never issue an independent second capture or refund merely because the circuit changed."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G45",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

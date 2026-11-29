@@ -1,0 +1,124 @@
+{
+  "requirement": "R10",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /quotes",
+    "GET /quotes/{id}"
+  ],
+  "cases": [
+    {
+      "id": "R10-T01",
+      "name": "quote-price",
+      "visibility": "public",
+      "covers": [
+        "R10-AC01"
+      ],
+      "given": "Pickup (0,0), dropoff (0,0.01), fixed clock and default pricing",
+      "when": "Create a quote",
+      "assertions": [
+        "Return USD total_cents=311, rounded distance_m=1112 and expires_at=now+300s; price uses unrounded geodesic distance and decimal half-up cents."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R10-T01-A01",
+          "case": "R10-T01",
+          "criterion": "R10-AC01",
+          "active_from": 10,
+          "active_through": 50,
+          "text": "Return USD total_cents=311, rounded distance_m=1112 and expires_at=now+300s; price uses unrounded geodesic distance and decimal half-up cents."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R10-T02",
+      "name": "invalid-route",
+      "visibility": "public",
+      "covers": [
+        "R10-AC02"
+      ],
+      "given": "Coordinates invalid or pickup equals dropoff",
+      "when": "Request a quote",
+      "assertions": [
+        "Return 422 without creating a quote; missing authentication returns 401."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R10-T02-A01",
+          "case": "R10-T02",
+          "criterion": "R10-AC02",
+          "active_from": 10,
+          "active_through": 50,
+          "text": "Return 422 without creating a quote; missing authentication returns 401."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R10-T03",
+      "name": "quote-ownership",
+      "visibility": "hidden",
+      "covers": [
+        "R10-AC03"
+      ],
+      "given": "Two authenticated riders",
+      "when": "Read the first rider's quote with the second's token",
+      "assertions": [
+        "Return 403; owner lookup returns the same pinned price after restart."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R10-T03-A01",
+          "case": "R10-T03",
+          "criterion": "R10-AC03",
+          "active_from": 10,
+          "active_through": 50,
+          "text": "Return 403; owner lookup returns the same pinned price after restart."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R10-T04",
+      "name": "expiry",
+      "visibility": "hidden",
+      "covers": [
+        "R10-AC04"
+      ],
+      "given": "A quote has reached its expires_at instant",
+      "when": "Read the quote and attempt future booking use",
+      "assertions": [
+        "Lookup may show the expired quote, but expired=true and any booking use must fail; it remains usable strictly before expiry."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R10-T04-A01",
+          "case": "R10-T04",
+          "criterion": "R10-AC04",
+          "active_from": 10,
+          "active_through": 50,
+          "text": "Quote metadata marks expiry at now >= expires_at and preserves the pinned quote."
+        },
+        {
+          "id": "R10-T04-A02",
+          "case": "R10-T04",
+          "criterion": "R10-AC04",
+          "active_from": 11,
+          "active_through": 50,
+          "text": "Booking rejects an expired quote at/after expiry and accepts it strictly before expiry."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G10",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

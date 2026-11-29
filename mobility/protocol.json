@@ -1,0 +1,23 @@
+{
+  "study": "mobility-sequential-v1",
+  "status": "specification-review",
+  "frozen": false,
+  "arms": ["without-memory", "with-memory"],
+  "single_agent": true,
+  "fresh_session_per_requirement": true,
+  "carry_own_code": true,
+  "generated_handoffs": false,
+  "within_requirement_interruption": false,
+  "requirement_count": 50,
+  "preferred_steps": [40, 60],
+  "length_exclusion": false,
+  "model": {"provider": "openrouter", "id": "z-ai/glm-4.6", "variant": "thinking", "upstream": "novita", "quantization": "bf16", "allow_fallbacks": false},
+  "memory_backend": "https://dev.becos.ai",
+  "tenant_scope": "one-fresh-tenant-per-chain-repetition",
+  "pilot": {"requirements": [11, 12, 13, 14, 15], "initial_checkpoint": "G10", "paired_repetitions": 2, "coding_sessions": 20, "coding_allowance_minutes": 90, "parallel": 1},
+  "calibration": {"requirements": [10, 18, 24, 35, 48], "memory": false, "repetitions": 1, "predecessor": "reference-G(N-1)"},
+  "required_gates": ["specification-review", "api-schema-review", "executable-tests", "reference-gold-validation", "reference-review", "calibration-approval", "calibration-review", "pilot-freeze", "pilot-spending-approval", "pilot-integrity-review", "main-freeze", "main-spending-approval"],
+  "main_repetitions": null,
+  "capture_timeout_seconds": 1200,
+  "paid_runs_authorized": false
+}

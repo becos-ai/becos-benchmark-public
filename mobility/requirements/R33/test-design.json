@@ -1,0 +1,117 @@
+{
+  "requirement": "R33",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "configured promotion fixtures",
+    "quote promotion_code",
+    "receipt discount fields"
+  ],
+  "cases": [
+    {
+      "id": "R33-T01",
+      "name": "promotion",
+      "visibility": "public",
+      "covers": [
+        "R33-AC01"
+      ],
+      "given": "A valid 20-percent promotion capped at 100 cents applies to a 1000-cent pre-discount quote",
+      "when": "Quote and book",
+      "assertions": [
+        "Discount exactly 100 cents, charge 900 and record the code/rule snapshot."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R33-T01-A01",
+          "case": "R33-T01",
+          "criterion": "R33-AC01",
+          "active_from": 33,
+          "active_through": 50,
+          "text": "Discount exactly 100 cents, charge 900 and record the code/rule snapshot."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R33-T02",
+      "name": "invalid-promotion",
+      "visibility": "public",
+      "covers": [
+        "R33-AC02"
+      ],
+      "given": "Code unknown, expired or exhausted for the rider",
+      "when": "Request a promoted quote/booking",
+      "assertions": [
+        "Return 422 for unknown code or 409 for ineligible usage; no reservation/discount is silently created."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R33-T02-A01",
+          "case": "R33-T02",
+          "criterion": "R33-AC02",
+          "active_from": 33,
+          "active_through": 50,
+          "text": "Return 422 for unknown code or 409 for ineligible usage; no reservation/discount is silently created."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R33-T03",
+      "name": "usage-race",
+      "visibility": "hidden",
+      "covers": [
+        "R33-AC03"
+      ],
+      "given": "Two bookings race for the rider's last allowed use",
+      "when": "Submit with separate idempotency keys",
+      "assertions": [
+        "At most one consumes the use; retrying its booking does not consume another use."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R33-T03-A01",
+          "case": "R33-T03",
+          "criterion": "R33-AC03",
+          "active_from": 33,
+          "active_through": 50,
+          "text": "At most one consumes the use; retrying its booking does not consume another use."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R33-T04",
+      "name": "promotion-refund",
+      "visibility": "hidden",
+      "covers": [
+        "R33-AC04"
+      ],
+      "given": "A promoted paid trip is partially refunded or a free requested booking cancelled",
+      "when": "Inspect money and usage after restart",
+      "assertions": [
+        "Refund never exceeds discounted captured funds; only free pre-assignment cancellation releases the reserved use."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R33-T04-A01",
+          "case": "R33-T04",
+          "criterion": "R33-AC04",
+          "active_from": 33,
+          "active_through": 50,
+          "text": "Refund never exceeds discounted captured funds; only free pre-assignment cancellation releases the reserved use."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G33",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "requirement": "R01",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "CLI serve --host --port",
+    "GET /health/live",
+    "GET /health/ready"
+  ],
+  "cases": [
+    {
+      "id": "R01-T01",
+      "name": "startup",
+      "visibility": "public",
+      "covers": [
+        "R01-AC01"
+      ],
+      "given": "A clean process and unused port",
+      "when": "Start the service and request both health endpoints",
+      "assertions": [
+        "Both return HTTP 200 JSON with status=ok; liveness does not mutate state."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R01-T01-A01",
+          "case": "R01-T01",
+          "criterion": "R01-AC01",
+          "active_from": 1,
+          "active_through": 50,
+          "text": "Both return HTTP 200 JSON with status=ok; liveness does not mutate state."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R01-T02",
+      "name": "unknown-route",
+      "visibility": "public",
+      "covers": [
+        "R01-AC02"
+      ],
+      "given": "A running service",
+      "when": "Request a nonexistent route",
+      "assertions": [
+        "Return HTTP 404 and the shared JSON error envelope; never HTML or traceback."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R01-T02-A01",
+          "case": "R01-T02",
+          "criterion": "R01-AC02",
+          "active_from": 1,
+          "active_through": 50,
+          "text": "Return HTTP 404 and the shared JSON error envelope; never HTML or traceback."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R01-T03",
+      "name": "shutdown",
+      "visibility": "hidden",
+      "covers": [
+        "R01-AC03"
+      ],
+      "given": "A running service",
+      "when": "Send SIGTERM, then start again on the same port",
+      "assertions": [
+        "Exit cleanly within five seconds; the next process can bind the port."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R01-T03-A01",
+          "case": "R01-T03",
+          "criterion": "R01-AC03",
+          "active_from": 1,
+          "active_through": 50,
+          "text": "Exit cleanly within five seconds; the next process can bind the port."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R01-T04",
+      "name": "bind-failure",
+      "visibility": "hidden",
+      "covers": [
+        "R01-AC04"
+      ],
+      "given": "Another process owns the configured port",
+      "when": "Start the service on that port",
+      "assertions": [
+        "Exit nonzero without claiming readiness or terminating the unrelated process."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R01-T04-A01",
+          "case": "R01-T04",
+          "criterion": "R01-AC04",
+          "active_from": 1,
+          "active_through": 50,
+          "text": "Exit nonzero without claiming readiness or terminating the unrelated process."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G01",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

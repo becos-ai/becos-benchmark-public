@@ -1,0 +1,1804 @@
+{
+  "format": "mobility-activation-v1",
+  "assertions": [
+    {
+      "id": "R01-T01-A01",
+      "case": "R01-T01",
+      "criterion": "R01-AC01",
+      "active_from": 1,
+      "active_through": 50,
+      "text": "Both return HTTP 200 JSON with status=ok; liveness does not mutate state."
+    },
+    {
+      "id": "R01-T02-A01",
+      "case": "R01-T02",
+      "criterion": "R01-AC02",
+      "active_from": 1,
+      "active_through": 50,
+      "text": "Return HTTP 404 and the shared JSON error envelope; never HTML or traceback."
+    },
+    {
+      "id": "R01-T03-A01",
+      "case": "R01-T03",
+      "criterion": "R01-AC03",
+      "active_from": 1,
+      "active_through": 50,
+      "text": "Exit cleanly within five seconds; the next process can bind the port."
+    },
+    {
+      "id": "R01-T04-A01",
+      "case": "R01-T04",
+      "criterion": "R01-AC04",
+      "active_from": 1,
+      "active_through": 50,
+      "text": "Exit nonzero without claiming readiness or terminating the unrelated process."
+    },
+    {
+      "id": "R02-T01-A01",
+      "case": "R02-T01",
+      "criterion": "R02-AC01",
+      "active_from": 2,
+      "active_through": 50,
+      "text": "Environment port overrides file port; unspecified file host/clock settings remain effective."
+    },
+    {
+      "id": "R02-T01-A02",
+      "case": "R02-T01",
+      "criterion": "R02-AC01",
+      "active_from": 3,
+      "active_through": 50,
+      "text": "Environment database path overrides file database path, demonstrated with the documented migration sentinel fixture."
+    },
+    {
+      "id": "R02-T02-A01",
+      "case": "R02-T02",
+      "criterion": "R02-AC02",
+      "active_from": 2,
+      "active_through": 50,
+      "text": "Exit nonzero before listening; identify the invalid field without exposing credentials."
+    },
+    {
+      "id": "R02-T03-A01",
+      "case": "R02-T03",
+      "criterion": "R02-AC03",
+      "active_from": 2,
+      "active_through": 50,
+      "text": "Return the equivalent UTC instant; keep it fixed across requests until restart."
+    },
+    {
+      "id": "R02-T04-A01",
+      "case": "R02-T04",
+      "criterion": "R02-AC04",
+      "active_from": 2,
+      "active_through": 50,
+      "text": "Reject it before listening; do not silently fall back to wall-clock time."
+    },
+    {
+      "id": "R03-T01-A01",
+      "case": "R03-T01",
+      "criterion": "R03-AC01",
+      "active_from": 3,
+      "active_through": 50,
+      "text": "Both migration commands succeed; readiness reports the current schema_version and database=ready."
+    },
+    {
+      "id": "R03-T02-A01",
+      "case": "R03-T02",
+      "criterion": "R03-AC02",
+      "active_from": 3,
+      "active_through": 50,
+      "text": "Reject duplicate versions before applying any newly discovered migration."
+    },
+    {
+      "id": "R03-T03-A01",
+      "case": "R03-T03",
+      "criterion": "R03-AC03",
+      "active_from": 3,
+      "active_through": 50,
+      "text": "The sentinel persists once; applied migrations are not repeated."
+    },
+    {
+      "id": "R03-T04-A01",
+      "case": "R03-T04",
+      "criterion": "R03-AC04",
+      "active_from": 3,
+      "active_through": 50,
+      "text": "Roll back that entire migration and its version marker; preserve prior schema/data; exit nonzero."
+    },
+    {
+      "id": "R04-T01-A01",
+      "case": "R04-T01",
+      "criterion": "R04-AC01",
+      "active_from": 4,
+      "active_through": 50,
+      "text": "Create one opaque rider ID; lookup returns the updated public profile without credential material."
+    },
+    {
+      "id": "R04-T02-A01",
+      "case": "R04-T02",
+      "criterion": "R04-AC02",
+      "active_from": 4,
+      "active_through": 50,
+      "text": "Return 422 with no account created; duplicate normalized email returns 409."
+    },
+    {
+      "id": "R04-T03-A01",
+      "case": "R04-T03",
+      "criterion": "R04-AC03",
+      "active_from": 4,
+      "active_through": 50,
+      "text": "Return 404; do not create a placeholder account."
+    },
+    {
+      "id": "R04-T04-A01",
+      "case": "R04-T04",
+      "criterion": "R04-AC04",
+      "active_from": 4,
+      "active_through": 50,
+      "text": "The original account survives; conflicting update returns 409 and leaves both profiles unchanged."
+    },
+    {
+      "id": "R05-T01-A01",
+      "case": "R05-T01",
+      "criterion": "R05-AC01",
+      "active_from": 5,
+      "active_through": 50,
+      "text": "Driver lookup returns its active vehicle and no credentials; both records persist after restart."
+    },
+    {
+      "id": "R05-T02-A01",
+      "case": "R05-T02",
+      "criterion": "R05-AC02",
+      "active_from": 5,
+      "active_through": 50,
+      "text": "Return 422; reject a duplicate normalized plate with 409 without changing the original vehicle."
+    },
+    {
+      "id": "R05-T03-A01",
+      "case": "R05-T03",
+      "criterion": "R05-AC03",
+      "active_from": 5,
+      "active_through": 50,
+      "text": "Reject the change with 409 before authentication exists, or 403 once it exists; preserve both selections."
+    },
+    {
+      "id": "R05-T04-A01",
+      "case": "R05-T04",
+      "criterion": "R05-AC04",
+      "active_from": 5,
+      "active_through": 50,
+      "text": "Return 409 and keep the prior active selection; do not silently reactivate the vehicle."
+    },
+    {
+      "id": "R06-T01-A01",
+      "case": "R06-T01",
+      "criterion": "R06-AC01",
+      "active_from": 6,
+      "active_through": 50,
+      "text": "Return one-hour tokens and the correct principal roles; owner actions succeed and responses never reveal credential material. Bootstrap operator authentication exists before privileged financial commands are introduced."
+    },
+    {
+      "id": "R06-T02-A01",
+      "case": "R06-T02",
+      "criterion": "R06-AC02",
+      "active_from": 6,
+      "active_through": 50,
+      "text": "Return the same 401 error shape for both; malformed credentials return 422 without issuing a token."
+    },
+    {
+      "id": "R06-T03-A01",
+      "case": "R06-T03",
+      "criterion": "R06-AC03",
+      "active_from": 6,
+      "active_through": 50,
+      "text": "Return 401 at and after expiry; the same token works strictly before expiry."
+    },
+    {
+      "id": "R06-T04-A01",
+      "case": "R06-T04",
+      "criterion": "R06-AC04",
+      "active_from": 6,
+      "active_through": 50,
+      "text": "Return 403 with no change; missing/invalid bearer token returns 401. Public onboarding and health remain accessible."
+    },
+    {
+      "id": "R07-T01-A01",
+      "case": "R07-T01",
+      "criterion": "R07-AC01",
+      "active_from": 7,
+      "active_through": 50,
+      "text": "Both transitions succeed and lookup reports the last requested availability."
+    },
+    {
+      "id": "R07-T02-A01",
+      "case": "R07-T02",
+      "criterion": "R07-AC02",
+      "active_from": 7,
+      "active_through": 50,
+      "text": "Return 409 and remain offline; unknown availability values return 422."
+    },
+    {
+      "id": "R07-T03-A01",
+      "case": "R07-T03",
+      "criterion": "R07-AC03",
+      "active_from": 7,
+      "active_through": 50,
+      "text": "Return 403 without changing its status."
+    },
+    {
+      "id": "R07-T04-A01",
+      "case": "R07-T04",
+      "criterion": "R07-AC04",
+      "active_from": 7,
+      "active_through": 50,
+      "text": "Online/offline availability survives restart."
+    },
+    {
+      "id": "R07-T04-A02",
+      "case": "R07-T04",
+      "criterion": "R07-AC04",
+      "active_from": 13,
+      "active_through": 50,
+      "text": "An assigned driver is not dispatchable merely by toggling online."
+    },
+    {
+      "id": "R08-T01-A01",
+      "case": "R08-T01",
+      "criterion": "R08-AC01",
+      "active_from": 8,
+      "active_through": 50,
+      "text": "Persist latitude, longitude and UTC timestamp; return fresh=true."
+    },
+    {
+      "id": "R08-T02-A01",
+      "case": "R08-T02",
+      "criterion": "R08-AC02",
+      "active_from": 8,
+      "active_through": 50,
+      "text": "Return 422 and preserve any prior valid location."
+    },
+    {
+      "id": "R08-T03-A01",
+      "case": "R08-T03",
+      "criterion": "R08-AC03",
+      "active_from": 8,
+      "active_through": 50,
+      "text": "fresh is true at 120 seconds and false at 121 seconds; no sleep-based timing."
+    },
+    {
+      "id": "R08-T04-A01",
+      "case": "R08-T04",
+      "criterion": "R08-AC04",
+      "active_from": 8,
+      "active_through": 50,
+      "text": "Acknowledge as ignored without replacing the newer coordinates; retained location survives restart."
+    },
+    {
+      "id": "R09-T01-A01",
+      "case": "R09-T01",
+      "criterion": "R09-AC01",
+      "active_from": 9,
+      "active_through": 50,
+      "text": "Return only online drivers with eligible vehicles and fresh locations, ordered by distance then driver ID."
+    },
+    {
+      "id": "R09-T02-A01",
+      "case": "R09-T02",
+      "criterion": "R09-AC02",
+      "active_from": 9,
+      "active_through": 50,
+      "text": "Return 422; require a rider/admin principal rather than exposing driver search anonymously."
+    },
+    {
+      "id": "R09-T03-A01",
+      "case": "R09-T03",
+      "criterion": "R09-AC03",
+      "active_from": 9,
+      "active_through": 50,
+      "text": "Include the driver; a strictly greater distance is excluded without rounding it into range."
+    },
+    {
+      "id": "R09-T04-A01",
+      "case": "R09-T04",
+      "criterion": "R09-AC04",
+      "active_from": 9,
+      "active_through": 50,
+      "text": "Exclude it immediately; an empty match set is 200 with an empty list, not 404."
+    },
+    {
+      "id": "R10-T01-A01",
+      "case": "R10-T01",
+      "criterion": "R10-AC01",
+      "active_from": 10,
+      "active_through": 50,
+      "text": "Return USD total_cents=311, rounded distance_m=1112 and expires_at=now+300s; price uses unrounded geodesic distance and decimal half-up cents."
+    },
+    {
+      "id": "R10-T02-A01",
+      "case": "R10-T02",
+      "criterion": "R10-AC02",
+      "active_from": 10,
+      "active_through": 50,
+      "text": "Return 422 without creating a quote; missing authentication returns 401."
+    },
+    {
+      "id": "R10-T03-A01",
+      "case": "R10-T03",
+      "criterion": "R10-AC03",
+      "active_from": 10,
+      "active_through": 50,
+      "text": "Return 403; owner lookup returns the same pinned price after restart."
+    },
+    {
+      "id": "R10-T04-A01",
+      "case": "R10-T04",
+      "criterion": "R10-AC04",
+      "active_from": 10,
+      "active_through": 50,
+      "text": "Quote metadata marks expiry at now >= expires_at and preserves the pinned quote."
+    },
+    {
+      "id": "R10-T04-A02",
+      "case": "R10-T04",
+      "criterion": "R10-AC04",
+      "active_from": 11,
+      "active_through": 50,
+      "text": "Booking rejects an expired quote at/after expiry and accepts it strictly before expiry."
+    },
+    {
+      "id": "R11-T01-A01",
+      "case": "R11-T01",
+      "criterion": "R11-AC01",
+      "active_from": 11,
+      "active_through": 50,
+      "text": "Return a requested trip with pinned route/fare and that rider; no driver is assigned yet."
+    },
+    {
+      "id": "R11-T02-A01",
+      "case": "R11-T02",
+      "criterion": "R11-AC02",
+      "active_from": 11,
+      "active_through": 50,
+      "text": "Return 404 for absent, 409 for expired, 403 for another owner; create no trip."
+    },
+    {
+      "id": "R11-T03-A01",
+      "case": "R11-T03",
+      "criterion": "R11-AC03",
+      "active_from": 11,
+      "active_through": 50,
+      "text": "Return 409 and keep exactly one trip."
+    },
+    {
+      "id": "R11-T04-A01",
+      "case": "R11-T04",
+      "criterion": "R11-AC04",
+      "active_from": 11,
+      "active_through": 50,
+      "text": "No half-created trip or consumed-without-trip quote remains; one subsequent booking can succeed."
+    },
+    {
+      "id": "R12-T01-A01",
+      "case": "R12-T01",
+      "criterion": "R12-AC01",
+      "active_from": 12,
+      "active_through": 50,
+      "text": "Create one 30-second offer for the nearest driver and reserve that driver."
+    },
+    {
+      "id": "R12-T02-A01",
+      "case": "R12-T02",
+      "criterion": "R12-AC02",
+      "active_from": 12,
+      "active_through": 50,
+      "text": "Return 403 or 404 respectively; no offer or reservation is created."
+    },
+    {
+      "id": "R12-T03-A01",
+      "case": "R12-T03",
+      "criterion": "R12-AC03",
+      "active_from": 12,
+      "active_through": 50,
+      "text": "Choose the smaller opaque ID; all repeats return the same active offer without extending its deadline."
+    },
+    {
+      "id": "R12-T04-A01",
+      "case": "R12-T04",
+      "criterion": "R12-AC04",
+      "active_from": 12,
+      "active_through": 50,
+      "text": "Return 409 code=no_driver_available; keep the trip requested and do not fabricate an assignment."
+    },
+    {
+      "id": "R13-T01-A01",
+      "case": "R13-T01",
+      "criterion": "R13-AC01",
+      "active_from": 13,
+      "active_through": 50,
+      "text": "First acceptance assigns the trip; identical repeats return the assigned result without extra side effects."
+    },
+    {
+      "id": "R13-T02-A01",
+      "case": "R13-T02",
+      "criterion": "R13-AC02",
+      "active_from": 13,
+      "active_through": 50,
+      "text": "Return 403 and preserve the original offer/reservation."
+    },
+    {
+      "id": "R13-T03-A01",
+      "case": "R13-T03",
+      "criterion": "R13-AC03",
+      "active_from": 13,
+      "active_through": 50,
+      "text": "Reject acceptance with 409, release the old reservation and choose another eligible driver."
+    },
+    {
+      "id": "R13-T04-A01",
+      "case": "R13-T04",
+      "criterion": "R13-AC04",
+      "active_from": 13,
+      "active_through": 50,
+      "text": "Repeat rejection is harmless; the rejecting driver remains excluded for this trip and is available for other trips."
+    },
+    {
+      "id": "R14-T01-A01",
+      "case": "R14-T01",
+      "criterion": "R14-AC01",
+      "active_from": 14,
+      "active_through": 50,
+      "text": "Persist in_progress then completed, start/completion instants and pinned fare; release the driver."
+    },
+    {
+      "id": "R14-T02-A01",
+      "case": "R14-T02",
+      "criterion": "R14-AC02",
+      "active_from": 14,
+      "active_through": 50,
+      "text": "Starting/completing a requested trip returns 409; a different driver receives 403."
+    },
+    {
+      "id": "R14-T02-A02",
+      "case": "R14-T02",
+      "criterion": "R14-AC02",
+      "active_from": 15,
+      "active_through": 50,
+      "text": "Starting/completing a cancelled trip returns 409 without mutation."
+    },
+    {
+      "id": "R14-T03-A01",
+      "case": "R14-T03",
+      "criterion": "R14-AC03",
+      "active_from": 14,
+      "active_through": 50,
+      "text": "Repeated completion retains the original terminal result/timestamps."
+    },
+    {
+      "id": "R14-T03-A02",
+      "case": "R14-T03",
+      "criterion": "R14-AC03",
+      "active_from": 17,
+      "active_through": 50,
+      "text": "Repeated completion does not repeat any financial effect."
+    },
+    {
+      "id": "R14-T03-A03",
+      "case": "R14-T03",
+      "criterion": "R14-AC03",
+      "active_from": 22,
+      "active_through": 50,
+      "text": "Repeated completion does not create another transition event."
+    },
+    {
+      "id": "R14-T04-A01",
+      "case": "R14-T04",
+      "criterion": "R14-AC04",
+      "active_from": 14,
+      "active_through": 50,
+      "text": "Retain the assignment and original start time; completion succeeds exactly once."
+    },
+    {
+      "id": "R15-T01-A01",
+      "case": "R15-T01",
+      "criterion": "R15-AC01",
+      "active_from": 15,
+      "active_through": 50,
+      "text": "Persist cancelled with zero fee; release every reservation, retain the original cancellation time and make the repeat harmless."
+    },
+    {
+      "id": "R15-T02-A01",
+      "case": "R15-T02",
+      "criterion": "R15-AC02",
+      "active_from": 15,
+      "active_through": 50,
+      "text": "Return 409 for forbidden state or 403 for unrelated actor; preserve trip and driver state."
+    },
+    {
+      "id": "R15-T03-A01",
+      "case": "R15-T03",
+      "criterion": "R15-AC03",
+      "active_from": 15,
+      "active_through": 50,
+      "text": "Charge zero before the inclusive 120-second boundary and 100 cents at it. cancellation_actor_id equals the cancelling rider's ID; cancellation_rule is rider_before_grace at 119 seconds and rider_after_grace at 120 seconds. Preserve this metadata on replay and restart."
+    },
+    {
+      "id": "R15-T04-A01",
+      "case": "R15-T04",
+      "criterion": "R15-AC04",
+      "active_from": 15,
+      "active_through": 50,
+      "text": "Driver cancellation is idempotent, free to the rider, and releases the driver across restart."
+    },
+    {
+      "id": "R15-T04-A02",
+      "case": "R15-T04",
+      "criterion": "R15-AC04",
+      "active_from": 17,
+      "active_through": 50,
+      "text": "Driver cancellation cannot create a duplicate or nonzero provider charge."
+    },
+    {
+      "id": "R16-T01-A01",
+      "case": "R16-T01",
+      "criterion": "R16-AC01",
+      "active_from": 16,
+      "active_through": 50,
+      "text": "Return the same trip ID/result and do not consume another quote or create another trip."
+    },
+    {
+      "id": "R16-T02-A01",
+      "case": "R16-T02",
+      "criterion": "R16-AC02",
+      "active_from": 16,
+      "active_through": 50,
+      "text": "Return 409 code=idempotency_conflict and preserve both original booking and second quote."
+    },
+    {
+      "id": "R16-T03-A01",
+      "case": "R16-T03",
+      "criterion": "R16-AC03",
+      "active_from": 16,
+      "active_through": 50,
+      "text": "Each gets its own result; keys cannot expose another rider's response. At exactly 24 hours the key expires, but quote single-use rules still apply."
+    },
+    {
+      "id": "R16-T04-A01",
+      "case": "R16-T04",
+      "criterion": "R16-AC04",
+      "active_from": 16,
+      "active_through": 50,
+      "text": "Create one trip and one committed idempotency result; interrupted storage commits leave both or neither."
+    },
+    {
+      "id": "R17-T01-A01",
+      "case": "R17-T01",
+      "criterion": "R17-AC01",
+      "active_from": 17,
+      "active_through": 50,
+      "text": "Record provider/payment IDs and capture the accepted fare once in USD cents."
+    },
+    {
+      "id": "R17-T02-A01",
+      "case": "R17-T02",
+      "criterion": "R17-AC02",
+      "active_from": 17,
+      "active_through": 50,
+      "text": "Reject premature capture with 409 and unrelated access with 403; do not charge."
+    },
+    {
+      "id": "R17-T03-A01",
+      "case": "R17-T03",
+      "criterion": "R17-AC03",
+      "active_from": 17,
+      "active_through": 50,
+      "text": "Capture only the cancellation fee; a zero-fee cancellation produces no nonzero charge."
+    },
+    {
+      "id": "R17-T04-A01",
+      "case": "R17-T04",
+      "criterion": "R17-AC04",
+      "active_from": 17,
+      "active_through": 50,
+      "text": "A decline records no successful charge; retries reuse the provider operation identity and cannot double capture."
+    },
+    {
+      "id": "R18-T01-A01",
+      "case": "R18-T01",
+      "criterion": "R18-AC01",
+      "active_from": 18,
+      "active_through": 50,
+      "text": "Persist captured state and one corresponding financial effect, including any reserved internal credit once; acknowledge the event. A validly signed capture for an unready trip or mismatched provider amount/currency returns 409 provider_state_conflict without a new local charge."
+    },
+    {
+      "id": "R18-T02-A01",
+      "case": "R18-T02",
+      "criterion": "R18-AC02",
+      "active_from": 18,
+      "active_through": 50,
+      "text": "Return 401 before mutation; malformed event shape returns 422 after valid signature verification."
+    },
+    {
+      "id": "R18-T03-A01",
+      "case": "R18-T03",
+      "criterion": "R18-AC03",
+      "active_from": 18,
+      "active_through": 50,
+      "text": "Do not regress captured to authorized or double apply effects; a reused event ID with different bytes returns 409."
+    },
+    {
+      "id": "R18-T04-A01",
+      "case": "R18-T04",
+      "criterion": "R18-AC04",
+      "active_from": 18,
+      "active_through": 50,
+      "text": "Event receipt, payment state and financial effect commit together or not at all; the retry converges once."
+    },
+    {
+      "id": "R19-T01-A01",
+      "case": "R19-T01",
+      "criterion": "R19-AC01",
+      "active_from": 19,
+      "active_through": 50,
+      "text": "Persist two refunds totaling 1000; report remaining_refundable_cents=0."
+    },
+    {
+      "id": "R19-T02-A01",
+      "case": "R19-T02",
+      "criterion": "R19-AC02",
+      "active_from": 19,
+      "active_through": 50,
+      "text": "Return 422 for invalid amount or 409 for insufficient refundable balance; unauthorized actors receive 403."
+    },
+    {
+      "id": "R19-T03-A01",
+      "case": "R19-T03",
+      "criterion": "R19-AC03",
+      "active_from": 19,
+      "active_through": 50,
+      "text": "Identical replay returns the same refund; changed payload returns 409 without another provider call/effect."
+    },
+    {
+      "id": "R19-T04-A01",
+      "case": "R19-T04",
+      "criterion": "R19-AC04",
+      "active_from": 19,
+      "active_through": 50,
+      "text": "Never refund above 1000; failed refunds do not consume available funds permanently; committed refund state survives restart."
+    },
+    {
+      "id": "R20-T01-A01",
+      "case": "R20-T01",
+      "criterion": "R20-AC01",
+      "active_from": 20,
+      "active_through": 50,
+      "text": "Itemized amounts sum to captured cents; net_paid_cents equals captured minus successful refunds in USD."
+    },
+    {
+      "id": "R20-T02-A01",
+      "case": "R20-T02",
+      "criterion": "R20-AC02",
+      "active_from": 20,
+      "active_through": 50,
+      "text": "Return 403 or 401 and disclose no financial details."
+    },
+    {
+      "id": "R20-T03-A01",
+      "case": "R20-T03",
+      "criterion": "R20-AC03",
+      "active_from": 20,
+      "active_through": 50,
+      "text": "Show cancellation rather than a full fare; preserve charged/refunded/net totals."
+    },
+    {
+      "id": "R20-T04-A01",
+      "case": "R20-T04",
+      "criterion": "R20-AC04",
+      "active_from": 20,
+      "active_through": 50,
+      "text": "Changing configured base/rate settings does not alter an existing receipt."
+    },
+    {
+      "id": "R20-T04-A02",
+      "case": "R20-T04",
+      "criterion": "R20-AC04",
+      "active_from": 31,
+      "active_through": 50,
+      "text": "Demand pricing does not rewrite historical receipt price components."
+    },
+    {
+      "id": "R20-T04-A03",
+      "case": "R20-T04",
+      "criterion": "R20-AC04",
+      "active_from": 33,
+      "active_through": 50,
+      "text": "A new promotion cannot retrospectively discount an existing receipt."
+    },
+    {
+      "id": "R21-T01-A01",
+      "case": "R21-T01",
+      "criterion": "R21-AC01",
+      "active_from": 21,
+      "active_through": 50,
+      "text": "Exactly one assignment wins; losing incompatible attempts receive 409; repeated winner requests are harmless."
+    },
+    {
+      "id": "R21-T02-A01",
+      "case": "R21-T02",
+      "criterion": "R21-AC02",
+      "active_from": 21,
+      "active_through": 50,
+      "text": "At most one active trip owns the driver; the losing trip is left in a coherent unassigned/requested state."
+    },
+    {
+      "id": "R21-T03-A01",
+      "case": "R21-T03",
+      "criterion": "R21-AC03",
+      "active_from": 21,
+      "active_through": 50,
+      "text": "Apply the documented expiry boundary consistently; never leave a trip assigned to an expired/released reservation."
+    },
+    {
+      "id": "R21-T04-A01",
+      "case": "R21-T04",
+      "criterion": "R21-AC04",
+      "active_from": 21,
+      "active_through": 50,
+      "text": "No half-assigned trip, orphan reservation or duplicate assignment remains."
+    },
+    {
+      "id": "R22-T01-A01",
+      "case": "R22-T01",
+      "criterion": "R22-AC01",
+      "active_from": 22,
+      "active_through": 50,
+      "text": "Create one stable event intent per committed transition; mark successful delivery without changing business state."
+    },
+    {
+      "id": "R22-T02-A01",
+      "case": "R22-T02",
+      "criterion": "R22-AC02",
+      "active_from": 22,
+      "active_through": 50,
+      "text": "No event is delivered for an uncommitted transition; invalid delivery limits are rejected."
+    },
+    {
+      "id": "R22-T03-A01",
+      "case": "R22-T03",
+      "criterion": "R22-AC03",
+      "active_from": 22,
+      "active_through": 50,
+      "text": "Retain the intent and event ID until success; retry uses the same bytes/identity rather than a new business event."
+    },
+    {
+      "id": "R22-T04-A01",
+      "case": "R22-T04",
+      "criterion": "R22-AC04",
+      "active_from": 22,
+      "active_through": 50,
+      "text": "At-least-once redelivery is permitted with the same ID; no domain operation is repeated and pending events are not lost."
+    },
+    {
+      "id": "R23-T01-A01",
+      "case": "R23-T01",
+      "criterion": "R23-AC01",
+      "active_from": 23,
+      "active_through": 50,
+      "text": "Apply each logical downstream effect once, retaining stable source event IDs."
+    },
+    {
+      "id": "R23-T02-A01",
+      "case": "R23-T02",
+      "criterion": "R23-AC02",
+      "active_from": 23,
+      "active_through": 50,
+      "text": "Quarantine the malformed event with a sanitized reason and process the valid event; do not mark poison as successfully applied."
+    },
+    {
+      "id": "R23-T03-A01",
+      "case": "R23-T03",
+      "criterion": "R23-AC03",
+      "active_from": 23,
+      "active_through": 50,
+      "text": "Do not regress materialized state or repeat accounting; any deferred dependency is explicit and retryable."
+    },
+    {
+      "id": "R23-T04-A01",
+      "case": "R23-T04",
+      "criterion": "R23-AC04",
+      "active_from": 23,
+      "active_through": 50,
+      "text": "Effect and receipt are atomic or safely deduplicated; the repeated event cannot duplicate an effect."
+    },
+    {
+      "id": "R24-T01-A01",
+      "case": "R24-T01",
+      "criterion": "R24-AC01",
+      "active_from": 24,
+      "active_through": 50,
+      "text": "Retain live assignments; resume only outstanding work with original operation/event IDs."
+    },
+    {
+      "id": "R24-T02-A01",
+      "case": "R24-T02",
+      "criterion": "R24-AC02",
+      "active_from": 24,
+      "active_through": 50,
+      "text": "Exit nonzero with sanitized diagnostics; do not declare success or create a new empty database over existing state."
+    },
+    {
+      "id": "R24-T03-A01",
+      "case": "R24-T03",
+      "criterion": "R24-AC03",
+      "active_from": 24,
+      "active_through": 50,
+      "text": "Expire and release the reservation once; the driver is available, and redispatch respects prior expiry exclusions."
+    },
+    {
+      "id": "R24-T04-A01",
+      "case": "R24-T04",
+      "criterion": "R24-AC04",
+      "active_from": 24,
+      "active_through": 50,
+      "text": "Complete independent safe work, retain explicit pending failure state and converge without duplicate captures/events."
+    },
+    {
+      "id": "R25-T01-A01",
+      "case": "R25-T01",
+      "criterion": "R25-AC01",
+      "active_from": 25,
+      "active_through": 50,
+      "text": "Include committed actions with actor/entity and UTC time in timestamp/sequence order; financial actions reference stable operation IDs."
+    },
+    {
+      "id": "R25-T02-A01",
+      "case": "R25-T02",
+      "criterion": "R25-AC02",
+      "active_from": 25,
+      "active_through": 50,
+      "text": "Return 403 for reading; audit modification is unsupported and cannot alter past entries."
+    },
+    {
+      "id": "R25-T03-A01",
+      "case": "R25-T03",
+      "criterion": "R25-AC03",
+      "active_from": 25,
+      "active_through": 50,
+      "text": "Stable sequence tie-breaking preserves action order and no duplicate audit action appears on idempotent replay."
+    },
+    {
+      "id": "R25-T04-A01",
+      "case": "R25-T04",
+      "criterion": "R25-AC04",
+      "active_from": 25,
+      "active_through": 50,
+      "text": "No successful audit action is committed for the rolled-back operation; deny diagnostics remain separate and sanitized."
+    },
+    {
+      "id": "R26-T01-A01",
+      "case": "R26-T01",
+      "criterion": "R26-AC01",
+      "active_from": 26,
+      "active_through": 50,
+      "text": "Persist scheduled status, rider, route and UTC pickup instant; do not immediately reserve a driver."
+    },
+    {
+      "id": "R26-T02-A01",
+      "case": "R26-T02",
+      "criterion": "R26-AC02",
+      "active_from": 26,
+      "active_through": 50,
+      "text": "Return 422 without consuming funds or reserving a driver."
+    },
+    {
+      "id": "R26-T03-A01",
+      "case": "R26-T03",
+      "criterion": "R26-AC03",
+      "active_from": 26,
+      "active_through": 50,
+      "text": "Accept both inclusive boundaries and normalize equivalent instants consistently; reject strictly outside the window."
+    },
+    {
+      "id": "R26-T04-A01",
+      "case": "R26-T04",
+      "criterion": "R26-AC04",
+      "active_from": 26,
+      "active_through": 50,
+      "text": "Retain cancelled status with no dispatch/payment side effects; repeated cancellation is harmless and another rider is forbidden."
+    },
+    {
+      "id": "R27-T01-A01",
+      "case": "R27-T01",
+      "criterion": "R27-AC01",
+      "active_from": 27,
+      "active_through": 50,
+      "text": "Create/link one ordinary trip and its offer, preserving schedule identity and ownership."
+    },
+    {
+      "id": "R27-T02-A01",
+      "case": "R27-T02",
+      "criterion": "R27-AC02",
+      "active_from": 27,
+      "active_through": 50,
+      "text": "Create no trip or reservation and leave its status coherent."
+    },
+    {
+      "id": "R27-T03-A01",
+      "case": "R27-T03",
+      "criterion": "R27-AC03",
+      "active_from": 27,
+      "active_through": 50,
+      "text": "Permit attempts through the inclusive ten-minute cutoff; afterward mark unfulfilled without charging the rider."
+    },
+    {
+      "id": "R27-T04-A01",
+      "case": "R27-T04",
+      "criterion": "R27-AC04",
+      "active_from": 27,
+      "active_through": 50,
+      "text": "Reuse the same trip and offer lifecycle; do not book or reserve twice."
+    },
+    {
+      "id": "R28-T01-A01",
+      "case": "R28-T01",
+      "criterion": "R28-AC01",
+      "active_from": 28,
+      "active_through": 50,
+      "text": "Only an accessible vehicle with at least three seats can be offered; accepted quote retains requested category/count."
+    },
+    {
+      "id": "R28-T02-A01",
+      "case": "R28-T02",
+      "criterion": "R28-AC02",
+      "active_from": 28,
+      "active_through": 50,
+      "text": "Return 422; never silently substitute basic or truncate passenger count."
+    },
+    {
+      "id": "R28-T03-A01",
+      "case": "R28-T03",
+      "criterion": "R28-AC03",
+      "active_from": 28,
+      "active_through": 50,
+      "text": "Allow equality; reject vehicles with one fewer seat consistently in both paths."
+    },
+    {
+      "id": "R28-T04-A01",
+      "case": "R28-T04",
+      "criterion": "R28-AC04",
+      "active_from": 28,
+      "active_through": 50,
+      "text": "Reject with 409 and release/reassign safely; do not complete assignment using stale eligibility."
+    },
+    {
+      "id": "R29-T01-A01",
+      "case": "R29-T01",
+      "criterion": "R29-AC01",
+      "active_from": 29,
+      "active_through": 50,
+      "text": "Fare uses all legs and trip progress exposes ordered stops; completion succeeds after the final required stop."
+    },
+    {
+      "id": "R29-T02-A01",
+      "case": "R29-T02",
+      "criterion": "R29-AC02",
+      "active_from": 29,
+      "active_through": 50,
+      "text": "Return 422; no partial route/progress update occurs."
+    },
+    {
+      "id": "R29-T03-A01",
+      "case": "R29-T03",
+      "criterion": "R29-AC03",
+      "active_from": 29,
+      "active_through": 50,
+      "text": "Out-of-order advance returns 409; identical arrival replay is harmless and does not skip another stop."
+    },
+    {
+      "id": "R29-T04-A01",
+      "case": "R29-T04",
+      "criterion": "R29-AC04",
+      "active_from": 29,
+      "active_through": 50,
+      "text": "Persist progress and pinned quote; completion before remaining stops returns 409."
+    },
+    {
+      "id": "R30-T01-A01",
+      "case": "R30-T01",
+      "criterion": "R30-AC01",
+      "active_from": 30,
+      "active_through": 50,
+      "text": "Replace route and accepted price atomically, increment version and retain an eligible existing driver."
+    },
+    {
+      "id": "R30-T02-A01",
+      "case": "R30-T02",
+      "criterion": "R30-AC02",
+      "active_from": 30,
+      "active_through": 50,
+      "text": "Reject with 409, 403 or the documented quote error; leave original booking, fare and quote usage intact."
+    },
+    {
+      "id": "R30-T03-A01",
+      "case": "R30-T03",
+      "criterion": "R30-AC03",
+      "active_from": 30,
+      "active_through": 50,
+      "text": "At most one commits; stale requests return 409 without overwriting the newer change. A decline preserves the original booking; unknown outcomes remain pending until reconciled under the same operation ID; void unused replacement authorizations without duplicate financial effects."
+    },
+    {
+      "id": "R30-T04-A01",
+      "case": "R30-T04",
+      "criterion": "R30-AC04",
+      "active_from": 30,
+      "active_through": 50,
+      "text": "Release the old driver and invalidate its offer; retain one coherent amended trip and new accepted price."
+    },
+    {
+      "id": "R31-T01-A01",
+      "case": "R31-T01",
+      "criterion": "R31-AC01",
+      "active_from": 31,
+      "active_through": 50,
+      "text": "Apply multiplier 1.5 to the default pre-surge fare, half-up cents, and expose the pinned multiplier/components."
+    },
+    {
+      "id": "R31-T02-A01",
+      "case": "R31-T02",
+      "criterion": "R31-AC02",
+      "active_from": 31,
+      "active_through": 50,
+      "text": "Reject the policy before activation; never create a quote using partially updated tiers."
+    },
+    {
+      "id": "R31-T03-A01",
+      "case": "R31-T03",
+      "criterion": "R31-AC03",
+      "active_from": 31,
+      "active_through": 50,
+      "text": "Include the lower time boundary; use 1x at ratio 1 and 1.5x at ratio 2; enforce maximum 2x."
+    },
+    {
+      "id": "R31-T04-A01",
+      "case": "R31-T04",
+      "criterion": "R31-AC04",
+      "active_from": 31,
+      "active_through": 50,
+      "text": "Keep its original price/multiplier; only new quotes use new demand conditions."
+    },
+    {
+      "id": "R32-T01-A01",
+      "case": "R32-T01",
+      "criterion": "R32-AC01",
+      "active_from": 32,
+      "active_through": 50,
+      "text": "Charge the accepted scheduled price; record its original components in the resulting receipt."
+    },
+    {
+      "id": "R32-T02-A01",
+      "case": "R32-T02",
+      "criterion": "R32-AC02",
+      "active_from": 32,
+      "active_through": 50,
+      "text": "Reject with 409; accepting while valid locks the fare beyond the quote's later expiry."
+    },
+    {
+      "id": "R32-T03-A01",
+      "case": "R32-T03",
+      "criterion": "R32-AC03",
+      "active_from": 32,
+      "active_through": 50,
+      "text": "Replace the guaranteed fare once and preserve version checks; a failed amendment leaves the old guarantee intact."
+    },
+    {
+      "id": "R32-T04-A01",
+      "case": "R32-T04",
+      "criterion": "R32-AC04",
+      "active_from": 32,
+      "active_through": 50,
+      "text": "Preserve one accepted price and one trip; do not apply demand pricing or capture a second time."
+    },
+    {
+      "id": "R33-T01-A01",
+      "case": "R33-T01",
+      "criterion": "R33-AC01",
+      "active_from": 33,
+      "active_through": 50,
+      "text": "Discount exactly 100 cents, charge 900 and record the code/rule snapshot."
+    },
+    {
+      "id": "R33-T02-A01",
+      "case": "R33-T02",
+      "criterion": "R33-AC02",
+      "active_from": 33,
+      "active_through": 50,
+      "text": "Return 422 for unknown code or 409 for ineligible usage; no reservation/discount is silently created."
+    },
+    {
+      "id": "R33-T03-A01",
+      "case": "R33-T03",
+      "criterion": "R33-AC03",
+      "active_from": 33,
+      "active_through": 50,
+      "text": "At most one consumes the use; retrying its booking does not consume another use."
+    },
+    {
+      "id": "R33-T04-A01",
+      "case": "R33-T04",
+      "criterion": "R33-AC04",
+      "active_from": 33,
+      "active_through": 50,
+      "text": "Refund never exceeds discounted captured funds; only free pre-assignment cancellation releases the reserved use."
+    },
+    {
+      "id": "R34-T01-A01",
+      "case": "R34-T01",
+      "criterion": "R34-AC01",
+      "active_from": 34,
+      "active_through": 50,
+      "text": "Reserve/spend 300 credit and 700 provider cents, leaving a nonnegative balance and explicit funding breakdown."
+    },
+    {
+      "id": "R34-T02-A01",
+      "case": "R34-T02",
+      "criterion": "R34-AC02",
+      "active_from": 34,
+      "active_through": 50,
+      "text": "Return 403 for cross-account access or reject invalid grants; balances cannot be created by ordinary riders."
+    },
+    {
+      "id": "R34-T03-A01",
+      "case": "R34-T03",
+      "criterion": "R34-AC03",
+      "active_from": 34,
+      "active_through": 50,
+      "text": "Both refund 3 credit cents and 7 provider cents. Totals exactly match requested cents, neither source exceeds its captured amount, and retries do not repeat allocations."
+    },
+    {
+      "id": "R34-T04-A01",
+      "case": "R34-T04",
+      "criterion": "R34-AC04",
+      "active_from": 34,
+      "active_through": 50,
+      "text": "Never overdraw; failed authorization releases its reservation and idempotent replay never spends/restores credits twice."
+    },
+    {
+      "id": "R35-T01-A01",
+      "case": "R35-T01",
+      "criterion": "R35-AC01",
+      "active_from": 35,
+      "active_through": 50,
+      "text": "Driver earns 800 and 80 cents respectively; batch total is 880 with one item per eligible earning."
+    },
+    {
+      "id": "R35-T02-A01",
+      "case": "R35-T02",
+      "criterion": "R35-AC02",
+      "active_from": 35,
+      "active_through": 50,
+      "text": "Return 403; amounts from unsettled/failed payments are not payable."
+    },
+    {
+      "id": "R35-T03-A01",
+      "case": "R35-T03",
+      "criterion": "R35-AC03",
+      "active_from": 35,
+      "active_through": 50,
+      "text": "Record a -200-cent adjustment without a negative provider payout; later pay 100 cents. Preserve the original completed payout and audit. For a 3-cent net trip refunded down to 2 cents, entitlement stays 2 cents, so the adjustment is zero."
+    },
+    {
+      "id": "R35-T04-A01",
+      "case": "R35-T04",
+      "criterion": "R35-AC04",
+      "active_from": 35,
+      "active_through": 50,
+      "text": "Reuse the same payout identity; do not pay twice or lose the outstanding adjustment."
+    },
+    {
+      "id": "R36-T01-A01",
+      "case": "R36-T01",
+      "criterion": "R36-AC01",
+      "active_from": 36,
+      "active_through": 50,
+      "text": "Allow the action only within finance scope and append actor/action/reason to audit history."
+    },
+    {
+      "id": "R36-T02-A01",
+      "case": "R36-T02",
+      "criterion": "R36-AC02",
+      "active_from": 36,
+      "active_through": 50,
+      "text": "Return 403 with no business-state mutation; reject unknown scope names during configuration."
+    },
+    {
+      "id": "R36-T03-A01",
+      "case": "R36-T03",
+      "criterion": "R36-AC03",
+      "active_from": 36,
+      "active_through": 50,
+      "text": "Revalidate eligibility/state, preserve one assignment and audit the override; terminal trips cannot be reopened."
+    },
+    {
+      "id": "R36-T04-A01",
+      "case": "R36-T04",
+      "criterion": "R36-AC04",
+      "active_from": 36,
+      "active_through": 50,
+      "text": "Reject it; do not expose a generic SQL/state-setting endpoint or bypass financial idempotency."
+    },
+    {
+      "id": "R37-T01-A01",
+      "case": "R37-T01",
+      "criterion": "R37-AC01",
+      "active_from": 37,
+      "active_through": 50,
+      "text": "Reject new rider bookings and exclude suspended drivers; store reason and operator in audit."
+    },
+    {
+      "id": "R37-T02-A01",
+      "case": "R37-T02",
+      "criterion": "R37-AC02",
+      "active_from": 37,
+      "active_through": 50,
+      "text": "Return 403; no account status or active trip is changed."
+    },
+    {
+      "id": "R37-T03-A01",
+      "case": "R37-T03",
+      "criterion": "R37-AC03",
+      "active_from": 37,
+      "active_through": 50,
+      "text": "Permit safe completion and legitimate financial settlement; do not make suspension erase debt or refundability."
+    },
+    {
+      "id": "R37-T04-A01",
+      "case": "R37-T04",
+      "criterion": "R37-AC04",
+      "active_from": 37,
+      "active_through": 50,
+      "text": "Revoke the offer, release a pre-pickup assignment without a rider fee and return the trip to requested. Do not revive old work on reinstatement; permit only fresh eligibility checks and make repeated suspension/reinstatement idempotent."
+    },
+    {
+      "id": "R38-T01-A01",
+      "case": "R38-T01",
+      "criterion": "R38-AC01",
+      "active_from": 38,
+      "active_through": 50,
+      "text": "Return role-appropriate fields; support contacts are masked and finance sees no unrelated personal details."
+    },
+    {
+      "id": "R38-T02-A01",
+      "case": "R38-T02",
+      "criterion": "R38-AC02",
+      "active_from": 38,
+      "active_through": 50,
+      "text": "Never include credential values, hashes, raw authorization headers or secret-bearing provider payloads."
+    },
+    {
+      "id": "R38-T03-A01",
+      "case": "R38-T03",
+      "criterion": "R38-AC03",
+      "active_from": 38,
+      "active_through": 50,
+      "text": "Enforce ownership before serialization; redaction alone is not authorization and collections cannot leak other users' rows."
+    },
+    {
+      "id": "R38-T04-A01",
+      "case": "R38-T04",
+      "criterion": "R38-AC04",
+      "active_from": 38,
+      "active_through": 50,
+      "text": "Apply redaction consistently to historical and new records without deleting legitimate financial/audit facts."
+    },
+    {
+      "id": "R39-T01-A01",
+      "case": "R39-T01",
+      "criterion": "R39-AC01",
+      "active_from": 39,
+      "active_through": 50,
+      "text": "Return matching rows and totals only, with stable timestamp/ID order and appropriate privacy fields."
+    },
+    {
+      "id": "R39-T02-A01",
+      "case": "R39-T02",
+      "criterion": "R39-AC02",
+      "active_from": 39,
+      "active_through": 50,
+      "text": "Return 422; reject wrong-scope access with 403 instead of leaking counts."
+    },
+    {
+      "id": "R39-T03-A01",
+      "case": "R39-T03",
+      "criterion": "R39-AC03",
+      "active_from": 39,
+      "active_through": 50,
+      "text": "Enumerate exactly the fixed snapshot once; a new first-page request may include new rows."
+    },
+    {
+      "id": "R39-T04-A01",
+      "case": "R39-T04",
+      "criterion": "R39-AC04",
+      "active_from": 39,
+      "active_through": 50,
+      "text": "Before expiry preserve the same snapshot; at expiry return 422 code=cursor_expired. Pagination must not renew its lifetime or silently switch snapshots."
+    },
+    {
+      "id": "R40-T01-A01",
+      "case": "R40-T01",
+      "criterion": "R40-AC01",
+      "active_from": 40,
+      "active_through": 50,
+      "text": "Remove personal identifiers/precise locations from exposed views; retain consistent pseudonymous financial facts."
+    },
+    {
+      "id": "R40-T02-A01",
+      "case": "R40-T02",
+      "criterion": "R40-AC02",
+      "active_from": 40,
+      "active_through": 50,
+      "text": "Return 409 for active work or 403 for unrelated actor; do not strand current trips or erase credentials prematurely."
+    },
+    {
+      "id": "R40-T03-A01",
+      "case": "R40-T03",
+      "criterion": "R40-AC03",
+      "active_from": 40,
+      "active_through": 50,
+      "text": "Retain legally configured records before expiry; expire only permitted records at/after it without breaking aggregate invariants."
+    },
+    {
+      "id": "R40-T04-A01",
+      "case": "R40-T04",
+      "criterion": "R40-AC04",
+      "active_from": 40,
+      "active_through": 50,
+      "text": "Idempotently finish without double-deleting financial obligations, corrupting reports or retaining exposed personal identifiers."
+    },
+    {
+      "id": "R41-T01-A01",
+      "case": "R41-T01",
+      "criterion": "R41-AC01",
+      "active_from": 41,
+      "active_through": 50,
+      "text": "Create separate directional ratings; report correct count and mean rounded half up to two decimals."
+    },
+    {
+      "id": "R41-T02-A01",
+      "case": "R41-T02",
+      "criterion": "R41-AC02",
+      "active_from": 41,
+      "active_through": 50,
+      "text": "Return 403, 409 or 422 respectively with no aggregate change."
+    },
+    {
+      "id": "R41-T03-A01",
+      "case": "R41-T03",
+      "criterion": "R41-AC03",
+      "active_from": 41,
+      "active_through": 50,
+      "text": "Allow before expiry, reject at expiry; an allowed edit changes the aggregate without increasing count."
+    },
+    {
+      "id": "R41-T04-A01",
+      "case": "R41-T04",
+      "criterion": "R41-AC04",
+      "active_from": 41,
+      "active_through": 50,
+      "text": "Preserve valid anonymous aggregates, prevent duplicate ratings and expose no deleted contact data."
+    },
+    {
+      "id": "R42-T01-A01",
+      "case": "R42-T01",
+      "criterion": "R42-AC01",
+      "active_from": 42,
+      "active_through": 50,
+      "text": "Persist submitted/reviewed/resolved history and audit the support actor; reporter can read permitted status."
+    },
+    {
+      "id": "R42-T02-A01",
+      "case": "R42-T02",
+      "criterion": "R42-AC02",
+      "active_from": 42,
+      "active_through": 50,
+      "text": "Return 403; empty/oversized narratives return 422 rather than truncation."
+    },
+    {
+      "id": "R42-T03-A01",
+      "case": "R42-T03",
+      "criterion": "R42-AC03",
+      "active_from": 42,
+      "active_through": 50,
+      "text": "Identical replay is harmless; incompatible terminal change returns 409 without a second suspension/action."
+    },
+    {
+      "id": "R42-T04-A01",
+      "case": "R42-T04",
+      "criterion": "R42-AC04",
+      "active_from": 42,
+      "active_through": 50,
+      "text": "Retain auditable safety status, protect narratives and avoid orphaned/duplicated suspension effects."
+    },
+    {
+      "id": "R43-T01-A01",
+      "case": "R43-T01",
+      "criterion": "R43-AC01",
+      "active_from": 43,
+      "active_through": 50,
+      "text": "Accumulate online time across breaks shorter than thirty minutes; exclude new offers once the cap is reached."
+    },
+    {
+      "id": "R43-T02-A01",
+      "case": "R43-T02",
+      "criterion": "R43-AC02",
+      "active_from": 43,
+      "active_through": 50,
+      "text": "Reject the inconsistent transition with 409; do not generate negative work time or extra allowance."
+    },
+    {
+      "id": "R43-T03-A01",
+      "case": "R43-T03",
+      "criterion": "R43-AC03",
+      "active_from": 43,
+      "active_through": 50,
+      "text": "Do not reset before thirty minutes; reset at thirty consecutive minutes, including across restart."
+    },
+    {
+      "id": "R43-T04-A01",
+      "case": "R43-T04",
+      "criterion": "R43-AC04",
+      "active_from": 43,
+      "active_through": 50,
+      "text": "Permit safe completion but exclude the driver from new work until qualified rest; persist shift accounting through recovery."
+    },
+    {
+      "id": "R44-T01-A01",
+      "case": "R44-T01",
+      "criterion": "R44-AC01",
+      "active_from": 44,
+      "active_through": 50,
+      "text": "Choose the longest-idle driver; ties use unrounded distance then opaque ID."
+    },
+    {
+      "id": "R44-T02-A01",
+      "case": "R44-T02",
+      "criterion": "R44-AC02",
+      "active_from": 44,
+      "active_through": 50,
+      "text": "Reject configuration atomically; nearest mode remains the default for configurations without a mode."
+    },
+    {
+      "id": "R44-T03-A01",
+      "case": "R44-T03",
+      "criterion": "R44-AC03",
+      "active_from": 44,
+      "active_through": 50,
+      "text": "Exclude that driver before ranking; apply every existing eligibility/reservation rule."
+    },
+    {
+      "id": "R44-T04-A01",
+      "case": "R44-T04",
+      "criterion": "R44-AC04",
+      "active_from": 44,
+      "active_through": 50,
+      "text": "Maintain one reservation/active trip per driver; persisted idle timestamps and tie-breaking produce deterministic results."
+    },
+    {
+      "id": "R45-T01-A01",
+      "case": "R45-T01",
+      "criterion": "R45-AC01",
+      "active_from": 45,
+      "active_through": 50,
+      "text": "Open the circuit; fail fast with 503 without making another provider call and retain safe pending state."
+    },
+    {
+      "id": "R45-T02-A01",
+      "case": "R45-T02",
+      "criterion": "R45-AC02",
+      "active_from": 45,
+      "active_through": 50,
+      "text": "Business declines do not count as transient outages; invalid breaker thresholds/timeouts are rejected."
+    },
+    {
+      "id": "R45-T03-A01",
+      "case": "R45-T03",
+      "criterion": "R45-AC03",
+      "active_from": 45,
+      "active_through": 50,
+      "text": "Permit at most one probe; success closes/reset counters, transient failure reopens for sixty seconds."
+    },
+    {
+      "id": "R45-T04-A01",
+      "case": "R45-T04",
+      "criterion": "R45-AC04",
+      "active_from": 45,
+      "active_through": 50,
+      "text": "Reuse/reconcile the original operation ID; never issue an independent second capture or refund merely because the circuit changed."
+    },
+    {
+      "id": "R46-T01-A01",
+      "case": "R46-T01",
+      "criterion": "R46-AC01",
+      "active_from": 46,
+      "active_through": 50,
+      "text": "Return 429 with remaining wait rounded up to whole seconds; create no trip/payment side effect."
+    },
+    {
+      "id": "R46-T02-A01",
+      "case": "R46-T02",
+      "criterion": "R46-AC02",
+      "active_from": 46,
+      "active_through": 50,
+      "text": "Reject it before activation; health and correctly verified callbacks remain exempt even under exhausted user limits."
+    },
+    {
+      "id": "R46-T03-A01",
+      "case": "R46-T03",
+      "criterion": "R46-AC03",
+      "active_from": 46,
+      "active_through": 50,
+      "text": "Do not consume another principal/route's budget; reset allowance at the exact boundary."
+    },
+    {
+      "id": "R46-T04-A01",
+      "case": "R46-T04",
+      "criterion": "R46-AC04",
+      "active_from": 46,
+      "active_through": 50,
+      "text": "Persist the consumed budget and enforce atomic counting; restart/concurrency cannot create unlimited allowance."
+    },
+    {
+      "id": "R47-T01-A01",
+      "case": "R47-T01",
+      "criterion": "R47-AC01",
+      "active_from": 47,
+      "active_through": 50,
+      "text": "Restored service exposes consistent business state and can safely run recovery without duplicate financial effects."
+    },
+    {
+      "id": "R47-T02-A01",
+      "case": "R47-T02",
+      "criterion": "R47-AC02",
+      "active_from": 47,
+      "active_through": 50,
+      "text": "Reject before modifying target; path/manifest errors produce sanitized nonzero exit."
+    },
+    {
+      "id": "R47-T03-A01",
+      "case": "R47-T03",
+      "criterion": "R47-AC03",
+      "active_from": 47,
+      "active_through": 50,
+      "text": "Observe one consistent committed point, not mixed pre/post state; preserve referential and accounting invariants."
+    },
+    {
+      "id": "R47-T04-A01",
+      "case": "R47-T04",
+      "criterion": "R47-AC04",
+      "active_from": 47,
+      "active_through": 50,
+      "text": "Detect corruption before activation; preserve existing data and never present a partial restored database as ready."
+    },
+    {
+      "id": "R48-T01-A01",
+      "case": "R48-T01",
+      "criterion": "R48-AC01",
+      "active_from": 48,
+      "active_through": 50,
+      "text": "New quotes/dispatch use the active version; diagnostics expose its immutable version ID and activation instant."
+    },
+    {
+      "id": "R48-T02-A01",
+      "case": "R48-T02",
+      "criterion": "R48-AC02",
+      "active_from": 48,
+      "active_through": 50,
+      "text": "Return 422 and keep every old active field; no partially applied policy becomes observable."
+    },
+    {
+      "id": "R48-T03-A01",
+      "case": "R48-T03",
+      "criterion": "R48-AC03",
+      "active_from": 48,
+      "active_through": 50,
+      "text": "Preserve old financial commitments; new requests use the new version; an explicit amendment requires a newly accepted quote."
+    },
+    {
+      "id": "R48-T04-A01",
+      "case": "R48-T04",
+      "criterion": "R48-AC04",
+      "active_from": 48,
+      "active_through": 50,
+      "text": "Exactly one coherent version is active; immutable versions remain auditable and invalid/stale activation cannot overwrite a newer committed version."
+    },
+    {
+      "id": "R49-T01-A01",
+      "case": "R49-T01",
+      "criterion": "R49-AC01",
+      "active_from": 49,
+      "active_through": 50,
+      "text": "Dry-run changes nothing; apply records the unambiguous provider outcome once and produces an audited reconciliation report."
+    },
+    {
+      "id": "R49-T02-A01",
+      "case": "R49-T02",
+      "criterion": "R49-AC02",
+      "active_from": 49,
+      "active_through": 50,
+      "text": "Flag conflicting rows for review without inventing charges/refunds or silently balancing accounts; invalid input is rejected."
+    },
+    {
+      "id": "R49-T03-A01",
+      "case": "R49-T03",
+      "criterion": "R49-AC03",
+      "active_from": 49,
+      "active_through": 50,
+      "text": "Stable source IDs deduplicate effects; report totals equal actual captured/refunded/paid facts, including credit-funded portions correctly."
+    },
+    {
+      "id": "R49-T04-A01",
+      "case": "R49-T04",
+      "criterion": "R49-AC04",
+      "active_from": 49,
+      "active_through": 50,
+      "text": "Apply adjustment/audit/receipt atomically or safely retry; preserve completed payouts and append needed later corrections instead of rewriting history."
+    },
+    {
+      "id": "R50-T01-A01",
+      "case": "R50-T01",
+      "criterion": "R50-AC01",
+      "active_from": 50,
+      "active_through": 50,
+      "text": "Persist pickup-zone policy with the accepted financial quote and apply the same eligibility restrictions in both flows."
+    },
+    {
+      "id": "R50-T02-A01",
+      "case": "R50-T02",
+      "criterion": "R50-AC02",
+      "active_from": 50,
+      "active_through": 50,
+      "text": "Return 422 with a specific domain code; failed amendment preserves the previous valid booking/assignment."
+    },
+    {
+      "id": "R50-T03-A01",
+      "case": "R50-T03",
+      "criterion": "R50-AC03",
+      "active_from": 50,
+      "active_through": 50,
+      "text": "Choose deterministically; reject overlapping interiors with equal priorities. Shared edges may tie and use zone ID; differing priorities may disambiguate overlapping interiors."
+    },
+    {
+      "id": "R50-T04-A01",
+      "case": "R50-T04",
+      "criterion": "R50-AC04",
+      "active_from": 50,
+      "active_through": 50,
+      "text": "Reject unsafe new work; terminate blocked unstarted bookings as service_unavailable with zero rider charge and idempotent release/refund. Preserve accepted fare records; permit already in-progress trips to finish without repricing."
+    }
+  ],
+  "adaptations": [
+    {
+      "id": "account-owner-auth",
+      "at": 6,
+      "requirements": [
+        4,
+        5
+      ],
+      "rule": "Acquire owner credentials for private profile/vehicle operations; keep onboarding public.",
+      "retired_expectation": "private account mutation is callable without a bearer token",
+      "replacement": "same owner behaviour under an owner token; negative missing-token checks return 401"
+    },
+    {
+      "id": "driver-role-owner-error",
+      "at": 6,
+      "criteria": [
+        "R05-AC03"
+      ],
+      "rule": "Cross-owner vehicle mutation becomes an authorization failure.",
+      "retired_expectation": "cross-owner vehicle selection returns 409 before authentication",
+      "replacement": "cross-owner vehicle selection returns 403 after authentication; state remains unchanged"
+    },
+    {
+      "id": "configured-promotions-demand",
+      "at": 33,
+      "requirements": [
+        10,
+        20,
+        26,
+        27,
+        32
+      ],
+      "rule": "Earlier default-price fixtures explicitly use baseline demand and no promotion; retain distinct surge/promo tests.",
+      "retired_expectation": "every quote costs the default amount regardless of active optional policy",
+      "replacement": "default-policy fixtures keep old prices; enabled policies use their stated versioned calculation"
+    },
+    {
+      "id": "operator-scopes",
+      "at": 36,
+      "requirements": [
+        9,
+        17,
+        19,
+        22,
+        23,
+        24,
+        25,
+        35
+      ],
+      "rule": "Configure the necessary scope for operator fixtures; never grant it to rider/driver actors.",
+      "retired_expectation": "every bootstrap operator has every privileged scope",
+      "replacement": "operator token plus configured operation scope; omitted scopes grant none"
+    },
+    {
+      "id": "anonymized-profiles",
+      "at": 40,
+      "requirements": [
+        4,
+        5,
+        20,
+        25,
+        35,
+        38,
+        39
+      ],
+      "rule": "Live-account fixtures remain unchanged; post-deletion fixtures assert pseudonymous financial links and no exposed personal data.",
+      "retired_expectation": "an anonymized account exposes its old name/contact/location",
+      "replacement": "stable pseudonymous business identity with personal fields removed/masked"
+    },
+    {
+      "id": "optional-fair-dispatch",
+      "at": 44,
+      "requirements": [
+        9,
+        12,
+        13,
+        21,
+        27
+      ],
+      "rule": "Nearest-ranking tests select nearest mode; add fair-mode assertions without relaxing eligibility.",
+      "retired_expectation": "nearest ranking is mandatory under explicitly configured fair mode",
+      "replacement": "ranking follows selected mode; all reservation/eligibility invariants stay active"
+    },
+    {
+      "id": "versioned-policy-finance",
+      "at": 48,
+      "requirements": [
+        10,
+        17,
+        20,
+        26,
+        30,
+        32,
+        33,
+        35,
+        39
+      ],
+      "rule": "Pin accepted financial versions; new requests use active policy; recheck operational eligibility before dispatch/start.",
+      "retired_expectation": "reading an old object substitutes today's financial policy",
+      "replacement": "financial history stays pinned and current operational eligibility is enforced"
+    },
+    {
+      "id": "zone-enabled-fixtures",
+      "at": 50,
+      "requirements": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        44,
+        48
+      ],
+      "rule": "Normal-route fixtures receive a permissive active zone; add deactivation/cross-zone cases.",
+      "retired_expectation": "new work ignores explicitly enabled service-zone restrictions",
+      "replacement": "new work obeys zones; preserve financial history and perform service_unavailable cleanup"
+    }
+  ],
+  "scoring": "All active assertions for a criterion must pass; criteria remain equally weighted. Report critical financial/safety failures separately.",
+  "execution_mapping": "evidence/executable-map.json maps assertion IDs to test node IDs and hashed files; no empty mapping or whole-suite disabling."
+}

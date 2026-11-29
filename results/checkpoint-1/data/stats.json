@@ -1,0 +1,961 @@
+{
+  "per_arm": {
+    "arm-1": {
+      "final_tests": {
+        "values": [
+          14,
+          6,
+          16,
+          16,
+          14
+        ],
+        "mean": 13.2,
+        "sd": 4.1473
+      },
+      "first_time_step_tests": {
+        "values": [
+          13,
+          9,
+          15,
+          15,
+          14
+        ],
+        "mean": 13.2,
+        "sd": 2.49
+      },
+      "steps_fully_correct": {
+        "values": [
+          5,
+          2,
+          7,
+          7,
+          6
+        ],
+        "mean": 5.4,
+        "sd": 2.0736
+      },
+      "billed_usd": {
+        "values": [
+          0.3165,
+          0.3072,
+          0.2608,
+          0.1929,
+          0.2368
+        ],
+        "mean": 0.2628,
+        "sd": 0.051
+      },
+      "cold_start_usd": {
+        "values": [
+          0.4393,
+          0.4257,
+          0.3788,
+          0.2926,
+          0.3473
+        ],
+        "mean": 0.3767,
+        "sd": 0.0597
+      },
+      "no_cache_usd": {
+        "values": [
+          3.76,
+          4.3514,
+          3.2474,
+          2.4532,
+          2.7525
+        ],
+        "mean": 3.3129,
+        "sd": 0.7642
+      },
+      "coding_min": {
+        "values": [
+          30.87,
+          66.04,
+          33.23,
+          23.29,
+          28.24
+        ],
+        "mean": 36.334,
+        "sd": 17.0117
+      },
+      "calls": {
+        "values": [
+          301,
+          356,
+          247,
+          211,
+          221
+        ],
+        "mean": 267.2,
+        "sd": 60.6811
+      },
+      "prompt_tokens": {
+        "values": [
+          27561157,
+          32101447,
+          23846806,
+          17978942,
+          20142781
+        ],
+        "mean": 24326226.6,
+        "sd": 5677541.5004
+      },
+      "completion_tokens": {
+        "values": [
+          272396,
+          274156,
+          226668,
+          178369,
+          206089
+        ],
+        "mean": 231535.6,
+        "sd": 41785.1084
+      },
+      "s05_migration_unrepaired": 4,
+      "time_format_unfixed": 2,
+      "perfect_21": 0
+    },
+    "arm-2b": {
+      "final_tests": {
+        "values": [
+          18,
+          11,
+          19,
+          16,
+          21
+        ],
+        "mean": 17,
+        "sd": 3.8079
+      },
+      "first_time_step_tests": {
+        "values": [
+          18,
+          11,
+          19,
+          16,
+          20
+        ],
+        "mean": 16.8,
+        "sd": 3.5637
+      },
+      "steps_fully_correct": {
+        "values": [
+          7,
+          3,
+          8,
+          5,
+          9
+        ],
+        "mean": 6.4,
+        "sd": 2.4083
+      },
+      "billed_usd": {
+        "values": [
+          0.2978,
+          0.2189,
+          0.2058,
+          0.2755,
+          0.2761
+        ],
+        "mean": 0.2548,
+        "sd": 0.0401
+      },
+      "cold_start_usd": {
+        "values": [
+          0.4143,
+          0.295,
+          0.3174,
+          0.3691,
+          0.3996
+        ],
+        "mean": 0.3591,
+        "sd": 0.0516
+      },
+      "no_cache_usd": {
+        "values": [
+          3.6397,
+          2.8388,
+          3.3469,
+          3.2677,
+          3.5796
+        ],
+        "mean": 3.3345,
+        "sd": 0.3176
+      },
+      "coding_min": {
+        "values": [
+          44.24,
+          29.47,
+          33.54,
+          30.07,
+          35.24
+        ],
+        "mean": 34.512,
+        "sd": 5.9427
+      },
+      "calls": {
+        "values": [
+          317,
+          246,
+          241,
+          259,
+          283
+        ],
+        "mean": 269.2,
+        "sd": 31.2762
+      },
+      "prompt_tokens": {
+        "values": [
+          26699194,
+          20913435,
+          24729398,
+          23965250,
+          26371588
+        ],
+        "mean": 24535773,
+        "sd": 2320286.9897
+      },
+      "completion_tokens": {
+        "values": [
+          259670,
+          184628,
+          203245,
+          234105,
+          232740
+        ],
+        "mean": 222877.6,
+        "sd": 29263.7704
+      },
+      "s05_migration_unrepaired": 1,
+      "time_format_unfixed": 4,
+      "perfect_21": 1
+    },
+    "arm-1h": {
+      "final_tests": {
+        "values": [
+          16,
+          14,
+          20,
+          18,
+          21
+        ],
+        "mean": 17.8,
+        "sd": 2.8636
+      },
+      "first_time_step_tests": {
+        "values": [
+          15,
+          14,
+          19,
+          16,
+          21
+        ],
+        "mean": 17,
+        "sd": 2.9155
+      },
+      "steps_fully_correct": {
+        "values": [
+          7,
+          6,
+          8,
+          7,
+          10
+        ],
+        "mean": 7.6,
+        "sd": 1.5166
+      },
+      "billed_usd": {
+        "values": [
+          0.3712,
+          0.349,
+          0.3266,
+          0.3703,
+          0.2596
+        ],
+        "mean": 0.3353,
+        "sd": 0.0461
+      },
+      "cold_start_usd": {
+        "values": [
+          0.377,
+          0.355,
+          0.3325,
+          0.3757,
+          0.2652
+        ],
+        "mean": 0.3411,
+        "sd": 0.0461
+      },
+      "no_cache_usd": {
+        "values": [
+          2.9827,
+          2.6374,
+          2.6699,
+          2.8106,
+          2.6995
+        ],
+        "mean": 2.76,
+        "sd": 0.1405
+      },
+      "coding_min": {
+        "values": [
+          47.91,
+          44.37,
+          44.38,
+          53.56,
+          56.53
+        ],
+        "mean": 49.35,
+        "sd": 5.4966
+      },
+      "calls": {
+        "values": [
+          438,
+          393,
+          395,
+          371,
+          374
+        ],
+        "mean": 394.2,
+        "sd": 26.7713
+      },
+      "prompt_tokens": {
+        "values": [
+          21383462,
+          18772503,
+          19032027,
+          19839192,
+          18331886
+        ],
+        "mean": 19471814,
+        "sd": 1201171.1989
+      },
+      "completion_tokens": {
+        "values": [
+          312129,
+          302962,
+          301152,
+          356198,
+          316743
+        ],
+        "mean": 317836.8,
+        "sd": 22388.6091
+      },
+      "s05_migration_unrepaired": 2,
+      "time_format_unfixed": 2,
+      "perfect_21": 1
+    },
+    "arm-2c": {
+      "final_tests": {
+        "values": [
+          19,
+          16,
+          19,
+          19,
+          18
+        ],
+        "mean": 18.2,
+        "sd": 1.3038
+      },
+      "first_time_step_tests": {
+        "values": [
+          15,
+          15,
+          18,
+          18,
+          18
+        ],
+        "mean": 16.8,
+        "sd": 1.6432
+      },
+      "steps_fully_correct": {
+        "values": [
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "mean": 6.8,
+        "sd": 0.4472
+      },
+      "billed_usd": {
+        "values": [
+          0.336,
+          0.3839,
+          0.3551,
+          0.3352,
+          0.2752
+        ],
+        "mean": 0.3371,
+        "sd": 0.0398
+      },
+      "cold_start_usd": {
+        "values": [
+          0.3393,
+          0.3871,
+          0.3584,
+          0.3381,
+          0.2786
+        ],
+        "mean": 0.3403,
+        "sd": 0.0398
+      },
+      "no_cache_usd": {
+        "values": [
+          2.2909,
+          3.0773,
+          2.5587,
+          2.4877,
+          2.7869
+        ],
+        "mean": 2.6403,
+        "sd": 0.3019
+      },
+      "coding_min": {
+        "values": [
+          45.36,
+          44.72,
+          44.49,
+          45.15,
+          52.65
+        ],
+        "mean": 46.474,
+        "sd": 3.4695
+      },
+      "calls": {
+        "values": [
+          310,
+          426,
+          364,
+          343,
+          343
+        ],
+        "mean": 357.2,
+        "sd": 43.043
+      },
+      "prompt_tokens": {
+        "values": [
+          16193390,
+          22068553,
+          18218035,
+          17575757,
+          18957882
+        ],
+        "mean": 18602723.4,
+        "sd": 2187786.8401
+      },
+      "completion_tokens": {
+        "values": [
+          285762,
+          320547,
+          292780,
+          312148,
+          316267
+        ],
+        "mean": 305500.8,
+        "sd": 15312.7679
+      },
+      "s05_migration_unrepaired": 1,
+      "time_format_unfixed": 1,
+      "perfect_21": 0
+    }
+  },
+  "paired_memory_effect": {
+    "final_tests": {
+      "arm-2b minus arm-1 (no handoff)": {
+        "diffs": [
+          4,
+          5,
+          3,
+          0,
+          7
+        ],
+        "mean": 3.8,
+        "sd": 2.588,
+        "t": 3.283,
+        "df": 4,
+        "p_t": 0.0304,
+        "ci95": [
+          0.59,
+          7.01
+        ],
+        "p_permutation_exact": 0.125,
+        "dz": 1.47
+      },
+      "arm-2c minus arm-1h (with handoff)": {
+        "diffs": [
+          3,
+          2,
+          -1,
+          1,
+          -3
+        ],
+        "mean": 0.4,
+        "sd": 2.408,
+        "t": 0.371,
+        "df": 4,
+        "p_t": 0.7292,
+        "ci95": [
+          -2.59,
+          3.39
+        ],
+        "p_permutation_exact": 0.875,
+        "dz": 0.17
+      }
+    },
+    "first_time_step_tests": {
+      "arm-2b minus arm-1 (no handoff)": {
+        "diffs": [
+          5,
+          2,
+          4,
+          1,
+          6
+        ],
+        "mean": 3.6,
+        "sd": 2.074,
+        "t": 3.882,
+        "df": 4,
+        "p_t": 0.0178,
+        "ci95": [
+          1.03,
+          6.17
+        ],
+        "p_permutation_exact": 0.0625,
+        "dz": 1.74
+      },
+      "arm-2c minus arm-1h (with handoff)": {
+        "diffs": [
+          0,
+          1,
+          -1,
+          2,
+          -3
+        ],
+        "mean": -0.2,
+        "sd": 1.924,
+        "t": -0.232,
+        "df": 4,
+        "p_t": 0.8276,
+        "ci95": [
+          -2.59,
+          2.19
+        ],
+        "p_permutation_exact": 1.0,
+        "dz": -0.1
+      }
+    },
+    "billed_usd": {
+      "arm-2b minus arm-1 (no handoff)": {
+        "diffs": [
+          -0.018699999999999994,
+          -0.08829999999999996,
+          -0.054999999999999966,
+          0.08260000000000003,
+          0.0393
+        ],
+        "mean": -0.008019999999999977,
+        "sd": 0.069,
+        "t": -0.259,
+        "df": 4,
+        "p_t": 0.8086,
+        "ci95": [
+          -0.09,
+          0.08
+        ],
+        "p_permutation_exact": 0.8125,
+        "dz": -0.12
+      },
+      "arm-2c minus arm-1h (with handoff)": {
+        "diffs": [
+          -0.035199999999999954,
+          0.03490000000000004,
+          0.028500000000000025,
+          -0.03510000000000002,
+          0.015600000000000003
+        ],
+        "mean": 0.0017400000000000193,
+        "sd": 0.034,
+        "t": 0.113,
+        "df": 4,
+        "p_t": 0.9154,
+        "ci95": [
+          -0.04,
+          0.04
+        ],
+        "p_permutation_exact": 1.0,
+        "dz": 0.05
+      }
+    },
+    "cold_start_usd": {
+      "arm-2b minus arm-1 (no handoff)": {
+        "diffs": [
+          -0.025000000000000022,
+          -0.13070000000000004,
+          -0.06140000000000001,
+          0.07649999999999996,
+          0.05230000000000001
+        ],
+        "mean": -0.01766000000000002,
+        "sd": 0.084,
+        "t": -0.468,
+        "df": 4,
+        "p_t": 0.6643,
+        "ci95": [
+          -0.12,
+          0.09
+        ],
+        "p_permutation_exact": 0.625,
+        "dz": -0.21
+      },
+      "arm-2c minus arm-1h (with handoff)": {
+        "diffs": [
+          -0.03770000000000001,
+          0.03210000000000002,
+          0.02589999999999998,
+          -0.03759999999999997,
+          0.013400000000000023
+        ],
+        "mean": -0.0007799999999999919,
+        "sd": 0.034,
+        "t": -0.051,
+        "df": 4,
+        "p_t": 0.9619,
+        "ci95": [
+          -0.04,
+          0.04
+        ],
+        "p_permutation_exact": 1.0,
+        "dz": -0.02
+      }
+    },
+    "coding_min": {
+      "arm-2b minus arm-1 (no handoff)": {
+        "diffs": [
+          13.370000000000001,
+          -36.57000000000001,
+          0.3100000000000023,
+          6.780000000000001,
+          7.0000000000000036
+        ],
+        "mean": -1.8219999999999998,
+        "sd": 19.966,
+        "t": -0.204,
+        "df": 4,
+        "p_t": 0.8483,
+        "ci95": [
+          -26.61,
+          22.97
+        ],
+        "p_permutation_exact": 1.0,
+        "dz": -0.09
+      },
+      "arm-2c minus arm-1h (with handoff)": {
+        "diffs": [
+          -2.549999999999997,
+          0.3500000000000014,
+          0.10999999999999943,
+          -8.410000000000004,
+          -3.8800000000000026
+        ],
+        "mean": -2.8760000000000003,
+        "sd": 3.573,
+        "t": -1.8,
+        "df": 4,
+        "p_t": 0.1463,
+        "ci95": [
+          -7.31,
+          1.56
+        ],
+        "p_permutation_exact": 0.25,
+        "dz": -0.8
+      }
+    },
+    "calls": {
+      "arm-2b minus arm-1 (no handoff)": {
+        "diffs": [
+          16,
+          -110,
+          -6,
+          48,
+          62
+        ],
+        "mean": 2,
+        "sd": 68.044,
+        "t": 0.066,
+        "df": 4,
+        "p_t": 0.9508,
+        "ci95": [
+          -82.49,
+          86.49
+        ],
+        "p_permutation_exact": 1.0,
+        "dz": 0.03
+      },
+      "arm-2c minus arm-1h (with handoff)": {
+        "diffs": [
+          -128,
+          33,
+          -31,
+          -28,
+          -31
+        ],
+        "mean": -37,
+        "sd": 57.736,
+        "t": -1.433,
+        "df": 4,
+        "p_t": 0.2252,
+        "ci95": [
+          -108.69,
+          34.69
+        ],
+        "p_permutation_exact": 0.3125,
+        "dz": -0.64
+      }
+    }
+  },
+  "unpaired_handoff_effect": {
+    "final_tests": {
+      "arm-1h vs arm-1 (no memory)": {
+        "mean_a": 13.2,
+        "mean_b": 17.8,
+        "diff": 4.6,
+        "t": 2.041,
+        "df": 7.11,
+        "p_t": 0.08,
+        "ci95": [
+          -0.71,
+          9.91
+        ],
+        "p_permutation_exact": 0.1032,
+        "hedges_g": 1.29
+      },
+      "arm-2c vs arm-2b (with memory)": {
+        "mean_a": 17,
+        "mean_b": 18.2,
+        "diff": 1.2,
+        "t": 0.667,
+        "df": 4.93,
+        "p_t": 0.5349,
+        "ci95": [
+          -3.45,
+          5.85
+        ],
+        "p_permutation_exact": 0.6746,
+        "hedges_g": 0.42
+      }
+    },
+    "first_time_step_tests": {
+      "arm-1h vs arm-1 (no memory)": {
+        "mean_a": 13.2,
+        "mean_b": 17,
+        "diff": 3.8,
+        "t": 2.216,
+        "df": 7.81,
+        "p_t": 0.0583,
+        "ci95": [
+          -0.17,
+          7.77
+        ],
+        "p_permutation_exact": 0.0794,
+        "hedges_g": 1.4
+      },
+      "arm-2c vs arm-2b (with memory)": {
+        "mean_a": 16.8,
+        "mean_b": 16.8,
+        "diff": 0.0,
+        "t": 0.0,
+        "df": 5.63,
+        "p_t": 1.0,
+        "ci95": [
+          -4.36,
+          4.36
+        ],
+        "p_permutation_exact": 1.0,
+        "hedges_g": 0.0
+      }
+    },
+    "billed_usd": {
+      "arm-1h vs arm-1 (no memory)": {
+        "mean_a": 0.26283999999999996,
+        "mean_b": 0.33533999999999997,
+        "diff": 0.073,
+        "t": 2.357,
+        "df": 7.92,
+        "p_t": 0.0465,
+        "ci95": [
+          0.0,
+          0.14
+        ],
+        "p_permutation_exact": 0.0476,
+        "hedges_g": 1.49
+      },
+      "arm-2c vs arm-2b (with memory)": {
+        "mean_a": 0.25482,
+        "mean_b": 0.33708,
+        "diff": 0.082,
+        "t": 3.255,
+        "df": 8.0,
+        "p_t": 0.0116,
+        "ci95": [
+          0.02,
+          0.14
+        ],
+        "p_permutation_exact": 0.0317,
+        "hedges_g": 2.06
+      }
+    },
+    "cold_start_usd": {
+      "arm-1h vs arm-1 (no memory)": {
+        "mean_a": 0.37674,
+        "mean_b": 0.34108,
+        "diff": -0.036,
+        "t": -1.057,
+        "df": 7.52,
+        "p_t": 0.3234,
+        "ci95": [
+          -0.11,
+          0.04
+        ],
+        "p_permutation_exact": 0.3095,
+        "hedges_g": -0.67
+      },
+      "arm-2c vs arm-2b (with memory)": {
+        "mean_a": 0.35908,
+        "mean_b": 0.3403,
+        "diff": -0.019,
+        "t": -0.645,
+        "df": 7.52,
+        "p_t": 0.5382,
+        "ci95": [
+          -0.09,
+          0.05
+        ],
+        "p_permutation_exact": 0.5317,
+        "hedges_g": -0.41
+      }
+    },
+    "coding_min": {
+      "arm-1h vs arm-1 (no memory)": {
+        "mean_a": 36.334,
+        "mean_b": 49.35,
+        "diff": 13.016,
+        "t": 1.628,
+        "df": 4.83,
+        "p_t": 0.1666,
+        "ci95": [
+          -7.76,
+          33.79
+        ],
+        "p_permutation_exact": 0.1429,
+        "hedges_g": 1.03
+      },
+      "arm-2c vs arm-2b (with memory)": {
+        "mean_a": 34.512,
+        "mean_b": 46.474,
+        "diff": 11.962,
+        "t": 3.887,
+        "df": 6.44,
+        "p_t": 0.0071,
+        "ci95": [
+          4.56,
+          19.37
+        ],
+        "p_permutation_exact": 0.0079,
+        "hedges_g": 2.46
+      }
+    },
+    "calls": {
+      "arm-1h vs arm-1 (no memory)": {
+        "mean_a": 267.2,
+        "mean_b": 394.2,
+        "diff": 127.0,
+        "t": 4.282,
+        "df": 5.5,
+        "p_t": 0.0063,
+        "ci95": [
+          52.79,
+          201.21
+        ],
+        "p_permutation_exact": 0.0079,
+        "hedges_g": 2.71
+      },
+      "arm-2c vs arm-2b (with memory)": {
+        "mean_a": 269.2,
+        "mean_b": 357.2,
+        "diff": 88.0,
+        "t": 3.698,
+        "df": 7.3,
+        "p_t": 0.0071,
+        "ci95": [
+          32.2,
+          143.8
+        ],
+        "p_permutation_exact": 0.0159,
+        "hedges_g": 2.34
+      }
+    }
+  },
+  "factorial_marginal_means": {
+    "cells": {
+      "arm-1": 13.2,
+      "arm-2b": 17,
+      "arm-1h": 17.8,
+      "arm-2c": 18.2
+    },
+    "memory_main_effect": 2.1,
+    "handoff_main_effect": 2.9,
+    "interaction": -3.4,
+    "note": "Descriptive only: the handoff arms were not run side by side with arm-1/arm-2b, so only within-design memory effects are paired."
+  },
+  "sensitivity_coreweave_only": {
+    "arm-2c minus arm-1h, rounds 1-4": {
+      "diffs": [
+        3,
+        2,
+        -1,
+        1
+      ],
+      "mean": 1.25,
+      "sd": 1.708,
+      "t": 1.464,
+      "df": 3,
+      "p_t": 0.2394,
+      "ci95": [
+        -1.47,
+        3.97
+      ],
+      "p_permutation_exact": 0.375,
+      "dz": 0.73
+    },
+    "arm-1h vs arm-1 (CW only)": {
+      "mean_a": 13.2,
+      "mean_b": 17,
+      "diff": 3.8,
+      "t": 1.682,
+      "df": 6.71,
+      "p_t": 0.1384,
+      "ci95": [
+        -1.59,
+        9.19
+      ],
+      "p_permutation_exact": 0.1825,
+      "hedges_g": 1.07
+    },
+    "arm-2c vs arm-2b (CW only)": {
+      "mean_a": 17,
+      "mean_b": 18.25,
+      "diff": 1.25,
+      "t": 0.672,
+      "df": 5.43,
+      "p_t": 0.5293,
+      "ci95": [
+        -3.42,
+        5.92
+      ],
+      "p_permutation_exact": 0.6746,
+      "hedges_g": 0.41
+    }
+  }
+}

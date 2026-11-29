@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "backup-restore",
+      "given": "A database contains accounts, active trips, payments and pending events",
+      "when": "Back up and restore to an unused path",
+      "assertions": [
+        "Restored service exposes consistent business state and can safely run recovery without duplicate financial effects."
+      ]
+    },
+    {
+      "name": "unsafe-target",
+      "given": "Restore target is nonempty or used by a running service",
+      "when": "Attempt restore without explicit offline replacement authorization",
+      "assertions": [
+        "Reject before modifying target; path/manifest errors produce sanitized nonzero exit."
+      ]
+    }
+  ]
+}

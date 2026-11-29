@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "signed-callback",
+      "given": "A completed trip has an authorized known payment and a valid synthetic provider signature",
+      "when": "Deliver a captured event for the exact provider-funded settlement amount",
+      "assertions": [
+        "Persist captured state and one corresponding financial effect, including any reserved internal credit once; acknowledge the event. A validly signed capture for an unready trip or mismatched provider amount/currency returns 409 provider_state_conflict without a new local charge."
+      ]
+    },
+    {
+      "name": "invalid-signature",
+      "given": "An invalid/missing signature or altered body",
+      "when": "Deliver the callback",
+      "assertions": [
+        "Return 401 before mutation; malformed event shape returns 422 after valid signature verification."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "schedule",
+      "given": "A rider requests a valid route two hours ahead",
+      "when": "Create and read a scheduled booking",
+      "assertions": [
+        "Persist scheduled status, rider, route and UTC pickup instant; do not immediately reserve a driver."
+      ]
+    },
+    {
+      "name": "invalid-schedule",
+      "given": "Timestamp is naive, in the past or route invalid",
+      "when": "Create scheduled booking",
+      "assertions": [
+        "Return 422 without consuming funds or reserving a driver."
+      ]
+    }
+  ]
+}

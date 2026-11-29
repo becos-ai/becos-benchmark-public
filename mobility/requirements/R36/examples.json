@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "scoped-command",
+      "given": "A finance operator and a legitimate payout/refund command",
+      "when": "Execute the command",
+      "assertions": [
+        "Allow the action only within finance scope and append actor/action/reason to audit history."
+      ]
+    },
+    {
+      "name": "scope-denial",
+      "given": "Support or a rider attempts payout; finance attempts dispatch override",
+      "when": "Invoke commands outside scope",
+      "assertions": [
+        "Return 403 with no business-state mutation; reject unknown scope names during configuration."
+      ]
+    }
+  ]
+}

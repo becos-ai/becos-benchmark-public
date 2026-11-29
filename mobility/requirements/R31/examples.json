@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "surge-quote",
+      "given": "Demand/supply ratio is 1.5 with fixed fixtures",
+      "when": "Create a new quote",
+      "assertions": [
+        "Apply multiplier 1.5 to the default pre-surge fare, half-up cents, and expose the pinned multiplier/components."
+      ]
+    },
+    {
+      "name": "bad-policy",
+      "given": "Multiplier settings are negative or tier boundaries invalid",
+      "when": "Load pricing configuration",
+      "assertions": [
+        "Reject the policy before activation; never create a quote using partially updated tiers."
+      ]
+    }
+  ]
+}

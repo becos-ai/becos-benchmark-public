@@ -1,0 +1,21 @@
+{
+  "requirement": "R13",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R13.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G12",
+  "solution_checkpoint": "G13",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R13-T01",
+    "R13-T02",
+    "R13-T03",
+    "R13-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

@@ -1,0 +1,21 @@
+{
+  "requirement": "R37",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R37.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G36",
+  "solution_checkpoint": "G37",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R37-T01",
+    "R37-T02",
+    "R37-T03",
+    "R37-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

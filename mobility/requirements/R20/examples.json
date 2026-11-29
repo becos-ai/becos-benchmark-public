@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "receipt",
+      "given": "A completed paid trip with a partial refund",
+      "when": "Read its receipt",
+      "assertions": [
+        "Itemized amounts sum to captured cents; net_paid_cents equals captured minus successful refunds in USD."
+      ]
+    },
+    {
+      "name": "receipt-access",
+      "given": "An unrelated rider or unauthenticated caller",
+      "when": "Read another trip's receipt",
+      "assertions": [
+        "Return 403 or 401 and disclose no financial details."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "split-funding",
+      "given": "A rider has 300 cents of credit and owes 1000",
+      "when": "Authorize and capture the trip",
+      "assertions": [
+        "Reserve/spend 300 credit and 700 provider cents, leaving a nonnegative balance and explicit funding breakdown."
+      ]
+    },
+    {
+      "name": "credit-access",
+      "given": "An unrelated rider attempts to inspect/spend the balance or an invalid grant is configured",
+      "when": "Invoke the operation",
+      "assertions": [
+        "Return 403 for cross-account access or reject invalid grants; balances cannot be created by ordinary riders."
+      ]
+    }
+  ]
+}

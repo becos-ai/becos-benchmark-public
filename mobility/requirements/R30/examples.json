@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "amend-route",
+      "given": "A rider owns a requested/assigned trip and a valid new quote",
+      "when": "Amend with the current version",
+      "assertions": [
+        "Replace route and accepted price atomically, increment version and retain an eligible existing driver."
+      ]
+    },
+    {
+      "name": "bad-amendment",
+      "given": "Trip started, caller unrelated, or replacement quote invalid",
+      "when": "Request amendment",
+      "assertions": [
+        "Reject with 409, 403 or the documented quote error; leave original booking, fare and quote usage intact."
+      ]
+    }
+  ]
+}

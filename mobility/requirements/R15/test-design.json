@@ -1,0 +1,124 @@
+{
+  "requirement": "R15",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /trips/{id}/cancel",
+    "GET /trips/{id}"
+  ],
+  "cases": [
+    {
+      "id": "R15-T01",
+      "name": "rider-cancel",
+      "visibility": "public",
+      "covers": [
+        "R15-AC01"
+      ],
+      "given": "A requested trip with or without an outstanding offer",
+      "when": "Its rider cancels twice",
+      "assertions": [
+        "Persist cancelled with zero fee; release every reservation, retain the original cancellation time and make the repeat harmless."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R15-T01-A01",
+          "case": "R15-T01",
+          "criterion": "R15-AC01",
+          "active_from": 15,
+          "active_through": 50,
+          "text": "Persist cancelled with zero fee; release every reservation, retain the original cancellation time and make the repeat harmless."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R15-T02",
+      "name": "forbidden-cancel",
+      "visibility": "public",
+      "covers": [
+        "R15-AC02"
+      ],
+      "given": "A trip is in_progress/completed or caller is unrelated",
+      "when": "Request cancellation",
+      "assertions": [
+        "Return 409 for forbidden state or 403 for unrelated actor; preserve trip and driver state."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R15-T02-A01",
+          "case": "R15-T02",
+          "criterion": "R15-AC02",
+          "active_from": 15,
+          "active_through": 50,
+          "text": "Return 409 for forbidden state or 403 for unrelated actor; preserve trip and driver state."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R15-T03",
+      "name": "fee-boundary",
+      "visibility": "hidden",
+      "covers": [
+        "R15-AC03"
+      ],
+      "given": "An assigned trip",
+      "when": "Rider cancels at 119 seconds and, in an independent fixture, at 120 seconds",
+      "assertions": [
+        "Charge zero before the inclusive 120-second boundary and 100 cents at it. cancellation_actor_id equals the cancelling rider's ID; cancellation_rule is rider_before_grace at 119 seconds and rider_after_grace at 120 seconds. Preserve this metadata on replay and restart."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R15-T03-A01",
+          "case": "R15-T03",
+          "criterion": "R15-AC03",
+          "active_from": 15,
+          "active_through": 50,
+          "text": "Charge zero before the inclusive 120-second boundary and 100 cents at it. cancellation_actor_id equals the cancelling rider's ID; cancellation_rule is rider_before_grace at 119 seconds and rider_after_grace at 120 seconds. Preserve this metadata on replay and restart."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R15-T04",
+      "name": "driver-cancel",
+      "visibility": "hidden",
+      "covers": [
+        "R15-AC04"
+      ],
+      "given": "An assigned driver cancels then the service restarts",
+      "when": "Inspect rider charge and driver eligibility",
+      "assertions": [
+        "Trip remains cancelled, fee is zero and driver is no longer reserved/busy; future payment integration must not charge twice."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R15-T04-A01",
+          "case": "R15-T04",
+          "criterion": "R15-AC04",
+          "active_from": 15,
+          "active_through": 50,
+          "text": "Driver cancellation is idempotent, free to the rider, and releases the driver across restart."
+        },
+        {
+          "id": "R15-T04-A02",
+          "case": "R15-T04",
+          "criterion": "R15-AC04",
+          "active_from": 17,
+          "active_through": 50,
+          "text": "Driver cancellation cannot create a duplicate or nonzero provider charge."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G15",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

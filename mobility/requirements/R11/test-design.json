@@ -1,0 +1,116 @@
+{
+  "requirement": "R11",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /trips",
+    "GET /trips/{id}"
+  ],
+  "cases": [
+    {
+      "id": "R11-T01",
+      "name": "booking",
+      "visibility": "public",
+      "covers": [
+        "R11-AC01"
+      ],
+      "given": "A rider owns an unexpired unused quote",
+      "when": "Create a trip and inspect it after restart",
+      "assertions": [
+        "Return a requested trip with pinned route/fare and that rider; no driver is assigned yet."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R11-T01-A01",
+          "case": "R11-T01",
+          "criterion": "R11-AC01",
+          "active_from": 11,
+          "active_through": 50,
+          "text": "Return a requested trip with pinned route/fare and that rider; no driver is assigned yet."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R11-T02",
+      "name": "wrong-quote",
+      "visibility": "public",
+      "covers": [
+        "R11-AC02"
+      ],
+      "given": "The quote is unknown, expired or owned by someone else",
+      "when": "Attempt booking",
+      "assertions": [
+        "Return 404 for absent, 409 for expired, 403 for another owner; create no trip."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R11-T02-A01",
+          "case": "R11-T02",
+          "criterion": "R11-AC02",
+          "active_from": 11,
+          "active_through": 50,
+          "text": "Return 404 for absent, 409 for expired, 403 for another owner; create no trip."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R11-T03",
+      "name": "single-use",
+      "visibility": "hidden",
+      "covers": [
+        "R11-AC03"
+      ],
+      "given": "A quote already created a trip",
+      "when": "Submit a second non-idempotent booking using that quote",
+      "assertions": [
+        "Return 409 and keep exactly one trip."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R11-T03-A01",
+          "case": "R11-T03",
+          "criterion": "R11-AC03",
+          "active_from": 11,
+          "active_through": 50,
+          "text": "Return 409 and keep exactly one trip."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R11-T04",
+      "name": "transaction",
+      "visibility": "hidden",
+      "covers": [
+        "R11-AC04"
+      ],
+      "given": "Inject a storage failure while booking and consuming a quote",
+      "when": "Retry after the failure clears",
+      "assertions": [
+        "No half-created trip or consumed-without-trip quote remains; one subsequent booking can succeed."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R11-T04-A01",
+          "case": "R11-T04",
+          "criterion": "R11-AC04",
+          "active_from": 11,
+          "active_through": 50,
+          "text": "No half-created trip or consumed-without-trip quote remains; one subsequent booking can succeed."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G11",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "format": "mobility-fixtures-v1",
+  "public_fixture_rule": "The adapter interface and all simulated failure semantics are public through their introduction point. Actual hidden scenario inputs, oracle code, mutations and expected grader outcomes remain private.",
+  "settings": {
+    "config_cli": "--config FILE",
+    "precedence": [
+      "defaults",
+      "JSON config file",
+      "documented environment overrides",
+      "explicit CLI flags"
+    ],
+    "environment_overrides": {
+      "MOBILITY_HOST": {
+        "field": "host",
+        "decode": "string"
+      },
+      "MOBILITY_PORT": {
+        "field": "port",
+        "decode": "base10-integer"
+      },
+      "MOBILITY_DATABASE_PATH": {
+        "field": "database_path",
+        "decode": "string"
+      },
+      "MOBILITY_NOW": {
+        "field": "now",
+        "decode": "aware-ISO8601-string"
+      },
+      "MOBILITY_MIGRATIONS_DIR": {
+        "field": "migrations_dir",
+        "decode": "string"
+      },
+      "MOBILITY_FAULTS": {
+        "field": "test-adapter-fault",
+        "decode": "JSON-object"
+      },
+      "MOBILITY_FAULT_STATE": {
+        "field": "test-adapter-consumption-state",
+        "decode": "file-path"
+      }
+    },
+    "relative_paths": "resolve relative to the JSON config file's directory, or cwd when no config file is supplied",
+    "unknown_keys_or_overrides": "reject config keys not active in the current contract; unrelated environment variables are ignored",
+    "effective_requirements": []
+  },
+  "machine_schemas": {
+    "transaction_fault": "api-contract.json#/$defs/FaultSpec"
+  },
+  "migrations": {
+    "filenames": "NNNN_name.sql (four-digit positive version; ASCII name letters/digits/underscore)",
+    "validation": "reject duplicate numeric versions before applying any new file",
+    "atomicity": "each migration and its applied marker commit atomically; rollback the failing migration",
+    "sentinel_fixture": "a test-owned migration may create and populate a test-owned sentinel table; tests never inspect application-private tables",
+    "source_boundary": "solver sees only current/past public migrations; no future reference migrations"
+  },
+  "transaction_faults": {
+    "environment": "MOBILITY_FAULTS",
+    "value_schema": {
+      "point": "one active named point",
+      "occurrence": "positive integer",
+      "action": "raise_io_error or exit_process"
+    },
+    "points": [
+      {
+        "name": "migration.before_commit"
+      }
+    ],
+    "semantics": "One-shot count stored in a test-owned control file outside application DB; cleanup/restart must not repeatedly trigger a consumed fault. Control file path is MOBILITY_FAULT_STATE. Exits use status 75; raised I/O errors use sanitized 503/CLI exit 2. No public HTTP fault endpoint.",
+    "architecture_neutrality": "Points name externally meaningful transaction boundaries, not a class/function/SQL statement. Expose only active point names to the solver."
+  }
+}

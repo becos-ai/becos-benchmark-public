@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "rider-cancel",
+      "given": "A requested trip with or without an outstanding offer",
+      "when": "Its rider cancels twice",
+      "assertions": [
+        "Persist cancelled with zero fee; release every reservation, retain the original cancellation time and make the repeat harmless."
+      ]
+    },
+    {
+      "name": "forbidden-cancel",
+      "given": "A trip is in_progress/completed or caller is unrelated",
+      "when": "Request cancellation",
+      "assertions": [
+        "Return 409 for forbidden state or 403 for unrelated actor; preserve trip and driver state."
+      ]
+    }
+  ]
+}

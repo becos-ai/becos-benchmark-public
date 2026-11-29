@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "nearby-search",
+      "given": "Several online/offline drivers with known locations",
+      "when": "Search as an authenticated rider",
+      "assertions": [
+        "Return only online drivers with eligible vehicles and fresh locations, ordered by distance then driver ID."
+      ]
+    },
+    {
+      "name": "invalid-search",
+      "given": "Radius is nonpositive or coordinates invalid",
+      "when": "Search nearby",
+      "assertions": [
+        "Return 422; require a rider/admin principal rather than exposing driver search anonymously."
+      ]
+    }
+  ]
+}

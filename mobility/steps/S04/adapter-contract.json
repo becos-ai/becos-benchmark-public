@@ -1,0 +1,35 @@
+{
+  "format": "mobility-fixtures-v1",
+  "public_fixture_rule": "The adapter interface and all simulated failure semantics are public through their introduction point. Actual hidden scenario inputs, oracle code, mutations and expected grader outcomes remain private.",
+  "settings": {
+    "config_cli": "--config FILE",
+    "precedence": [
+      "defaults",
+      "JSON config file",
+      "documented environment overrides",
+      "explicit CLI flags"
+    ],
+    "environment_overrides": {
+      "MOBILITY_HOST": {
+        "field": "host",
+        "decode": "string"
+      },
+      "MOBILITY_PORT": {
+        "field": "port",
+        "decode": "base10-integer"
+      },
+      "MOBILITY_DATABASE_PATH": {
+        "field": "database_path",
+        "decode": "string"
+      },
+      "MOBILITY_NOW": {
+        "field": "now",
+        "decode": "aware-ISO8601-string"
+      }
+    },
+    "relative_paths": "resolve relative to the JSON config file's directory, or cwd when no config file is supplied",
+    "unknown_keys_or_overrides": "reject config keys not active in the current contract; unrelated environment variables are ignored",
+    "effective_requirements": []
+  },
+  "machine_schemas": {}
+}

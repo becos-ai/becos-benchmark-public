@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "payment-lifecycle",
+      "given": "A rider owns a trip and the fake provider approves",
+      "when": "Authorize, complete the trip, then capture",
+      "assertions": [
+        "Record provider/payment IDs and capture the accepted fare once in USD cents."
+      ]
+    },
+    {
+      "name": "early-capture",
+      "given": "A trip is requested, assigned or in_progress",
+      "when": "Try capturing or accessing another rider's payment",
+      "assertions": [
+        "Reject premature capture with 409 and unrelated access with 403; do not charge."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "requirement": "R27",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "CLI schedules dispatch",
+    "CLI recover",
+    "GET /scheduled-rides/{id}"
+  ],
+  "cases": [
+    {
+      "id": "R27-T01",
+      "name": "due-dispatch",
+      "visibility": "public",
+      "covers": [
+        "R27-AC01"
+      ],
+      "given": "A scheduled ride is five minutes from pickup and an eligible driver exists",
+      "when": "Run scheduled dispatch",
+      "assertions": [
+        "Create/link one ordinary trip and its offer, preserving schedule identity and ownership."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R27-T01-A01",
+          "case": "R27-T01",
+          "criterion": "R27-AC01",
+          "active_from": 27,
+          "active_through": 50,
+          "text": "Create/link one ordinary trip and its offer, preserving schedule identity and ownership."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R27-T02",
+      "name": "not-due",
+      "visibility": "public",
+      "covers": [
+        "R27-AC02"
+      ],
+      "given": "A scheduled ride is more than five minutes from pickup or already cancelled",
+      "when": "Run dispatch",
+      "assertions": [
+        "Create no trip or reservation and leave its status coherent."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R27-T02-A01",
+          "case": "R27-T02",
+          "criterion": "R27-AC02",
+          "active_from": 27,
+          "active_through": 50,
+          "text": "Create no trip or reservation and leave its status coherent."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R27-T03",
+      "name": "retry-window",
+      "visibility": "hidden",
+      "covers": [
+        "R27-AC03"
+      ],
+      "given": "No driver exists until pickup plus ten minutes",
+      "when": "Run dispatch at and beyond the cutoff",
+      "assertions": [
+        "Permit attempts through the inclusive ten-minute cutoff; afterward mark unfulfilled without charging the rider."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R27-T03-A01",
+          "case": "R27-T03",
+          "criterion": "R27-AC03",
+          "active_from": 27,
+          "active_through": 50,
+          "text": "Permit attempts through the inclusive ten-minute cutoff; afterward mark unfulfilled without charging the rider."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R27-T04",
+      "name": "scheduled-recovery",
+      "visibility": "hidden",
+      "covers": [
+        "R27-AC04"
+      ],
+      "given": "Dispatch is interrupted after linking a trip",
+      "when": "Restart and invoke recovery/dispatch repeatedly",
+      "assertions": [
+        "Reuse the same trip and offer lifecycle; do not book or reserve twice."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R27-T04-A01",
+          "case": "R27-T04",
+          "criterion": "R27-AC04",
+          "active_from": 27,
+          "active_through": 50,
+          "text": "Reuse the same trip and offer lifecycle; do not book or reserve twice."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G27",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

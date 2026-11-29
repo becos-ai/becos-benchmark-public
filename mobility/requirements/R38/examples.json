@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "role-redaction",
+      "given": "Owner, support and finance inspect the same permitted account/payment context",
+      "when": "Read their authorized views",
+      "assertions": [
+        "Return role-appropriate fields; support contacts are masked and finance sees no unrelated personal details."
+      ]
+    },
+    {
+      "name": "credential-leak",
+      "given": "A request contains a synthetic PIN/token or fake provider secret and triggers an error",
+      "when": "Inspect response and documented diagnostic output",
+      "assertions": [
+        "Never include credential values, hashes, raw authorization headers or secret-bearing provider payloads."
+      ]
+    }
+  ]
+}

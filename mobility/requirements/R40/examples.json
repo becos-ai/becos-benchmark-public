@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "anonymize",
+      "given": "An owner has completed trips and settled payments but no active trip",
+      "when": "Request deletion and run cleanup",
+      "assertions": [
+        "Remove personal identifiers/precise locations from exposed views; retain consistent pseudonymous financial facts."
+      ]
+    },
+    {
+      "name": "active-account",
+      "given": "An account has an assigned/in_progress trip or caller is unrelated",
+      "when": "Request deletion",
+      "assertions": [
+        "Return 409 for active work or 403 for unrelated actor; do not strand current trips or erase credentials prematurely."
+      ]
+    }
+  ]
+}

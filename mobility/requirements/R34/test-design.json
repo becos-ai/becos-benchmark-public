@@ -1,0 +1,117 @@
+{
+  "requirement": "R34",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "GET /riders/{id}/credits",
+    "configured test credit grants",
+    "payment funding breakdown"
+  ],
+  "cases": [
+    {
+      "id": "R34-T01",
+      "name": "split-funding",
+      "visibility": "public",
+      "covers": [
+        "R34-AC01"
+      ],
+      "given": "A rider has 300 cents of credit and owes 1000",
+      "when": "Authorize and capture the trip",
+      "assertions": [
+        "Reserve/spend 300 credit and 700 provider cents, leaving a nonnegative balance and explicit funding breakdown."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R34-T01-A01",
+          "case": "R34-T01",
+          "criterion": "R34-AC01",
+          "active_from": 34,
+          "active_through": 50,
+          "text": "Reserve/spend 300 credit and 700 provider cents, leaving a nonnegative balance and explicit funding breakdown."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R34-T02",
+      "name": "credit-access",
+      "visibility": "public",
+      "covers": [
+        "R34-AC02"
+      ],
+      "given": "An unrelated rider attempts to inspect/spend the balance or an invalid grant is configured",
+      "when": "Invoke the operation",
+      "assertions": [
+        "Return 403 for cross-account access or reject invalid grants; balances cannot be created by ordinary riders."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R34-T02-A01",
+          "case": "R34-T02",
+          "criterion": "R34-AC02",
+          "active_from": 34,
+          "active_through": 50,
+          "text": "Return 403 for cross-account access or reject invalid grants; balances cannot be created by ordinary riders."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R34-T03",
+      "name": "rounding-refund",
+      "visibility": "hidden",
+      "covers": [
+        "R34-AC03"
+      ],
+      "given": "A 1000-cent capture used 300 credit cents and receives repeated one-cent refunds",
+      "when": "Compare cumulative allocation after ten one-cent refunds against one ten-cent refund",
+      "assertions": [
+        "Both refund 3 credit cents and 7 provider cents. Totals exactly match requested cents, neither source exceeds its captured amount, and retries do not repeat allocations."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R34-T03-A01",
+          "case": "R34-T03",
+          "criterion": "R34-AC03",
+          "active_from": 34,
+          "active_through": 50,
+          "text": "Both refund 3 credit cents and 7 provider cents. Totals exactly match requested cents, neither source exceeds its captured amount, and retries do not repeat allocations."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R34-T04",
+      "name": "concurrent-credit",
+      "visibility": "hidden",
+      "covers": [
+        "R34-AC04"
+      ],
+      "given": "Two authorizations compete for the same remaining credits; one later fails",
+      "when": "Execute and retry after restart",
+      "assertions": [
+        "Never overdraw; failed authorization releases its reservation and idempotent replay never spends/restores credits twice."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R34-T04-A01",
+          "case": "R34-T04",
+          "criterion": "R34-AC04",
+          "active_from": 34,
+          "active_through": 50,
+          "text": "Never overdraw; failed authorization releases its reservation and idempotent replay never spends/restores credits twice."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G34",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

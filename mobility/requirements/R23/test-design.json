@@ -1,0 +1,118 @@
+{
+  "requirement": "R23",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "CLI events consume --limit N",
+    "GET /admin/events",
+    "GET /admin/projections/{kind}/{id}",
+    "CLI fixtures events-inject --state FILE --input FILE"
+  ],
+  "cases": [
+    {
+      "id": "R23-T01",
+      "name": "consume-events",
+      "visibility": "public",
+      "covers": [
+        "R23-AC01"
+      ],
+      "given": "Valid trip/payment events exist",
+      "when": "Consume and repeat delivery",
+      "assertions": [
+        "Apply each logical downstream effect once, retaining stable source event IDs."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R23-T01-A01",
+          "case": "R23-T01",
+          "criterion": "R23-AC01",
+          "active_from": 23,
+          "active_through": 50,
+          "text": "Apply each logical downstream effect once, retaining stable source event IDs."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R23-T02",
+      "name": "poison-event",
+      "visibility": "public",
+      "covers": [
+        "R23-AC02"
+      ],
+      "given": "One malformed event precedes a valid independent event",
+      "when": "Consume the queue",
+      "assertions": [
+        "Quarantine the malformed event with a sanitized reason and process the valid event; do not mark poison as successfully applied."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R23-T02-A01",
+          "case": "R23-T02",
+          "criterion": "R23-AC02",
+          "active_from": 23,
+          "active_through": 50,
+          "text": "Quarantine the malformed event with a sanitized reason and process the valid event; do not mark poison as successfully applied."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R23-T03",
+      "name": "out-of-order",
+      "visibility": "hidden",
+      "covers": [
+        "R23-AC03"
+      ],
+      "given": "An older event follows a later terminal transition",
+      "when": "Consume both then duplicate them",
+      "assertions": [
+        "Do not regress materialized state or repeat accounting; any deferred dependency is explicit and retryable."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R23-T03-A01",
+          "case": "R23-T03",
+          "criterion": "R23-AC03",
+          "active_from": 23,
+          "active_through": 50,
+          "text": "Do not regress materialized state or repeat accounting; any deferred dependency is explicit and retryable."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R23-T04",
+      "name": "consumer-crash",
+      "visibility": "hidden",
+      "covers": [
+        "R23-AC04"
+      ],
+      "given": "Failure occurs between applying an effect and recording its receipt",
+      "when": "Restart and redeliver",
+      "assertions": [
+        "Effect and receipt are atomic or safely deduplicated; the repeated event cannot duplicate an effect."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R23-T04-A01",
+          "case": "R23-T04",
+          "criterion": "R23-AC04",
+          "active_from": 23,
+          "active_through": 50,
+          "text": "Effect and receipt are atomic or safely deduplicated; the repeated event cannot duplicate an effect."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G23",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

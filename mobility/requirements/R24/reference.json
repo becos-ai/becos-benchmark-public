@@ -1,0 +1,21 @@
+{
+  "requirement": "R24",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R24.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G23",
+  "solution_checkpoint": "G24",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R24-T01",
+    "R24-T02",
+    "R24-T03",
+    "R24-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

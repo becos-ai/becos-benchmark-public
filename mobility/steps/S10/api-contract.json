@@ -1,0 +1,757 @@
+{
+  "format": "mobility-api-v1",
+  "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "http": [
+    {
+      "id": "health-live",
+      "method": "GET",
+      "path": "/health/live",
+      "request": null,
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Live"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {}
+    },
+    {
+      "id": "health-ready",
+      "method": "GET",
+      "path": "/health/ready",
+      "request": null,
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Ready"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {}
+    },
+    {
+      "id": "create-riders",
+      "method": "POST",
+      "path": "/riders",
+      "request": {
+        "$ref": "#/$defs/Registration"
+      },
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Rider"
+      },
+      "success_status": 201,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {}
+    },
+    {
+      "id": "get-riders",
+      "method": "GET",
+      "path": "/riders/{id}",
+      "request": null,
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Rider"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    {
+      "id": "patch-riders",
+      "method": "PATCH",
+      "path": "/riders/{id}",
+      "request": {
+        "$ref": "#/$defs/ProfilePatch"
+      },
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Rider"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    {
+      "id": "create-drivers",
+      "method": "POST",
+      "path": "/drivers",
+      "request": {
+        "$ref": "#/$defs/Registration"
+      },
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Driver"
+      },
+      "success_status": 201,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {}
+    },
+    {
+      "id": "get-drivers",
+      "method": "GET",
+      "path": "/drivers/{id}",
+      "request": null,
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Driver"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    {
+      "id": "patch-drivers",
+      "method": "PATCH",
+      "path": "/drivers/{id}",
+      "request": {
+        "$ref": "#/$defs/ProfilePatch"
+      },
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Driver"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    {
+      "id": "create-vehicle",
+      "method": "POST",
+      "path": "/drivers/{id}/vehicles",
+      "request": {
+        "$ref": "#/$defs/VehicleInput"
+      },
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Vehicle"
+      },
+      "success_status": 201,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    {
+      "id": "select-vehicle",
+      "method": "PATCH",
+      "path": "/drivers/{id}/active-vehicle",
+      "request": {
+        "$ref": "#/$defs/VehicleSelection"
+      },
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Driver"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    {
+      "id": "update-vehicle",
+      "method": "PATCH",
+      "path": "/vehicles/{id}",
+      "request": {
+        "$ref": "#/$defs/VehicleInput"
+      },
+      "query": null,
+      "headers": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "response": {
+        "$ref": "#/$defs/Vehicle"
+      },
+      "success_status": 200,
+      "auth": "public",
+      "error_schema": {
+        "$ref": "#/$defs/Error"
+      },
+      "body_encoding": "application/json",
+      "path_parameters": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    }
+  ],
+  "cli": [
+    {
+      "id": "serve",
+      "command": "serve",
+      "arguments": {
+        "$ref": "#/$defs/Settings"
+      },
+      "stdout": {
+        "$ref": "#/$defs/Ack"
+      },
+      "success_exit": 0,
+      "failure_exit": 2,
+      "stderr": {
+        "$ref": "#/$defs/Error"
+      },
+      "auth": "local-process"
+    },
+    {
+      "id": "migrate",
+      "command": "migrate",
+      "arguments": {
+        "$ref": "#/$defs/Empty"
+      },
+      "stdout": {
+        "$ref": "#/$defs/Ready"
+      },
+      "success_exit": 0,
+      "failure_exit": 2,
+      "stderr": {
+        "$ref": "#/$defs/Error"
+      },
+      "auth": "local-operator"
+    }
+  ],
+  "fixture_schemas": [
+    {
+      "$ref": "#/$defs/FaultSpec"
+    }
+  ],
+  "cli_rules": {
+    "common_options": {
+      "type": "object",
+      "properties": {
+        "config": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "stdout": "one JSON object and newline on success; serve emits initial Ack then remains running",
+    "stderr": "sanitized JSON Error on failure; diagnostics must not contain credentials",
+    "argument_names": "snake_case schema keys become --kebab-case options; booleans are flags; list/object values use JSON",
+    "serve_lifecycle": "serve owns its port until SIGTERM; CLI common --config selects configuration, never credentials on command line"
+  },
+  "$defs": {
+    "Ack": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "Driver": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "active_vehicle_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "active_vehicle_id"
+      ],
+      "additionalProperties": false
+    },
+    "Empty": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "FaultSpec": {
+      "type": "object",
+      "properties": {
+        "point": {
+          "type": "string",
+          "enum": [
+            "migration.before_commit"
+          ]
+        },
+        "occurrence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "raise_io_error",
+            "exit_process"
+          ]
+        }
+      },
+      "required": [
+        "point",
+        "occurrence",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "Live": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "ProfilePatch": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "Ready": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "now": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "database": {
+          "const": "ready"
+        },
+        "schema_version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "status",
+        "now",
+        "database",
+        "schema_version"
+      ],
+      "additionalProperties": false
+    },
+    "Registration": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "pin": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "pin"
+      ],
+      "additionalProperties": false
+    },
+    "Rider": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email"
+      ],
+      "additionalProperties": false
+    },
+    "Settings": {
+      "type": "object",
+      "properties": {
+        "host": {
+          "type": "string",
+          "default": "127.0.0.1"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 8000
+        },
+        "database_path": {
+          "type": "string",
+          "default": "mobility.sqlite"
+        },
+        "now": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "migrations_dir": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "Vehicle": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "driver_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "plate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "basic"
+          ]
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "driver_id",
+        "plate",
+        "capacity",
+        "category",
+        "active"
+      ],
+      "additionalProperties": false
+    },
+    "VehicleInput": {
+      "type": "object",
+      "properties": {
+        "plate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "basic"
+          ]
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "plate",
+        "capacity",
+        "category"
+      ],
+      "additionalProperties": false
+    },
+    "VehicleSelection": {
+      "type": "object",
+      "properties": {
+        "vehicle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      },
+      "required": [
+        "vehicle_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "wire_rules": {
+    "unknown_fields": "reject with 422",
+    "unknown_query_fields": "reject with 422",
+    "malformed_json": 400,
+    "domain_validation": 422,
+    "not_authenticated": 401,
+    "not_authorized": 403,
+    "missing": 404,
+    "conflict": 409,
+    "temporary_unavailability": 503,
+    "all_errors": "Error schema",
+    "get_body": "none",
+    "empty_post_body": "{}",
+    "collection_shape": "{items:[...]}",
+    "route_precedence": "literal paths take precedence over opaque-ID paths (e.g. /drivers/nearby)",
+    "auth_before_existence": "authenticate/authorize before disclosing another owner's entity",
+    "normalization": "strip surrounding name whitespace; normalize email and plate with strip+casefold; never normalize PIN or operation key"
+  }
+}

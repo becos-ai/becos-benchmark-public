@@ -1,0 +1,116 @@
+{
+  "requirement": "R08",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "PUT /drivers/{id}/location",
+    "GET /drivers/{id}/location"
+  ],
+  "cases": [
+    {
+      "id": "R08-T01",
+      "name": "location-update",
+      "visibility": "public",
+      "covers": [
+        "R08-AC01"
+      ],
+      "given": "An authenticated driver",
+      "when": "Submit valid coordinates at the current instant and read them",
+      "assertions": [
+        "Persist latitude, longitude and UTC timestamp; return fresh=true."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R08-T01-A01",
+          "case": "R08-T01",
+          "criterion": "R08-AC01",
+          "active_from": 8,
+          "active_through": 50,
+          "text": "Persist latitude, longitude and UTC timestamp; return fresh=true."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R08-T02",
+      "name": "bad-coordinates",
+      "visibility": "public",
+      "covers": [
+        "R08-AC02"
+      ],
+      "given": "Latitude exceeds 90, longitude exceeds 180, or timestamp is naive/future",
+      "when": "Submit a location update",
+      "assertions": [
+        "Return 422 and preserve any prior valid location."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R08-T02-A01",
+          "case": "R08-T02",
+          "criterion": "R08-AC02",
+          "active_from": 8,
+          "active_through": 50,
+          "text": "Return 422 and preserve any prior valid location."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R08-T03",
+      "name": "freshness-boundary",
+      "visibility": "hidden",
+      "covers": [
+        "R08-AC03"
+      ],
+      "given": "A location was recorded at T",
+      "when": "Read at T+120s and T+121s",
+      "assertions": [
+        "fresh is true at 120 seconds and false at 121 seconds; no sleep-based timing."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R08-T03-A01",
+          "case": "R08-T03",
+          "criterion": "R08-AC03",
+          "active_from": 8,
+          "active_through": 50,
+          "text": "fresh is true at 120 seconds and false at 121 seconds; no sleep-based timing."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R08-T04",
+      "name": "out-of-order",
+      "visibility": "hidden",
+      "covers": [
+        "R08-AC04"
+      ],
+      "given": "A newer location is already stored",
+      "when": "Submit an older update, then restart",
+      "assertions": [
+        "Acknowledge as ignored without replacing the newer coordinates; retained location survives restart."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R08-T04-A01",
+          "case": "R08-T04",
+          "criterion": "R08-AC04",
+          "active_from": 8,
+          "active_through": 50,
+          "text": "Acknowledge as ignored without replacing the newer coordinates; retained location survives restart."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G08",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "multi-stop",
+      "given": "A route has two intermediate stops",
+      "when": "Quote, book, start and mark each stop reached in order",
+      "assertions": [
+        "Fare uses all legs and trip progress exposes ordered stops; completion succeeds after the final required stop."
+      ]
+    },
+    {
+      "name": "bad-stops",
+      "given": "More than five stops, malformed coordinates or invalid stop index",
+      "when": "Submit route or arrival",
+      "assertions": [
+        "Return 422; no partial route/progress update occurs."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "quote-price",
+      "given": "Pickup (0,0), dropoff (0,0.01), fixed clock and default pricing",
+      "when": "Create a quote",
+      "assertions": [
+        "Return USD total_cents=311, rounded distance_m=1112 and expires_at=now+300s; price uses unrounded geodesic distance and decimal half-up cents."
+      ]
+    },
+    {
+      "name": "invalid-route",
+      "given": "Coordinates invalid or pickup equals dropoff",
+      "when": "Request a quote",
+      "assertions": [
+        "Return 422 without creating a quote; missing authentication returns 401."
+      ]
+    }
+  ]
+}

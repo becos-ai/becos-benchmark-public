@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "partial-refunds",
+      "given": "A payment captured 1000 cents",
+      "when": "Refund 300 then 700 with distinct keys",
+      "assertions": [
+        "Persist two refunds totaling 1000; report remaining_refundable_cents=0."
+      ]
+    },
+    {
+      "name": "invalid-refund",
+      "given": "Amount is zero, negative, noninteger or exceeds refundable funds",
+      "when": "Request a refund",
+      "assertions": [
+        "Return 422 for invalid amount or 409 for insufficient refundable balance; unauthorized actors receive 403."
+      ]
+    }
+  ]
+}

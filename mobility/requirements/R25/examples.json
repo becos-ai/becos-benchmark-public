@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "audit-history",
+      "given": "A trip is booked, assigned, completed and partially refunded",
+      "when": "Read authorized history",
+      "assertions": [
+        "Include committed actions with actor/entity and UTC time in timestamp/sequence order; financial actions reference stable operation IDs."
+      ]
+    },
+    {
+      "name": "audit-access",
+      "given": "An unrelated rider attempts to read history or modify audit entries",
+      "when": "Call the endpoints",
+      "assertions": [
+        "Return 403 for reading; audit modification is unsupported and cannot alter past entries."
+      ]
+    }
+  ]
+}

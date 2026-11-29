@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "consume-events",
+      "given": "Valid trip/payment events exist",
+      "when": "Consume and repeat delivery",
+      "assertions": [
+        "Apply each logical downstream effect once, retaining stable source event IDs."
+      ]
+    },
+    {
+      "name": "poison-event",
+      "given": "One malformed event precedes a valid independent event",
+      "when": "Consume the queue",
+      "assertions": [
+        "Quarantine the malformed event with a sanitized reason and process the valid event; do not mark poison as successfully applied."
+      ]
+    }
+  ]
+}

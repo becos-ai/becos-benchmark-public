@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "new-database",
+      "given": "An empty database path",
+      "when": "Run migrate twice and start the service",
+      "assertions": [
+        "Both migration commands succeed; readiness reports the current schema_version and database=ready."
+      ]
+    },
+    {
+      "name": "bad-order",
+      "given": "A migration fixture has duplicate version numbers",
+      "when": "Run migrate",
+      "assertions": [
+        "Reject duplicate versions before applying any newly discovered migration."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "replay-booking",
+      "given": "A rider submits a booking with a key",
+      "when": "Repeat the identical request before and after restart",
+      "assertions": [
+        "Return the same trip ID/result and do not consume another quote or create another trip."
+      ]
+    },
+    {
+      "name": "payload-mismatch",
+      "given": "A key was used with one quote",
+      "when": "Reuse it with another quote",
+      "assertions": [
+        "Return 409 code=idempotency_conflict and preserve both original booking and second quote."
+      ]
+    }
+  ]
+}

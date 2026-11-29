@@ -1,0 +1,12 @@
+{
+  "requirement": "R33",
+  "visibility": "private",
+  "prerequisites": [
+    "R10",
+    "R19",
+    "R20",
+    "R31",
+    "R32"
+  ],
+  "reason": "These capabilities must exist for the request/test fixtures; do not supply requirement-number pointers to solvers."
+}

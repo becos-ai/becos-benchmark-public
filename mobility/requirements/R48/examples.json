@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "activate-policy",
+      "given": "An authorized operations operator submits a complete valid policy version",
+      "when": "Validate and activate it",
+      "assertions": [
+        "New quotes/dispatch use the active version; diagnostics expose its immutable version ID and activation instant."
+      ]
+    },
+    {
+      "name": "invalid-candidate",
+      "given": "One candidate field violates any configured pricing/dispatch/limit constraint",
+      "when": "Attempt activation",
+      "assertions": [
+        "Return 422 and keep every old active field; no partially applied policy becomes observable."
+      ]
+    }
+  ]
+}

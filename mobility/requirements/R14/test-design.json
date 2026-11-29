@@ -1,0 +1,140 @@
+{
+  "requirement": "R14",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /trips/{id}/start",
+    "POST /trips/{id}/complete"
+  ],
+  "cases": [
+    {
+      "id": "R14-T01",
+      "name": "complete-trip",
+      "visibility": "public",
+      "covers": [
+        "R14-AC01"
+      ],
+      "given": "An assigned trip",
+      "when": "Start and complete it using the assigned driver's token",
+      "assertions": [
+        "Persist in_progress then completed, start/completion instants and pinned fare; release the driver."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R14-T01-A01",
+          "case": "R14-T01",
+          "criterion": "R14-AC01",
+          "active_from": 14,
+          "active_through": 50,
+          "text": "Persist in_progress then completed, start/completion instants and pinned fare; release the driver."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R14-T02",
+      "name": "invalid-transition",
+      "visibility": "public",
+      "covers": [
+        "R14-AC02"
+      ],
+      "given": "A requested or already cancelled trip",
+      "when": "Start or complete it",
+      "assertions": [
+        "Return 409; a different driver receives 403 even if the transition would otherwise be valid."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R14-T02-A01",
+          "case": "R14-T02",
+          "criterion": "R14-AC02",
+          "active_from": 14,
+          "active_through": 50,
+          "text": "Starting/completing a requested trip returns 409; a different driver receives 403."
+        },
+        {
+          "id": "R14-T02-A02",
+          "case": "R14-T02",
+          "criterion": "R14-AC02",
+          "active_from": 15,
+          "active_through": 50,
+          "text": "Starting/completing a cancelled trip returns 409 without mutation."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R14-T03",
+      "name": "repeat-completion",
+      "visibility": "hidden",
+      "covers": [
+        "R14-AC03"
+      ],
+      "given": "A completed trip",
+      "when": "Repeat completion at a later time",
+      "assertions": [
+        "Return the original completed result; do not move timestamps or repeat financial/event side effects."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R14-T03-A01",
+          "case": "R14-T03",
+          "criterion": "R14-AC03",
+          "active_from": 14,
+          "active_through": 50,
+          "text": "Repeated completion retains the original terminal result/timestamps."
+        },
+        {
+          "id": "R14-T03-A02",
+          "case": "R14-T03",
+          "criterion": "R14-AC03",
+          "active_from": 17,
+          "active_through": 50,
+          "text": "Repeated completion does not repeat any financial effect."
+        },
+        {
+          "id": "R14-T03-A03",
+          "case": "R14-T03",
+          "criterion": "R14-AC03",
+          "active_from": 22,
+          "active_through": 50,
+          "text": "Repeated completion does not create another transition event."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R14-T04",
+      "name": "restart-mid-trip",
+      "visibility": "hidden",
+      "covers": [
+        "R14-AC04"
+      ],
+      "given": "A trip is in_progress",
+      "when": "Restart then complete it",
+      "assertions": [
+        "Retain the assignment and original start time; completion succeeds exactly once."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R14-T04-A01",
+          "case": "R14-T04",
+          "criterion": "R14-AC04",
+          "active_from": 14,
+          "active_through": 50,
+          "text": "Retain the assignment and original start time; completion succeeds exactly once."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G14",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

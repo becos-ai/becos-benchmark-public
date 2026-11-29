@@ -1,0 +1,117 @@
+{
+  "requirement": "R29",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "quote stops field",
+    "POST /trips/{id}/stops/{index}/arrive",
+    "trip progress view"
+  ],
+  "cases": [
+    {
+      "id": "R29-T01",
+      "name": "multi-stop",
+      "visibility": "public",
+      "covers": [
+        "R29-AC01"
+      ],
+      "given": "A route has two intermediate stops",
+      "when": "Quote, book, start and mark each stop reached in order",
+      "assertions": [
+        "Fare uses all legs and trip progress exposes ordered stops; completion succeeds after the final required stop."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R29-T01-A01",
+          "case": "R29-T01",
+          "criterion": "R29-AC01",
+          "active_from": 29,
+          "active_through": 50,
+          "text": "Fare uses all legs and trip progress exposes ordered stops; completion succeeds after the final required stop."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R29-T02",
+      "name": "bad-stops",
+      "visibility": "public",
+      "covers": [
+        "R29-AC02"
+      ],
+      "given": "More than five stops, malformed coordinates or invalid stop index",
+      "when": "Submit route or arrival",
+      "assertions": [
+        "Return 422; no partial route/progress update occurs."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R29-T02-A01",
+          "case": "R29-T02",
+          "criterion": "R29-AC02",
+          "active_from": 29,
+          "active_through": 50,
+          "text": "Return 422; no partial route/progress update occurs."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R29-T03",
+      "name": "stop-order",
+      "visibility": "hidden",
+      "covers": [
+        "R29-AC03"
+      ],
+      "given": "A driver tries to reach stop 2 before stop 1",
+      "when": "Advance progress then replay a legitimate arrival",
+      "assertions": [
+        "Out-of-order advance returns 409; identical arrival replay is harmless and does not skip another stop."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R29-T03-A01",
+          "case": "R29-T03",
+          "criterion": "R29-AC03",
+          "active_from": 29,
+          "active_through": 50,
+          "text": "Out-of-order advance returns 409; identical arrival replay is harmless and does not skip another stop."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R29-T04",
+      "name": "restart-stops",
+      "visibility": "hidden",
+      "covers": [
+        "R29-AC04"
+      ],
+      "given": "A trip stops after reaching its first intermediate stop",
+      "when": "Restart and continue",
+      "assertions": [
+        "Persist progress and pinned quote; completion before remaining stops returns 409."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R29-T04-A01",
+          "case": "R29-T04",
+          "criterion": "R29-AC04",
+          "active_from": 29,
+          "active_through": 50,
+          "text": "Persist progress and pinned quote; completion before remaining stops returns 409."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G29",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

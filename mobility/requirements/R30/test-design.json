@@ -1,0 +1,115 @@
+{
+  "requirement": "R30",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "PATCH /trips/{id} with expected_version and quote_id"
+  ],
+  "cases": [
+    {
+      "id": "R30-T01",
+      "name": "amend-route",
+      "visibility": "public",
+      "covers": [
+        "R30-AC01"
+      ],
+      "given": "A rider owns a requested/assigned trip and a valid new quote",
+      "when": "Amend with the current version",
+      "assertions": [
+        "Replace route and accepted price atomically, increment version and retain an eligible existing driver."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R30-T01-A01",
+          "case": "R30-T01",
+          "criterion": "R30-AC01",
+          "active_from": 30,
+          "active_through": 50,
+          "text": "Replace route and accepted price atomically, increment version and retain an eligible existing driver."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R30-T02",
+      "name": "bad-amendment",
+      "visibility": "public",
+      "covers": [
+        "R30-AC02"
+      ],
+      "given": "Trip started, caller unrelated, or replacement quote invalid",
+      "when": "Request amendment",
+      "assertions": [
+        "Reject with 409, 403 or the documented quote error; leave original booking, fare and quote usage intact."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R30-T02-A01",
+          "case": "R30-T02",
+          "criterion": "R30-AC02",
+          "active_from": 30,
+          "active_through": 50,
+          "text": "Reject with 409, 403 or the documented quote error; leave original booking, fare and quote usage intact."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R30-T03",
+      "name": "stale-version",
+      "visibility": "hidden",
+      "covers": [
+        "R30-AC03"
+      ],
+      "given": "Two amendments share the same expected_version, with an existing payment authorization",
+      "when": "Submit both, including a replacement-authorization decline or unknown outcome",
+      "assertions": [
+        "At most one commits; stale requests return 409 without overwriting the newer change. A decline preserves the original booking; unknown outcomes remain pending until reconciled under the same operation ID; void unused replacement authorizations without duplicate financial effects."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R30-T03-A01",
+          "case": "R30-T03",
+          "criterion": "R30-AC03",
+          "active_from": 30,
+          "active_through": 50,
+          "text": "At most one commits; stale requests return 409 without overwriting the newer change. A decline preserves the original booking; unknown outcomes remain pending until reconciled under the same operation ID; void unused replacement authorizations without duplicate financial effects."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R30-T04",
+      "name": "eligibility-loss",
+      "visibility": "hidden",
+      "covers": [
+        "R30-AC04"
+      ],
+      "given": "Amendment requires a category/capacity the assigned driver lacks",
+      "when": "Commit amendment then redispatch after restart",
+      "assertions": [
+        "Release the old driver and invalidate its offer; retain one coherent amended trip and new accepted price."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R30-T04-A01",
+          "case": "R30-T04",
+          "criterion": "R30-AC04",
+          "active_from": 30,
+          "active_through": 50,
+          "text": "Release the old driver and invalidate its offer; retain one coherent amended trip and new accepted price."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G30",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "requirement": "R12",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /trips/{id}/dispatch",
+    "GET /drivers/{id}/offers",
+    "GET /trips/{id}"
+  ],
+  "cases": [
+    {
+      "id": "R12-T01",
+      "name": "dispatch",
+      "visibility": "public",
+      "covers": [
+        "R12-AC01"
+      ],
+      "given": "A requested trip and eligible drivers at distinct distances",
+      "when": "Dispatch as its rider",
+      "assertions": [
+        "Create one 30-second offer for the nearest driver and reserve that driver."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R12-T01-A01",
+          "case": "R12-T01",
+          "criterion": "R12-AC01",
+          "active_from": 12,
+          "active_through": 50,
+          "text": "Create one 30-second offer for the nearest driver and reserve that driver."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R12-T02",
+      "name": "unauthorized-dispatch",
+      "visibility": "public",
+      "covers": [
+        "R12-AC02"
+      ],
+      "given": "A different rider or an unknown trip",
+      "when": "Request dispatch",
+      "assertions": [
+        "Return 403 or 404 respectively; no offer or reservation is created."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R12-T02-A01",
+          "case": "R12-T02",
+          "criterion": "R12-AC02",
+          "active_from": 12,
+          "active_through": 50,
+          "text": "Return 403 or 404 respectively; no offer or reservation is created."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R12-T03",
+      "name": "deterministic-tie",
+      "visibility": "hidden",
+      "covers": [
+        "R12-AC03"
+      ],
+      "given": "Two equally distant eligible drivers",
+      "when": "Dispatch the trip repeatedly",
+      "assertions": [
+        "Choose the smaller opaque ID; all repeats return the same active offer without extending its deadline."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R12-T03-A01",
+          "case": "R12-T03",
+          "criterion": "R12-AC03",
+          "active_from": 12,
+          "active_through": 50,
+          "text": "Choose the smaller opaque ID; all repeats return the same active offer without extending its deadline."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R12-T04",
+      "name": "no-driver",
+      "visibility": "hidden",
+      "covers": [
+        "R12-AC04"
+      ],
+      "given": "All drivers are absent, stale, busy or already reserved",
+      "when": "Dispatch",
+      "assertions": [
+        "Return 409 code=no_driver_available; keep the trip requested and do not fabricate an assignment."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R12-T04-A01",
+          "case": "R12-T04",
+          "criterion": "R12-AC04",
+          "active_from": 12,
+          "active_through": 50,
+          "text": "Return 409 code=no_driver_available; keep the trip requested and do not fabricate an assignment."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G12",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

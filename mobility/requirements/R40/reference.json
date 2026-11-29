@@ -1,0 +1,21 @@
+{
+  "requirement": "R40",
+  "visibility": "private",
+  "record_type": "authored-reference-plan-not-observed-evidence",
+  "observed_evidence": "evidence/R40.json",
+  "status": "not-implemented",
+  "predecessor_checkpoint": "G39",
+  "solution_checkpoint": "G40",
+  "predecessor_commit": null,
+  "solution_commit": null,
+  "test_design_ids": [
+    "R40-T01",
+    "R40-T02",
+    "R40-T03",
+    "R40-T04"
+  ],
+  "gold_validation": null,
+  "predecessor_validation": null,
+  "regression_validation": null,
+  "mutation_validation": null
+}

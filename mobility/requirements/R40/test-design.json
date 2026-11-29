@@ -1,0 +1,116 @@
+{
+  "requirement": "R40",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /accounts/me/deletion-request",
+    "CLI retention clean"
+  ],
+  "cases": [
+    {
+      "id": "R40-T01",
+      "name": "anonymize",
+      "visibility": "public",
+      "covers": [
+        "R40-AC01"
+      ],
+      "given": "An owner has completed trips and settled payments but no active trip",
+      "when": "Request deletion and run cleanup",
+      "assertions": [
+        "Remove personal identifiers/precise locations from exposed views; retain consistent pseudonymous financial facts."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R40-T01-A01",
+          "case": "R40-T01",
+          "criterion": "R40-AC01",
+          "active_from": 40,
+          "active_through": 50,
+          "text": "Remove personal identifiers/precise locations from exposed views; retain consistent pseudonymous financial facts."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R40-T02",
+      "name": "active-account",
+      "visibility": "public",
+      "covers": [
+        "R40-AC02"
+      ],
+      "given": "An account has an assigned/in_progress trip or caller is unrelated",
+      "when": "Request deletion",
+      "assertions": [
+        "Return 409 for active work or 403 for unrelated actor; do not strand current trips or erase credentials prematurely."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R40-T02-A01",
+          "case": "R40-T02",
+          "criterion": "R40-AC02",
+          "active_from": 40,
+          "active_through": 50,
+          "text": "Return 409 for active work or 403 for unrelated actor; do not strand current trips or erase credentials prematurely."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R40-T03",
+      "name": "retention-boundary",
+      "visibility": "hidden",
+      "covers": [
+        "R40-AC03"
+      ],
+      "given": "Accounting records reach configured retention expiry",
+      "when": "Clean at and before the boundary",
+      "assertions": [
+        "Retain legally configured records before expiry; expire only permitted records at/after it without breaking aggregate invariants."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R40-T03-A01",
+          "case": "R40-T03",
+          "criterion": "R40-AC03",
+          "active_from": 40,
+          "active_through": 50,
+          "text": "Retain legally configured records before expiry; expire only permitted records at/after it without breaking aggregate invariants."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R40-T04",
+      "name": "repeat-cleanup",
+      "visibility": "hidden",
+      "covers": [
+        "R40-AC04"
+      ],
+      "given": "Cleanup is interrupted and repeated after restart",
+      "when": "Resume cleanup",
+      "assertions": [
+        "Idempotently finish without double-deleting financial obligations, corrupting reports or retaining exposed personal identifiers."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R40-T04-A01",
+          "case": "R40-T04",
+          "criterion": "R40-AC04",
+          "active_from": 40,
+          "active_through": 50,
+          "text": "Idempotently finish without double-deleting financial obligations, corrupting reports or retaining exposed personal identifiers."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G40",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

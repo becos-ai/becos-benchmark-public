@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "event-intent",
+      "given": "A trip completes or a payment captures",
+      "when": "Commit the domain operation and invoke delivery",
+      "assertions": [
+        "Create one stable event intent per committed transition; mark successful delivery without changing business state."
+      ]
+    },
+    {
+      "name": "failed-domain-operation",
+      "given": "A forbidden transition or transaction rollback occurs",
+      "when": "Inspect delivery through the public test adapter",
+      "assertions": [
+        "No event is delivered for an uncommitted transition; invalid delivery limits are rejected."
+      ]
+    }
+  ]
+}

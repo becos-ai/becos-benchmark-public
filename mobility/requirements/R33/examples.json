@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "promotion",
+      "given": "A valid 20-percent promotion capped at 100 cents applies to a 1000-cent pre-discount quote",
+      "when": "Quote and book",
+      "assertions": [
+        "Discount exactly 100 cents, charge 900 and record the code/rule snapshot."
+      ]
+    },
+    {
+      "name": "invalid-promotion",
+      "given": "Code unknown, expired or exhausted for the rider",
+      "when": "Request a promoted quote/booking",
+      "assertions": [
+        "Return 422 for unknown code or 409 for ineligible usage; no reservation/discount is silently created."
+      ]
+    }
+  ]
+}

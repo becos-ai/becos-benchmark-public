@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "register-update",
+      "given": "A valid name, email and synthetic PIN",
+      "when": "Register and change the name",
+      "assertions": [
+        "Create one opaque rider ID; lookup returns the updated public profile without credential material."
+      ]
+    },
+    {
+      "name": "invalid-input",
+      "given": "An empty name, malformed email or PIN shorter than six characters",
+      "when": "Attempt registration",
+      "assertions": [
+        "Return 422 with no account created; duplicate normalized email returns 409."
+      ]
+    }
+  ]
+}

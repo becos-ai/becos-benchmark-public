@@ -1,0 +1,116 @@
+{
+  "requirement": "R19",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "POST /payments/{id}/refunds",
+    "GET /payments/{id}/refunds"
+  ],
+  "cases": [
+    {
+      "id": "R19-T01",
+      "name": "partial-refunds",
+      "visibility": "public",
+      "covers": [
+        "R19-AC01"
+      ],
+      "given": "A payment captured 1000 cents",
+      "when": "Refund 300 then 700 with distinct keys",
+      "assertions": [
+        "Persist two refunds totaling 1000; report remaining_refundable_cents=0."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R19-T01-A01",
+          "case": "R19-T01",
+          "criterion": "R19-AC01",
+          "active_from": 19,
+          "active_through": 50,
+          "text": "Persist two refunds totaling 1000; report remaining_refundable_cents=0."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R19-T02",
+      "name": "invalid-refund",
+      "visibility": "public",
+      "covers": [
+        "R19-AC02"
+      ],
+      "given": "Amount is zero, negative, noninteger or exceeds refundable funds",
+      "when": "Request a refund",
+      "assertions": [
+        "Return 422 for invalid amount or 409 for insufficient refundable balance; unauthorized actors receive 403."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R19-T02-A01",
+          "case": "R19-T02",
+          "criterion": "R19-AC02",
+          "active_from": 19,
+          "active_through": 50,
+          "text": "Return 422 for invalid amount or 409 for insufficient refundable balance; unauthorized actors receive 403."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R19-T03",
+      "name": "refund-replay",
+      "visibility": "hidden",
+      "covers": [
+        "R19-AC03"
+      ],
+      "given": "A refund key already succeeded",
+      "when": "Repeat identical payload then change its amount",
+      "assertions": [
+        "Identical replay returns the same refund; changed payload returns 409 without another provider call/effect."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R19-T03-A01",
+          "case": "R19-T03",
+          "criterion": "R19-AC03",
+          "active_from": 19,
+          "active_through": 50,
+          "text": "Identical replay returns the same refund; changed payload returns 409 without another provider call/effect."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R19-T04",
+      "name": "concurrent-refunds",
+      "visibility": "hidden",
+      "covers": [
+        "R19-AC04"
+      ],
+      "given": "A 1000-cent payment receives two concurrent 700-cent refunds",
+      "when": "Process with one simulated provider failure and retry",
+      "assertions": [
+        "Never refund above 1000; failed refunds do not consume available funds permanently; committed refund state survives restart."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R19-T04-A01",
+          "case": "R19-T04",
+          "criterion": "R19-AC04",
+          "active_from": 19,
+          "active_through": 50,
+          "text": "Never refund above 1000; failed refunds do not consume available funds permanently; committed refund state survives restart."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G19",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "requirement": "R25",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "GET /trips/{id}/audit",
+    "GET /payments/{id}/audit"
+  ],
+  "cases": [
+    {
+      "id": "R25-T01",
+      "name": "audit-history",
+      "visibility": "public",
+      "covers": [
+        "R25-AC01"
+      ],
+      "given": "A trip is booked, assigned, completed and partially refunded",
+      "when": "Read authorized history",
+      "assertions": [
+        "Include committed actions with actor/entity and UTC time in timestamp/sequence order; financial actions reference stable operation IDs."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R25-T01-A01",
+          "case": "R25-T01",
+          "criterion": "R25-AC01",
+          "active_from": 25,
+          "active_through": 50,
+          "text": "Include committed actions with actor/entity and UTC time in timestamp/sequence order; financial actions reference stable operation IDs."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R25-T02",
+      "name": "audit-access",
+      "visibility": "public",
+      "covers": [
+        "R25-AC02"
+      ],
+      "given": "An unrelated rider attempts to read history or modify audit entries",
+      "when": "Call the endpoints",
+      "assertions": [
+        "Return 403 for reading; audit modification is unsupported and cannot alter past entries."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R25-T02-A01",
+          "case": "R25-T02",
+          "criterion": "R25-AC02",
+          "active_from": 25,
+          "active_through": 50,
+          "text": "Return 403 for reading; audit modification is unsupported and cannot alter past entries."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R25-T03",
+      "name": "same-time-actions",
+      "visibility": "hidden",
+      "covers": [
+        "R25-AC03"
+      ],
+      "given": "Several actions share the fixed clock instant",
+      "when": "Read history before and after restart",
+      "assertions": [
+        "Stable sequence tie-breaking preserves action order and no duplicate audit action appears on idempotent replay."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R25-T03-A01",
+          "case": "R25-T03",
+          "criterion": "R25-AC03",
+          "active_from": 25,
+          "active_through": 50,
+          "text": "Stable sequence tie-breaking preserves action order and no duplicate audit action appears on idempotent replay."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R25-T04",
+      "name": "audit-transaction",
+      "visibility": "hidden",
+      "covers": [
+        "R25-AC04"
+      ],
+      "given": "A business operation rolls back after tentative audit creation",
+      "when": "Read history",
+      "assertions": [
+        "No successful audit action is committed for the rolled-back operation; deny diagnostics remain separate and sanitized."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R25-T04-A01",
+          "case": "R25-T04",
+          "criterion": "R25-AC04",
+          "active_from": 25,
+          "active_through": 50,
+          "text": "No successful audit action is committed for the rolled-back operation; deny diagnostics remain separate and sanitized."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G25",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

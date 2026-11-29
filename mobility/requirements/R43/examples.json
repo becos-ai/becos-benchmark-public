@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "shift-accounting",
+      "given": "A driver works several online intervals separated by short breaks",
+      "when": "Read shift summary and search eligibility",
+      "assertions": [
+        "Accumulate online time across breaks shorter than thirty minutes; exclude new offers once the cap is reached."
+      ]
+    },
+    {
+      "name": "bad-time",
+      "given": "An availability update would move recorded time backward",
+      "when": "Apply it under a regressed injected clock",
+      "assertions": [
+        "Reject the inconsistent transition with 409; do not generate negative work time or extra allowance."
+      ]
+    }
+  ]
+}

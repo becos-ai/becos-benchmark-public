@@ -1,0 +1,131 @@
+{
+  "requirement": "R20",
+  "status": "design-only",
+  "architecture_neutral": true,
+  "interfaces": [
+    "GET /trips/{id}/receipt"
+  ],
+  "cases": [
+    {
+      "id": "R20-T01",
+      "name": "receipt",
+      "visibility": "public",
+      "covers": [
+        "R20-AC01"
+      ],
+      "given": "A completed paid trip with a partial refund",
+      "when": "Read its receipt",
+      "assertions": [
+        "Itemized amounts sum to captured cents; net_paid_cents equals captured minus successful refunds in USD."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R20-T01-A01",
+          "case": "R20-T01",
+          "criterion": "R20-AC01",
+          "active_from": 20,
+          "active_through": 50,
+          "text": "Itemized amounts sum to captured cents; net_paid_cents equals captured minus successful refunds in USD."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R20-T02",
+      "name": "receipt-access",
+      "visibility": "public",
+      "covers": [
+        "R20-AC02"
+      ],
+      "given": "An unrelated rider or unauthenticated caller",
+      "when": "Read another trip's receipt",
+      "assertions": [
+        "Return 403 or 401 and disclose no financial details."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R20-T02-A01",
+          "case": "R20-T02",
+          "criterion": "R20-AC02",
+          "active_from": 20,
+          "active_through": 50,
+          "text": "Return 403 or 401 and disclose no financial details."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R20-T03",
+      "name": "cancelled-receipt",
+      "visibility": "hidden",
+      "covers": [
+        "R20-AC03"
+      ],
+      "given": "A trip has only a 100-cent cancellation charge",
+      "when": "Read receipt before/after refund",
+      "assertions": [
+        "Show cancellation rather than a full fare; preserve charged/refunded/net totals."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R20-T03-A01",
+          "case": "R20-T03",
+          "criterion": "R20-AC03",
+          "active_from": 20,
+          "active_through": 50,
+          "text": "Show cancellation rather than a full fare; preserve charged/refunded/net totals."
+        }
+      ],
+      "executable_test_ids": []
+    },
+    {
+      "id": "R20-T04",
+      "name": "historical-price",
+      "visibility": "hidden",
+      "covers": [
+        "R20-AC04"
+      ],
+      "given": "A receipt exists and future pricing rules change",
+      "when": "Restart then read the receipt",
+      "assertions": [
+        "Retain the original price components and totals; new discounts/surge must not retrospectively rewrite it."
+      ],
+      "execution_status": "design-only",
+      "assertion_contracts": [
+        {
+          "id": "R20-T04-A01",
+          "case": "R20-T04",
+          "criterion": "R20-AC04",
+          "active_from": 20,
+          "active_through": 50,
+          "text": "Changing configured base/rate settings does not alter an existing receipt."
+        },
+        {
+          "id": "R20-T04-A02",
+          "case": "R20-T04",
+          "criterion": "R20-AC04",
+          "active_from": 31,
+          "active_through": 50,
+          "text": "Demand pricing does not rewrite historical receipt price components."
+        },
+        {
+          "id": "R20-T04-A03",
+          "case": "R20-T04",
+          "criterion": "R20-AC04",
+          "active_from": 33,
+          "active_through": 50,
+          "text": "A new promotion cannot retrospectively discount an existing receipt."
+        }
+      ],
+      "executable_test_ids": []
+    }
+  ],
+  "activation": {
+    "first_checkpoint": "G20",
+    "registry": "activation.json",
+    "contract_adaptations": "Apply named adaptations, never blanket-disable a case/suite."
+  }
+}

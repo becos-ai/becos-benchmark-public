@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "recover-pending",
+      "given": "The service stops with an unexpired offer and pending outbox/payment work",
+      "when": "Restart and invoke recover",
+      "assertions": [
+        "Retain live assignments; resume only outstanding work with original operation/event IDs."
+      ]
+    },
+    {
+      "name": "recovery-input",
+      "given": "An invalid recovery option or unreadable database",
+      "when": "Invoke recover",
+      "assertions": [
+        "Exit nonzero with sanitized diagnostics; do not declare success or create a new empty database over existing state."
+      ]
+    }
+  ]
+}

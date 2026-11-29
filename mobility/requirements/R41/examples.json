@@ -1,0 +1,21 @@
+{
+  "status": "public-test-design",
+  "examples": [
+    {
+      "name": "rating-summary",
+      "given": "A completed trip has rider and driver ratings",
+      "when": "Submit valid ratings and read summaries",
+      "assertions": [
+        "Create separate directional ratings; report correct count and mean rounded half up to two decimals."
+      ]
+    },
+    {
+      "name": "invalid-rating",
+      "given": "An unrelated actor, incomplete trip or noninteger/out-of-range score",
+      "when": "Submit a rating",
+      "assertions": [
+        "Return 403, 409 or 422 respectively with no aggregate change."
+      ]
+    }
+  ]
+}
