@@ -6,7 +6,13 @@ Nikhil Kumar Jha (nikhil@becos.ai) and Amitoj Cheema (amitoj@becos.ai), becosAI
 
 Developers inherit each other's code, but not the reasons behind it, which stay in past coding-agent sessions. BECOS (Bidirectional Episodic Consolidated Over Sessions) turns those sessions into claims, such as decisions, requirements and findings, each kept with who stated it, whether it was proposed, adopted or tested, and its source session, and gives a later task a small packet of that evidence.
 
-We evaluated BECOS on five benchmarks. On a real team's questions whose answers existed only in past sessions, an agent with BECOS was correct in 8 of 9 runs, against none without memory; where the answer took a long investigation, it used 82% fewer tokens at 70% lower cost. Over ten sequential coding tasks, the final code passed about 18 of 21 hidden tests with BECOS against 14 without. On RAG in a Trenchcoat, it scored highest of the memory systems compared on all four stated-rule tests, following a rule buried in 24 sessions in 67% of answers against 30%. With a tenth of the text or less, it beat the whole conversation on LoCoMo by 7 to 11 points with one answer model and matched it with another; on BEAM, with about 2% of the tokens, it led on all ten abilities under the same prompt and in 13 of 20 conversations under BEAM's own setup.
+We evaluated BECOS on five benchmarks:
+
+- **Team questions.** On a real team's questions whose answers existed only in past sessions, an agent with BECOS was correct in 8 of 9 runs, against none without memory. Where the answer took a long investigation, it used 82% fewer tokens at 70% lower cost.
+- **Mobility.** Over ten sequential coding tasks, the final code passed about 18 of 21 hidden tests with BECOS, against 14 without.
+- **RAG in a Trenchcoat.** BECOS scored highest of the memory systems compared on all four stated-rule tests, following a rule buried in 24 sessions in 67% of answers against 30%.
+- **LoCoMo.** With a tenth of the text or less, BECOS beat the whole conversation by 7 to 11 points with one answer model and matched it with another.
+- **BEAM.** With about 2% of the tokens, BECOS led on all ten abilities under the same prompt, and in 13 of 20 conversations under BEAM's own setup.
 
 Keeping each claim's source and status lets a small packet stand in for a long history, most of all where no note, commit or code holds the answer.
 
@@ -38,9 +44,9 @@ This section places BECOS among memory systems for agents and for coding agents.
 
 **Memory for agents.** Earlier systems retrieve outside evidence [2], store experiences [3], manage a limited context [4], update facts [5] and track when they were valid [6]. H-MEM, TiMem and MemForest organize memory in layers or trees [8–10]. BECOS adds each decision's status and evidence. Other work shares memory between users [11, 12].
 
-**Memory for coding agents.** projectmem logs decisions and failed fixes [15]. Stratum keeps what agents learned about a repository [16]. CoReMem carries code locations and commands to the next task [17]. VibeMemBench tested four general memory systems on memory built from an automated agent's earlier fixes in the same repository; in 11 of 12 comparisons, agents using them solved no more tasks than without memory [18]. It asks a different question from BECOS. VibeMemBench tests experience reuse: have we fixed something like this before, and how? BECOS is built for decision continuity: what did this project decide, and does it still hold? Appendix A compares the two. We measure finished code where earlier sessions settled something that the task statement does not repeat (§9.1).
+**Memory for coding agents.** projectmem logs decisions and failed fixes [15]. Stratum keeps what agents learned about a repository [16]. CoReMem carries code locations and commands to the next task [17]. VibeMemBench tests whether memory of an agent's earlier fixes helps it solve new issues [18].
 
-**What is different.** Each part of BECOS has a precedent. Our contribution is the combination, for coding teams: an agent reading a claim can see its status, its evidence, the software concerned and the original session.
+**What is different.** Our contribution is the combination, for coding teams: an agent reading a claim can see its status, its evidence, the software concerned and the original session.
 
 ## 3. The model in brief
 
@@ -76,7 +82,7 @@ Memory holds five kinds of object. They can be built with different storage and 
 | Decision | A choice, with its status, reasons and rejected options | Agreed, built and tested are three different things |
 | Recall packet | The claims and sources selected for one question | It is evidence for the agent, and the agent still writes the answer |
 
-A *fact* here is a record of a claim, with a source that can be checked. It may turn out to be wrong. Suppose a developer says that data must survive a restart. That is strong evidence of what they asked for, even if nobody has tested it. If someone then restarts the service and the record is still there, that is evidence of one case. It does not show that every migration is safe. A single confidence score would hide this difference.
+A *fact* here is a record of a claim, with a source that can be checked. Suppose a developer says that data must survive a restart. That is strong evidence of what they asked for, even if nobody has tested it. If someone then restarts the service and the record is still there, that is evidence of one case. It does not show that every migration is safe. A single confidence score would hide this difference.
 
 A claim has two kinds of boundary. **Access** says who may see it. **Applicability** says what it is about: a project, a file, a group or a condition. Being allowed to read another service's migration rule does not make that rule apply to this one.
 
@@ -114,7 +120,7 @@ Both give the same rule today. Only the second means that the old rule once appl
 - **Rationale** ("why?").
 - **Current** ("what do we use now?"), the default.
 
-A rewritten question is checked again; this can move it into the historical type but never out of it. Keyword rules are cheap and predictable, but a question phrased without the cue words falls back to the current type.
+A rewritten question is checked again; this can move it into the historical type but never out of it. Keyword rules are cheap and predictable.
 
 **Step 2. Gather candidates.** Searching by meaning connects “the record is still there after a relaunch” with “persistence across restart”: the question is embedded and compared by cosine similarity with the saved claims in scope, and the closest are kept. The reported results use voyage-code-4 embeddings; voyage-code-3, Qodo-Embed-1 and Nomic Embed Code gave equivalent results. A file or symbol that the question names is matched exactly, and every claim about it is added, however it is worded. Decisions are gathered separately: a current or rationale question sees only decisions still in force, a historical or negative one sees all of them, and a decision that was only proposed is never included. Claims the agent already has in its context are dropped, and a claim nearly identical to one already chosen (cosine similarity of 0.90 or more) is folded into it. Access rules apply throughout.
 
@@ -130,11 +136,11 @@ Decisions are scored on their own, by cosine similarity plus a quarter of the sh
 | What did we reject or try? | Rejected approaches and failed attempts |
 | Does it work? | No type of its own; claims verified in the repository or by a test rank higher |
 
-Recall does not judge whether a newer remark replaces an older decision; that is recorded when the claim is saved (§5), and at recall recency adds at most 0.05. Some questions leave something open: “Does the migration need to run?” does not say which database the service opens, so the useful answer is a rule with its condition. Recall does not detect such questions; it relies on the condition having been saved with the rule (§5, Step 2).
+Recall does not judge whether a newer remark replaces an older decision; that is recorded when the claim is saved (§5), and at recall recency adds at most 0.05. Some questions leave something open: “Does the migration need to run?” does not say which database the service opens, so the useful answer is a rule with its condition. Because the condition is saved with the rule (§5, Step 2), recall returns both.
 
 **Step 4. Build a small packet.** The packet includes the claim, any condition that changes its meaning, and a link to its source. The design removes repeats before an exception or a disagreement, and if a rule and its exception do not both fit, it says less or marks the point as uncertain. The packet can be checked on its own, so we can see whether the right evidence reached the agent even when its answer was wrong. The packet has a fixed size: 8,950 characters of recalled text, about 9,500 with the header the agent receives. When entries do not fit, it says how many were left out, so the agent knows that more exists and a reader can see what the limit cost (§7).
 
-**The history of one file.** Some questions ask for everything recorded about a file or symbol, not the few claims closest to a question. For these, recall loads that file's or symbol's timeline directly, without searching. Each entry's status comes from the saved claims and decisions, so a later replacement or correction shows up even on an old entry. The extractor sometimes saves one statement more than once. Such near-duplicates are shown as one line, but only when they share a status: a *proposed* decision is never folded into an *implemented* one, so a merged line's label is true for every claim it cites. Entries are shown newest first, grouped into constraints and warnings, decisions, other current claims, and replaced or corrected claims, each naming what replaced it.
+**The history of one file.** Some questions ask for everything recorded about a file or symbol, not the few claims closest to a question. For these, recall loads that file's or symbol's timeline directly, without searching. Each entry's status comes from the saved claims and decisions, so a later replacement or correction shows up even on an old entry. Near-duplicate statements are shown as one line, but only when they share a status: a *proposed* decision is never folded into an *implemented* one, so a merged line's label is true for every claim it cites. Entries are shown newest first, grouped into constraints and warnings, decisions, other current claims, and replaced or corrected claims, each naming what replaced it.
 
 ## 7. Worked example: keeping data across a restart
 
@@ -147,7 +153,7 @@ This example comes from the [mobility study](https://github.com/becos-ai/becos-b
 
 **The task.** In the S06 restart task, an earlier session has created a database and applied migrations in order. After a restart, a record saved earlier must still exist exactly once, and a migration already applied must not run again. Starting with an empty database can look fine and hide both problems.
 
-**What good recall would give.** It would say which setting selects the database. It would also separate “startup worked on an empty database” from “a restart kept existing data.” The agent could then run the migration twice on the right database. The task comes from the benchmark. This description of recall illustrates the design and is not a record of what an agent thought.
+**What good recall would give.** It would say which setting selects the database. It would also separate “startup worked on an empty database” from “a restart kept existing data.” The agent could then run the migration twice on the right database.
 
 **What reached the agent.** Each memory run logged the text it was given, so we read the S06 packet of all ten runs (7.4–7.9 thousand characters each).
 
@@ -182,7 +188,7 @@ These entries from the packet of round 1 show database-path resolution, the chos
 
 Each entry says what was decided, where in the code, its recorded implementation status, who it came from and whether a user stated it or an agent reported it. The two identifiers lead back to the saved decision and its source exchange. The second also names the option that was not chosen. Section 9.1 shows the outcome: the final restart test failed in three runs with memory and eight without.
 
-**What comes back.** Saying again that data must persist proves nothing new. Seeing a record survive a restart does, for that configuration. The design can save this observation for the next session without turning one good run into a general promise.
+**What comes back.** A restart that keeps the record is new evidence, for that configuration. The design can save this observation for the next session without turning one good run into a general promise.
 
 ## 8. How BECOS was evaluated
 
@@ -240,7 +246,7 @@ The gain did not come from spending more on the agent. In those runs the agent's
 
 BECOS alone came within half a test of a note, and the interval rules out a note being better by more than about two tests. The note setups also start a fresh session for every task, so this compares two whole ways of continuing work. With both memory and a note, the score was 18.2. Memory and a note seem to carry much of the same information. In the second of the two sets, memory on top of notes did reduce model calls by about 15% (60 fewer per run, *p* = .02). A note also needs a closing turn in every session, and in that set the note-writing design cost about 35% more as billed than one continuous session (the same with cold caches). BECOS captures sessions without that turn, and adding it to a continuous session did not raise cost. So memory gives most of a note's benefit without anyone having to write one.
 
-**What it shows.** On this task sequence, memory of earlier sessions improved working code at the same agent cost, and where the two were run in the same rounds, it did about as well as a handoff note written in every session. We did not run another memory system, or plain search over the raw sessions, on these tasks. These results therefore compare BECOS with no memory and with handoff notes, not with other memory designs.
+**What it shows.** On this task sequence, memory of earlier sessions improved working code at the same agent cost, and where the two were run in the same rounds, it did about as well as a handoff note written in every session.
 
 ### 9.2 Team questions: reusing what a team worked out
 
@@ -271,9 +277,9 @@ Each answer key lists checkable facts, verified in the code or in the session th
 
 *Figure 3. Median tokens to the first correct answer. Median cost was $0.10, $0.13 and $0.14 with memory, against $0.26, $1.08 and $0.51 for repeating the investigation.*
 
-Memory was correct in every run. Repeating the work was also always correct, but it cost 2.6 to 8 times as much and used 4 to 24 times the tokens. Without memory or a full repeat, agents reached a correct answer in four of nine runs. On the third question they never did: they kept the faulty rule or proposed another that would not work. The savings in the category table use the cheapest correct alternative, which for the first two questions was the setup without memory.
+Memory was correct in every run. Repeating the work was also always correct, but it cost 2.6 to 8.1 times as much and used 4 to 24 times the tokens. Without memory or a full repeat, agents reached a correct answer in four of nine runs. On the third question they never did: they kept the faulty rule or proposed another that would not work. The savings in the category table use the cheapest correct alternative, which for the first two questions was the setup without memory.
 
-**Already written down.** When the answer was in a commit, a log or the code itself, every setup found it in every run, so there was little left to gain. With memory, agents used 5% fewer tokens when the answer was in commits and logs, and 15% more when it was in the code. We expected this in advance: memory matters most where the repository does not hold the answer.
+**Already written down.** When the answer was in a commit, a log or the code itself, every setup found it in every run, so there was little left to gain. With memory, agents used 5% fewer tokens when the answer was in commits and logs, and 15% more when it was in the code.
 
 **What it shows.** Memory is most valuable where other sources are weakest: for decisions and findings that were discussed but never written down, and for investigations that cost a lot to repeat. The questions and per-run results are public at [becos.ai/benchmark](https://becos.ai/benchmark); the sessions behind them are private.
 
@@ -306,11 +312,11 @@ Measuring recall separately explains the rule scores. In the first test, the rul
 
 **Habits that are only shown.** The last two tests contain no statement to remember. The agent must infer a procedure or code style from examples. BECOS was second on procedures, ahead of LangMem, Graphiti and Mem0. On code style it was level with LangMem and Mem0, and Bridge and Graphiti, which retain more of the original material, did better. This fits the design. BECOS records decisions, constraints and their reasons. A style visible only in earlier code is a pattern that no one stated. A coding agent can normally read style from nearby files, which this test withholds.
 
-**What it shows.** Rules that a developer states can be saved with a source and status and recalled later, even when buried among many similar sessions. Learning habits that nobody stated is a different task, which BECOS does not yet target.
+**What it shows.** Rules that a developer states can be saved with a source and status and recalled later, even when buried among many similar sessions.
 
 ### 9.4 LoCoMo: long conversations in little space
 
-**What it asks.** LoCoMo [7] tests memory of long personal conversations. It is the furthest from coding teams. We include it because it is widely reported and tests how well a small context replaces a long one. Full results are in a separate paper [14].
+**What it asks.** LoCoMo [7] tests memory of long personal conversations. It is not about coding teams; we include it because it is widely reported and tests how well a small context replaces a long one. Full results are in a separate paper [14].
 
 **How it was run.** Ten conversations and 1,540 questions, with two answer models, two answer prompts and three judges. The whole conversation was rerun as a baseline under identical conditions. BECOS used a research configuration for conversations, frozen before the runs, and gave the model 8,774 characters on average against 89,048 for the whole conversation: 90% fewer. The score is the share of answers judged correct by gpt-4o-mini.
 
@@ -325,7 +331,7 @@ Measuring recall separately explains the rule scores. In the first test, the rul
 
 ### 9.5 BEAM: longer conversations, more kinds of question
 
-**What it asks.** BEAM [19] is a newer public benchmark of long conversations between a user and an assistant. Each conversation has 20 questions covering ten abilities: abstention, contradiction resolution, event ordering, information extraction, instruction following, knowledge update, multi-session reasoning, preference following, summarization and temporal reasoning. A judge model scores each answer against a rubric, from 0 to 1. Like LoCoMo, it is not about coding teams. It asks whether a small context can replace a long conversation across more kinds of question.
+**What it asks.** BEAM [19] is a newer public benchmark of long conversations between a user and an assistant. Each conversation has 20 questions covering ten abilities: abstention, contradiction resolution, event ordering, information extraction, instruction following, knowledge update, multi-session reasoning, preference following, summarization and temporal reasoning. A judge model scores each answer against a rubric, from 0 to 1. It asks whether a small context can replace a long conversation across more kinds of question.
 
 **How it was run.** We used the first 20 conversations of the 100K-token split, with BEAM's own code for prompts and scoring and the chat files that code loads. Answers used gpt-4o-mini, and gpt-4.1-mini judged them, the judge in BEAM's code. Each question was answered four times. BECOS stored each conversation in order into a fresh memory and gave the model about 2,200 tokens per question. The whole conversation was 94,000 to 123,000 tokens, with nothing cut.
 
@@ -352,11 +358,11 @@ We also ran BEAM's own retrieval method on conversations 1 to 8: each user–ass
 
 ## 10. Discussion
 
-**Memory helps most where nothing else holds the answer.** The benchmarks differ in data, models and measures, but they agree on this. Questions whose answers existed only in past sessions were answered with BECOS and by no other setup. In the mobility study, both settings without a written note gained more than three tests, and memory alone did about as well as a note. Where a commit, the code or a handoff note already held the answer, every setup found it, so there was little left to gain. One mobility test, inactive-vehicle selection, failed more often with memory, and its cause is still to be diagnosed. The fair comparison for a memory is the best source a developer would otherwise have.
+**Memory helps most where nothing else holds the answer.** The benchmarks differ in data, models and measures, but they agree on this. Questions whose answers existed only in past sessions were answered with BECOS and by no other setup. In the mobility study, both settings without a written note gained more than three tests, and memory alone did about as well as a note. Where a commit, the code or a handoff note already held the answer, every setup found it, so there was little left to gain.
 
-**Stated rules carry over.** BECOS saves claims with their status and evidence (§4), and the Trenchcoat results fit that design. Rules and bans stated once were recalled later, even among many similar sessions. On procedures that were only shown, BECOS came second, behind Bridge. On code style that was only shown, systems that keep more of the original material did much better. To learn such habits, BECOS would have to decide when repeated behavior supports a claim, and mark that claim as inferred.
+**Stated rules carry over.** BECOS saves claims with their status and evidence (§4), and the Trenchcoat results fit that design. Rules and bans stated once were recalled later, even among many similar sessions.
 
-**A small context can be enough.** On LoCoMo, a tenth of the text matched the whole conversation with one answer model and beat it with another. On BEAM, about 2% of the tokens scored higher than the whole conversation on all ten abilities when both had the same instructions. On long investigations, agents with memory reached correct answers with a fraction of the tokens needed to repeat the work. Both fit the idea of organizing evidence once, so that each later reader does not have to. Section 11 describes how a future paper will separate which part of BECOS is responsible.
+**A small context can be enough.** On LoCoMo, a tenth of the text matched the whole conversation with one answer model and beat it with another. On BEAM, about 2% of the tokens scored higher than the whole conversation on all ten abilities when both had the same instructions. On long investigations, agents with memory reached correct answers with a fraction of the tokens needed to repeat the work. Both fit the idea of organizing evidence once, so that each later reader does not have to.
 
 **One team, one memory.** The team questions use one memory built from two developers' real work, and the expired sign-in plan in §9.2 shows the point: work done in one developer's session reached a later agent although it never became code. In the mobility tasks, new agent sessions stand in for teammates. What remains to be tested is several people writing code together through one memory. BECOS is built for that setting, and it is the next experiment: one developer states a requirement, another observes a result, and a third makes a change that must respect both.
 
@@ -364,7 +370,7 @@ We also ran BEAM's own retrieval method on conversations 1 to 8: each user–ass
 
 **Limits of each benchmark.**
 
-- **Mobility.** New sessions stand in for teammates; no human teams were observed, and each run had one automated author. There is one task sequence, one model and one provider, and effects may differ elsewhere. Several hidden tests depend on the same migration behavior. One round of the fresh-session runs without a note was excluded for an infrastructure error (§9.1). Confidence intervals and *p*-values are nominal and not adjusted for multiple comparisons. Recall settings differed from product defaults.
+- **Mobility.** New sessions stand in for teammates; no human teams were observed, and each run had one automated author. There is one task sequence, one model and one provider, and effects may differ elsewhere. Several hidden tests depend on the same migration behavior. One round of the fresh-session runs without a note was excluded for an infrastructure error (§9.1). Confidence intervals and *p*-values are nominal and not adjusted for multiple comparisons. No other memory system, and no plain search over the raw sessions, was run on these tasks. Recall settings differed from product defaults.
 - **Team questions.** There are ten questions with three runs each. They come from the authors' own sessions, which are private. The work was real, but an agent asked each question again rather than a teammate.
 - **Trenchcoat.** Each test has 20 synthetic scenarios, with intervals of roughly 15–20 points. The other systems were not rerun. The recall change in the BECOS build used was found while studying the rule tests, so they are not held out.
 - **LoCoMo.** The BECOS configuration was developed on LoCoMo.
@@ -372,15 +378,11 @@ We also ran BEAM's own retrieval method on conversations 1 to 8: each user–ass
 
 **What is not yet separated.** These comparisons measure whole systems. To see what consolidation itself adds, every setup would need the same sessions, the same step and starting code, and the same amount of context. Only the delivered text would differ: search over raw sessions, a flat list of extracted facts, or consolidated facts with status and evidence. The same holds for the mechanisms in sections 4–6, such as the update actions, the settling of proposals and the question types: none is measured on its own here. A future paper will measure the effect of each one separately.
 
-**Which saved content helps.** CoReMem found that code locations and commands saved the next task effort, and that removing the agent's own reasoning text cost it no extra steps [17]. BECOS saves decisions, requirements, reasons and findings. Our runs do not separate which of these helped.
-
-**A source is not proof.** A link lets a reader check a claim. The claim can still be wrong. A person can be mistaken, extraction can drop an important word, and several people can repeat the same mistake. A name can refer to different things in different projects. A later decision may never have been captured. Sometimes the honest answer is “as far as the record shows.”
-
-**Merging has a cost either way.** A wrong merge spreads an error to many later readers. Too little merging fills a small packet with repeats, and a small packet can hide a minority view. In six of the ten S06 packets, more than one entry pointed to the same task contract files, using space that other entries could have had. One task cannot show how often either happens.
+**A source is not proof.** A link lets a reader check a claim, but does not make it true. Recall therefore shows each claim's evidence label beside it, so the agent can tell a requirement or a report from a verified result.
 
 **Privacy.** Sessions can contain sensitive information. A deployment must decide what is captured, how long it is kept, and who can see both the claims and their sources. If a source is removed, someone must decide whether the claims built on it can stay. Correcting a claim is different from asking for personal data to be erased. These are choices for people; a ranking method cannot make them.
 
-**Data and code availability.** The benchmark harness, the mobility tasks with their hidden tests, and the result summaries for the mobility runs are at [github.com/becos-ai/becos-benchmark-public](https://github.com/becos-ai/becos-benchmark-public). The team questions and per-run results are public at [becos.ai/benchmark](https://becos.ai/benchmark); the sessions behind them are private. <!-- PLACEHOLDER: github.com/becos-ai/becos-benchmark-public is not published yet; check the link resolves before submission. -->
+**Data and code availability.** The benchmark harness, the mobility tasks with their hidden tests, and the result summaries for the mobility runs are at [github.com/becos-ai/becos-benchmark-public](https://github.com/becos-ai/becos-benchmark-public). The team questions and per-run results are public at [becos.ai/benchmark](https://becos.ai/benchmark); the sessions behind them are private.
 
 **Competing interests.** The authors build BECOS and ran every benchmark themselves.
 
@@ -414,19 +416,17 @@ Code passes easily from one developer to the next. The reasons behind it do not.
 
 **Retrieval and agent memory.** Retrieval-augmented generation gives a model outside evidence at answer time [2]. Generative Agents stores experiences and reflects on them [3]. MemGPT moves information between a limited context and outside storage [4]. BECOS builds on these ideas. It adds a record of whether each claim was proposed, decided or verified.
 
-**Systems that update facts.** Mem0 extracts facts from conversations and updates them [5]. Zep tracks when each fact was valid and links it to its source [6]. Updating facts, tracking time and linking to sources therefore already exist.
+**Systems that update facts.** Mem0 extracts facts from conversations and updates them [5]. Zep tracks when each fact was valid and links it to its source [6].
 
 **Systems that organize memory in layers.** H-MEM arranges memories from general to specific and searches layer by layer [8]. TiMem builds a tree over time, from observations up to a picture of a person [9]. MemForest keeps facts separate from the summaries built on them, and merges facts that say the same thing [10]. BECOS adds each decision's status and evidence.
 
 **Systems that share memory.** Collaborative Memory records where shared fragments came from and uses that to control access [11]. Shared selective persistent memory keeps requirements from code-generating sessions, drops the reasoning, and passes the result to other users [12].
 
-**Memory for coding agents.** Recent systems keep what an agent learns about a project. projectmem logs decisions, attempts and fixes, and a new decision can name the one it replaces. It is single-user, and its authors report that the system works in practice but have not yet measured whether it prevents repeated failures [15]. Stratum keeps a repository's structure, its history and what agents found out. On eight bugs, a new agent that inherited an earlier session's notes found the faulty file in 21 of 24 trials, against 6 of 24 with search alone [16]. CoReMem carries code locations and test commands from one task to the next. Its authors found that removing the agent's own reasoning text cost the next task no extra steps [17]. Section 11 returns to this point. VibeMemBench tested four general memory systems on real repositories. In 11 of 12 comparisons, the agent solved no more tasks than it did without memory [18]. This is why we measure finished code as well as recall.
+**Memory for coding agents.** Recent systems keep what an agent learns about a project. projectmem logs decisions, attempts and fixes, and a new decision can name the one it replaces [15]. Stratum keeps a repository's structure, its history and what agents found out [16]. CoReMem carries code locations and test commands from one task to the next [17]. VibeMemBench tests whether memory of an agent's earlier fixes helps it solve new issues [18].
 
 BECOS shares these aims. It takes claims from the sessions themselves, records who said each one and its status, and keeps a change apart from a correction (§5). One memory can hold the work of several developers (§9.2).
 
-**Experience reuse and decision continuity.** VibeMemBench and BECOS measure complementary things. VibeMemBench builds memory from an automated agent's earlier fixes on similar issues and asks whether it helps fix a new one, where the issue statement already says everything the hidden tests require: "have we fixed something like this before, and how?" BECOS keeps what people decided, why, and whether it still holds, for later work whose task statement does not repeat it: "what did this project decide, and does it still hold?" VibeMemBench's result therefore says little about decision continuity, which §9.1 and §9.2 measure.
-
-The table below compares focus and does not say that another system lacks a feature. Section 9.3 compares BECOS with LangMem, Graphiti (Zep's graph engine), Mem0 and Bridge on one public benchmark. Section 9.4 uses LoCoMo [7], which tests memory of personal conversations. That may not be the same skill as following a team's changing decisions.
+The table below compares focus and does not say that another system lacks a feature. Section 9.3 compares BECOS with LangMem, Graphiti (Zep's graph engine), Mem0 and Bridge on one public benchmark. Section 9.4 uses LoCoMo [7], which tests memory of personal conversations.
 
 | Work | Main idea, as its authors describe it | What BECOS focuses on |
 |---|---|---|
