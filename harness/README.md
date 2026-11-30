@@ -1,10 +1,14 @@
-# becos-swebench-harness
+# Benchmark harness
 
-Harness and plan for measuring whether becos memory makes a coding agent more efficient (cost, tokens and time per resolved task) on real SWE-rebench and SWE-bench Live tasks.
+Our general harness for running a coding agent on benchmark tasks in containers, with and without
+BECOS memory, and grading the result. It was built for a pilot on real SWE-rebench and SWE-bench Live
+tasks, which this paper does not report; the mobility runs in §9.1 used the scripts in
+[`../mobility/tools/`](../mobility/tools/).
 
-- Agent: OpenCode V2 (headless, driven through `@opencode/client`), with or without the becos V2 plugin
-- Model: GLM-4.6 in **BF16** through OpenRouter (`openrouter/z-ai/glm-4.6`, variant `thinking`), pinned to the Novita BF16 endpoint with no fallbacks. Key: `OPENROUTER_API_KEY`
-- Plans: [docs/PLAN.md](docs/PLAN.md) (benchmark), [docs/PLAN_prereqs.md](docs/PLAN_prereqs.md) (what has to exist before Phase 1)
+- Agent: OpenCode V2, run headless through `@opencode/client`, with or without the BECOS plugin.
+- Model in its SWE-bench configuration: GLM-4.6 (BF16) through OpenRouter, pinned to one provider with
+  no fallbacks. The key is read from `OPENROUTER_API_KEY` and never written to a file.
+- The planning documents under `docs/` that the code refers to are not published.
 
 ## Layout
 
@@ -19,17 +23,11 @@ tests/          unit tests, container end-to-end check
 data/ runs/ results/   (git-ignored)
 ```
 
-## Running on x86-64 Ubuntu
-
-Step-by-step guide: **[docs/RUN_UBUNTU.md](docs/RUN_UBUNTU.md)** (machine sizing, Docker Engine setup, self-test, prerequisites, Phase 1, troubleshooting).
-
-Before the full pilot, do the **test run** in [docs/TESTRUN.md](docs/TESTRUN.md): 4 repos × first 3 tasks, Phase 1 with 2 repetitions, ending in a go/no-go report. It's written so it can be handed to a coding agent.
-
 ## Running on your laptop (macOS)
 
 ### 0. One-time setup
 
-Requirements: Docker (Docker Desktop on macOS), [uv](https://docs.astral.sh/uv/), [Bun](https://bun.sh) ≥ 1.3, git, curl, python3, and a checkout of `becos-oc-v2-plugin` next to this repo (or set `PLUGIN_SRC`).
+Requirements: Docker (Docker Desktop on macOS), [uv](https://docs.astral.sh/uv/), [Bun](https://bun.sh) ≥ 1.3, git, curl, python3, and a checkout of the BECOS OpenCode plugin (set `PLUGIN_SRC`).
 
 **macOS / Docker Desktop:**
 - Every task image is **linux/amd64**. On Apple Silicon, turn on *Settings → General → Use Rosetta for x86_64/amd64 emulation*. Expect builds and tests to be slower than on an x86 machine. The **time metric is still comparable between arms**, because every arm runs the same way, but it is not comparable with published numbers.
@@ -61,7 +59,7 @@ cat bundle/dist/VERSIONS
 
 Phase 1 doesn't load the plugin, but build the bundle from the tag you will use for Phase 2+, so every phase runs the same build.
 
-The bundle also carries the driver and capture gate from this checkout, and `VERSIONS` records the harness commit, which Phase B checks against frozen Phase A. Build after `git pull` from a commit with the Phase C handoff turn (`grep -q wrapupMaxSteps bundle/dist/driver/src/spec.ts && echo handoff-ok`), and never rebuild between `freeze-a` and the last Phase B chain. For the current procedure see `docs/BENCHMARK_SETUP.md` A.6 and `AGENTS.md` ("Bundle builds").
+The bundle also carries the driver and capture gate from this checkout, and `VERSIONS` records the harness commit, which Phase B checks against frozen Phase A. Build after `git pull` from a commit with the Phase C handoff turn (`grep -q wrapupMaxSteps bundle/dist/driver/src/spec.ts && echo handoff-ok`), and never rebuild between `freeze-a` and the last Phase B chain.
 
 ### 3. Images, network and checks (P1, P4, P6)
 
@@ -119,5 +117,3 @@ uv run python tests/e2e_container.py                                 # full run 
 ```
 
 The driver tests can additionally check the "disabled plugin" footprint with `BECOS_PLUGIN_DIR=bundle/dist/plugin`.
-
-This repo is separate from `becos_benchmark` (recall-question benchmarks).
