@@ -4,9 +4,11 @@ Nikhil Kumar Jha (nikhil@becos.ai) and Amitoj Cheema (amitoj@becos.ai), becosAI
 
 ## Abstract
 
-Developers inherit each other's code, but not the reasons behind it. Those reasons stay in past coding-agent sessions. BECOS (Bidirectional Episodic Consolidated Over Sessions) saves the decisions, requirements and findings from those sessions, along with who said them and whether they were proposed, agreed or tested. When a later task needs them, it gives them to the agent.
+Developers inherit each other's code, but not the reasons behind it, which stay in past coding-agent sessions. BECOS (Bidirectional Episodic Consolidated Over Sessions) turns those sessions into claims, such as decisions, requirements and findings, each kept with who stated it, whether it was proposed, adopted or tested, and its source session, and gives a later task a small packet of that evidence.
 
-We tested BECOS on five benchmarks. When an agent built a backend in ten sequential tasks without handoff notes, the final code passed about 18 of 21 hidden tests with BECOS against 14 to 15 without it, and BECOS alone came within half a test of a handoff note written at the end of every session, in the rounds where both ran. On three questions whose answers existed only in past sessions, the agent with BECOS answered correctly in eight of nine runs, compared with none without memory; where an answer needed a long investigation, it used 82% fewer tokens. BECOS followed a rule hidden in 24 sessions more often than the other memory systems compared, and on two long-conversation benchmarks it matched or beat giving the model the whole conversation, with a tenth of the text or less. Memory adds most where no note, commit or code holds the answer.
+We evaluated BECOS on five benchmarks. On a real team's questions whose answers existed only in past sessions, an agent with BECOS was correct in 8 of 9 runs, against none without memory; where the answer took a long investigation, it used 82% fewer tokens at 70% lower cost. Over ten sequential coding tasks, the final code passed about 18 of 21 hidden tests with BECOS against 14 without. On RAG in a Trenchcoat, it scored highest of the memory systems compared on all four stated-rule tests, following a rule buried in 24 sessions in 67% of answers against 30%. With a tenth of the text or less, it beat the whole conversation on LoCoMo by 7 to 11 points with one answer model and matched it with another; on BEAM, with about 2% of the tokens, it led on all ten abilities under the same prompt and in 13 of 20 conversations under BEAM's own setup.
+
+Keeping each claim's source and status lets a small packet stand in for a long history, most of all where no note, commit or code holds the answer.
 
 **Keywords:** agent memory; coding agents; team knowledge; provenance; retrieval
 
@@ -422,16 +424,7 @@ Code passes easily from one developer to the next. The reasons behind it do not.
 
 BECOS shares these aims. It takes claims from the sessions themselves, records who said each one and its status, and keeps a change apart from a correction (§5). One memory can hold the work of several developers (§9.2).
 
-**Experience reuse and decision continuity.** VibeMemBench and BECOS's benchmarks test different things, so their results are not directly comparable:
-
-| | VibeMemBench [18] | BECOS |
-|----|---------|---------|
-| Memory is built from | 3,634 completed runs of an automated agent (MiniSWEAgent with DeepSeek V4 Flash) on earlier, different SWE-rebench tasks in the same repository. No person wrote any of it. | Sessions in which people and agents state decisions, requirements and findings (§4–5) |
-| What counts as useful | A past run whose patch looks like the target's fix: shared files, directories and identifiers, then a model judging the repair pattern. The ideal record holds a bug class, root cause, fix pattern and reusable lesson. | Decisions and requirements a person stated; their status (proposed, accepted, implemented or rejected); reasons and rejected options; who stated them; and later replacements or corrections |
-| What the test checks | Whether the target issue is fixed. The issue statement already says everything the hidden tests require, and nothing from an earlier conversation constrains the answer. | Whether later work respects what earlier sessions settled, which the task statement does not repeat (§9.1), and whether an agent can answer from it (§9.2) |
-| The question it asks | "Have we fixed something like this before, and how?" | "What did this project decide, and does it still hold?" |
-
-VibeMemBench's result shows that general memory systems did not help an agent carry a fix technique to a similar issue whose statement already specified the fix. It does not test whether a later task respects an earlier decision, such as "the environment variable wins over the config file" or "never store money as floats", which is what BECOS is built for. The two benchmarks are complementary.
+**Experience reuse and decision continuity.** VibeMemBench and BECOS measure complementary things. VibeMemBench builds memory from an automated agent's earlier fixes on similar issues and asks whether it helps fix a new one, where the issue statement already says everything the hidden tests require: "have we fixed something like this before, and how?" BECOS keeps what people decided, why, and whether it still holds, for later work whose task statement does not repeat it: "what did this project decide, and does it still hold?" VibeMemBench's result therefore says little about decision continuity, which §9.1 and §9.2 measure.
 
 The table below compares focus and does not say that another system lacks a feature. Section 9.3 compares BECOS with LangMem, Graphiti (Zep's graph engine), Mem0 and Bridge on one public benchmark. Section 9.4 uses LoCoMo [7], which tests memory of personal conversations. That may not be the same skill as following a team's changing decisions.
 
